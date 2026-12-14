@@ -17,17 +17,17 @@
             <tbody>
                 @forelse ($cinemas as $cinema)
                     <tr>
-                        <td class="px-4 py-2 font-medium text-white">{{ $cinema->name }}</td>
+                        <td class="px-4 py-2 font-medium text-navy-900">{{ $cinema->name }}</td>
                         <td class="px-4 py-2">{{ $cinema->city }}</td>
                         <td class="px-4 py-2">{{ $cinema->address }}</td>
                         <td class="px-4 py-2">{{ $cinema->studios_count }}</td>
                         <td class="px-4 py-2 text-right whitespace-nowrap space-x-3">
-                            <a href="{{ route('admin.cinemas.edit', $cinema) }}" class="text-gold-300 hover:text-gold-200 font-medium">Ubah</a>
+                            <a href="{{ route('admin.cinemas.edit', $cinema) }}" class="text-gold-700 hover:text-gold-700 font-medium">Ubah</a>
                             <x-admin-delete-button :action="route('admin.cinemas.destroy', $cinema)" :label="'bioskop '.$cinema->name.' beserta studionya'" />
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="px-4 py-6 text-center text-gray-400">Belum ada bioskop.</td></tr>
+                    <tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">Belum ada bioskop.</td></tr>
                 @endforelse
             </tbody>
         </table>

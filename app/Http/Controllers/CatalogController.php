@@ -40,8 +40,11 @@ class CatalogController extends Controller
         return view('catalog.index', [
             'filters' => $filters,
             'films' => $films,
-            // Film unggulan: terlaris #1; bila belum ada penjualan, film pertama di daftar.
-            'featured' => $isLanding ? ($bestSellers->first() ?? $films->first()) : null,
+            // Slider hero: film terlaris dulu, dilengkapi film di daftar (maks. 5).
+            // Slide pertama = terlaris #1; bila belum ada penjualan, film pertama di daftar.
+            'heroFilms' => $isLanding
+                ? $bestSellers->concat($films->getCollection())->unique('id')->take(5)->values()
+                : collect(),
             'bestSellers' => $bestSellers,
             'topRated' => $topRated,
             'cinemas' => Cinema::orderBy('city')->orderBy('name')->get(),

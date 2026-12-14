@@ -19,17 +19,17 @@
                 @forelse ($studios as $studio)
                     <tr>
                         <td class="px-4 py-2">{{ $studio->cinema->name }}</td>
-                        <td class="px-4 py-2 font-medium text-white">{{ $studio->name }}</td>
+                        <td class="px-4 py-2 font-medium text-navy-900">{{ $studio->name }}</td>
                         <td class="px-4 py-2">{{ $studio->type->label() }}</td>
                         <td class="px-4 py-2">{{ $studio->rows }} × {{ $studio->seats_per_row }}</td>
                         <td class="px-4 py-2">{{ $studio->seats_count }} kursi</td>
                         <td class="px-4 py-2 text-right whitespace-nowrap space-x-3">
-                            <a href="{{ route('admin.studios.edit', $studio) }}" class="text-gold-300 hover:text-gold-200 font-medium">Ubah</a>
+                            <a href="{{ route('admin.studios.edit', $studio) }}" class="text-gold-700 hover:text-gold-700 font-medium">Ubah</a>
                             <x-admin-delete-button :action="route('admin.studios.destroy', $studio)" :label="'studio '.$studio->name" />
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="px-4 py-6 text-center text-gray-400">Belum ada studio.</td></tr>
+                    <tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">Belum ada studio.</td></tr>
                 @endforelse
             </tbody>
         </table>

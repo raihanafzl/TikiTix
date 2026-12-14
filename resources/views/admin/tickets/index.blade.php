@@ -1,8 +1,8 @@
 @php
     $tones = [
-        'success' => 'border-emerald-400/40 bg-emerald-500/10 text-emerald-200',
-        'warning' => 'border-amber-400/40 bg-amber-400/10 text-amber-100',
-        'danger' => 'border-rose-400/40 bg-rose-500/10 text-rose-200',
+        'success' => 'border-emerald-400/40 bg-emerald-500/10 text-emerald-700',
+        'warning' => 'border-amber-400/40 bg-amber-400/10 text-amber-800',
+        'danger' => 'border-rose-400/40 bg-rose-500/10 text-rose-700',
     ];
     $badges = [
         'success' => 'bg-green-600',
@@ -25,7 +25,7 @@
     @if ($result)
         <section class="rounded-lg border-2 p-5 {{ $tones[$result->tone()] }}" aria-live="polite" data-status="{{ $result->status }}">
             <div class="flex flex-wrap items-center gap-3">
-                <span class="rounded-md px-3 py-1 text-sm font-bold text-white {{ $badges[$result->tone()] }}">{{ $result->label() }}</span>
+                <span class="rounded-md px-3 py-1 text-sm font-bold text-navy-900 {{ $badges[$result->tone()] }}">{{ $result->label() }}</span>
                 <p class="text-sm">{{ $result->message }}</p>
             </div>
 
@@ -64,7 +64,7 @@
                     <form method="POST" action="{{ route('admin.tickets.checkin', $booking) }}" class="mt-5"
                           onsubmit="return confirm('Tandai tiket {{ $booking->booking_code }} sudah masuk? Tiket tidak bisa dipakai lagi.')">
                         @csrf
-                        <button type="submit" class="rounded-md bg-green-700 px-4 py-2 text-sm font-semibold text-white hover:bg-green-800">
+                        <button type="submit" class="rounded-md bg-green-700 px-4 py-2 text-sm font-semibold text-navy-900 hover:bg-green-800">
                             Tandai Masuk
                         </button>
                     </form>

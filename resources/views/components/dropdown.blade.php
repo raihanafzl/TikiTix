@@ -1,4 +1,4 @@
-@props(['align' => 'right', 'width' => '48', 'contentClasses' => 'py-1 bg-ink-700'])
+@props(['align' => 'right', 'width' => '48', 'contentClasses' => 'py-1 bg-white'])
 
 @php
 $alignmentClasses = match ($align) {
@@ -28,7 +28,7 @@ $width = match ($width) {
             class="absolute z-50 mt-2 {{ $width }} rounded-xl {{ $alignmentClasses }}"
             style="display: none;"
             @click="open = false">
-        <div class="rounded-xl border border-white/10 shadow-xl shadow-black/40 {{ $contentClasses }}">
+        <div class="rounded-xl border border-slate-200 shadow-xl shadow-slate-900/10 {{ $contentClasses }}">
             {{ $content }}
         </div>
     </div>

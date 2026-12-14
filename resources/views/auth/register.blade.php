@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="mb-6">
         <h1 class="display-title text-4xl leading-none">Buat Akun</h1>
-        <p class="mt-1 text-sm text-gray-400">Daftar gratis dan pesan tiket dalam hitungan detik.</p>
+        <p class="mt-1 text-sm text-slate-500">Daftar gratis dan pesan tiket dalam hitungan detik.</p>
     </div>
 
     @if (config('services.google.client_id'))
@@ -16,9 +16,9 @@
         </a>
 
         <div class="my-5 flex items-center gap-3" aria-hidden="true">
-            <div class="h-px flex-1 bg-white/10"></div>
-            <span class="text-xs uppercase tracking-wider text-gray-500">atau</span>
-            <div class="h-px flex-1 bg-white/10"></div>
+            <div class="h-px flex-1 bg-slate-100"></div>
+            <span class="text-xs uppercase tracking-wider text-slate-500">atau</span>
+            <div class="h-px flex-1 bg-slate-100"></div>
         </div>
     @endif
 
@@ -70,7 +70,7 @@
         </div>
 
         <div class="mt-6 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <a class="text-sm text-gray-400 hover:text-gold-300 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gold-400" href="{{ route('login') }}">
+            <a class="text-sm text-slate-500 hover:text-gold-700 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gold-400" href="{{ route('login') }}">
                 {{ __('Already registered?') }}
             </a>
 

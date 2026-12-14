@@ -11,7 +11,7 @@
         aria-label="Asisten Tanya TikiTix"
         class="panel mb-3 flex max-h-[75vh] w-[calc(100vw-2.5rem)] flex-col overflow-hidden sm:w-96"
     >
-        <header class="flex items-center justify-between gap-2 border-b border-white/10 bg-ink-900/90 px-4 py-3">
+        <header class="flex items-center justify-between gap-2 border-b border-slate-200 bg-white/90 px-4 py-3">
             <div class="flex items-center gap-2">
                 <span class="inline-block h-2.5 w-2.5 rounded-full bg-gold-400"></span>
                 <h2 class="display-title text-2xl leading-none">Tanya TikiTix</h2>
@@ -22,7 +22,7 @@
                     type="button"
                     @click="reset()"
                     :disabled="loading"
-                    class="text-xs font-medium text-gray-400 transition hover:text-gold-300 disabled:opacity-40"
+                    class="text-xs font-medium text-slate-500 transition hover:text-gold-700 disabled:opacity-40"
                 >
                     Percakapan baru
                 </button>
@@ -30,7 +30,7 @@
                     type="button"
                     @click="open = false"
                     aria-label="Tutup panel asisten"
-                    class="rounded-lg p-1 text-gray-400 transition hover:bg-white/10 hover:text-white"
+                    class="rounded-lg p-1 text-slate-500 transition hover:bg-slate-100 hover:text-navy-900"
                 >
                     <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                         <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
@@ -41,7 +41,7 @@
 
         <div x-ref="list" class="flex-1 space-y-3 overflow-y-auto p-4 text-sm">
             {{-- Pesan pembuka --}}
-            <div class="max-w-[85%] rounded-2xl rounded-tl-sm border border-white/10 bg-ink-900/90 px-3.5 py-2.5 text-gray-200">
+            <div class="max-w-[85%] rounded-2xl rounded-tl-sm border border-slate-200 bg-white/90 px-3.5 py-2.5 text-slate-700">
                 Halo! Mau nonton apa hari ini? Tanyakan jadwal, harga, atau film yang sedang tayang.
             </div>
 
@@ -50,22 +50,22 @@
                     <div
                         :class="msg.role === 'user'
                             ? 'max-w-[85%] whitespace-pre-line rounded-2xl rounded-tr-sm bg-gold-400 px-3.5 py-2.5 font-medium text-ink-950'
-                            : 'max-w-[85%] whitespace-pre-line rounded-2xl rounded-tl-sm border border-white/10 bg-ink-900/90 px-3.5 py-2.5 text-gray-200'"
+                            : 'max-w-[85%] whitespace-pre-line rounded-2xl rounded-tl-sm border border-slate-200 bg-white/90 px-3.5 py-2.5 text-slate-700'"
                         x-text="msg.text"
                     ></div>
                 </div>
             </template>
 
             <div x-show="loading" class="flex justify-start">
-                <div class="rounded-2xl rounded-tl-sm border border-white/10 bg-ink-900/90 px-3.5 py-2 text-xs italic text-gray-400">
+                <div class="rounded-2xl rounded-tl-sm border border-slate-200 bg-white/90 px-3.5 py-2 text-xs italic text-slate-500">
                     Mengetik…
                 </div>
             </div>
         </div>
 
-        <div x-show="error" class="border-t border-curtain-500/30 bg-curtain-600/20 px-4 py-2 text-xs text-red-200" x-text="error"></div>
+        <div x-show="error" class="border-t border-curtain-500/30 bg-curtain-600/20 px-4 py-2 text-xs text-red-700" x-text="error"></div>
 
-        <form @submit.prevent="send()" class="flex items-center gap-2 border-t border-white/10 bg-ink-900/80 p-3">
+        <form @submit.prevent="send()" class="flex items-center gap-2 border-t border-slate-200 bg-white/80 p-3">
             <input
                 type="text"
                 x-model="input"

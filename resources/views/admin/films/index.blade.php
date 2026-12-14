@@ -25,21 +25,21 @@
                 @forelse ($films as $film)
                     <tr>
                         <td class="px-4 py-2">
-                            <x-poster :film="$film" size="xs" class="h-16 w-11 rounded-md ring-1 ring-white/10 [&_span]:!text-[7px]" />
+                            <x-poster :film="$film" size="xs" class="h-16 w-11 rounded-md ring-1 ring-slate-200 [&_span]:!text-[7px]" />
                         </td>
-                        <td class="px-4 py-2 font-medium text-white">{{ $film->title }}</td>
+                        <td class="px-4 py-2 font-medium text-navy-900">{{ $film->title }}</td>
                         <td class="px-4 py-2">{{ $film->genre }}</td>
                         <td class="px-4 py-2 whitespace-nowrap">{{ $film->duration_min }} menit</td>
                         <td class="px-4 py-2">{{ $film->rating }}</td>
                         <td class="px-4 py-2">{{ $film->status->label() }}</td>
                         <td class="px-4 py-2">{{ $film->showtimes_count }}</td>
                         <td class="px-4 py-2 text-right whitespace-nowrap space-x-3">
-                            <a href="{{ route('admin.films.edit', $film) }}" class="text-gold-300 hover:text-gold-200 font-medium">Ubah</a>
+                            <a href="{{ route('admin.films.edit', $film) }}" class="text-gold-700 hover:text-gold-700 font-medium">Ubah</a>
                             <x-admin-delete-button :action="route('admin.films.destroy', $film)" :label="'film '.$film->title" />
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="8" class="px-4 py-6 text-center text-gray-400">Belum ada film.</td></tr>
+                    <tr><td colspan="8" class="px-4 py-6 text-center text-slate-500">Belum ada film.</td></tr>
                 @endforelse
             </tbody>
         </table>

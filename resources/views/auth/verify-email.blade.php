@@ -1,13 +1,13 @@
 <x-guest-layout>
     <div class="mb-6">
         <h1 class="display-title text-4xl leading-none">Verifikasi Email</h1>
-        <p class="mt-2 text-sm text-gray-300">
+        <p class="mt-2 text-sm text-slate-600">
             {{ __('Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}
         </p>
     </div>
 
     @if (session('status') == 'verification-link-sent')
-        <div class="mb-4 font-medium text-sm text-emerald-300">
+        <div class="mb-4 font-medium text-sm text-emerald-700">
             {{ __('A new verification link has been sent to the email address you provided during registration.') }}
         </div>
     @endif

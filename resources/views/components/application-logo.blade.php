@@ -1,5 +1,5 @@
 {{-- Wordmark TikiTix: ikon sobekan tiket + tulisan. Atribut tambahan diteruskan ke pembungkus. --}}
-@props(['compact' => false])
+@props(['compact' => false, 'light' => false])
 
 <span {{ $attributes->merge(['class' => 'inline-flex items-center gap-2 select-none']) }} data-brand="tikitix">
     <svg viewBox="0 0 40 28" class="h-7 w-auto shrink-0" aria-hidden="true">
@@ -8,6 +8,6 @@
         <path fill="#07070C" d="m14.5 9.5 6.5 4.5-6.5 4.5z"/>
     </svg>
     @unless ($compact)
-        <span class="font-display text-2xl leading-none tracking-[0.12em] text-white">TIKI<span class="text-gold-400">TIX</span></span>
+        <span @class(['font-display text-2xl leading-none tracking-[0.12em]', 'text-white' => $light, 'text-navy-900' => ! $light])>TIKI<span @class(['text-gold-400' => $light, 'text-gold-600' => ! $light])>TIX</span></span>
     @endunless
 </span>
