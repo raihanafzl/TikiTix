@@ -7,6 +7,7 @@ use App\Services\Midtrans\MidtransSnapGateway;
 use App\Services\Midtrans\SnapGateway;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -31,6 +32,12 @@ class AppServiceProvider extends ServiceProvider
         // Nama hari/bulan mengikuti bahasa aplikasi (mis. "Sab, 5 Des").
         Carbon::setLocale(config('app.locale'));
         CarbonImmutable::setLocale(config('app.locale'));
+
+        // Di hosting ber-SSL (APP_URL https), semua tautan dan aset dibuat https
+        // walau server/proxy meneruskan permintaan sebagai http.
+        if (str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
 
         // Pilihan lokasi di header: bioskop dikelompokkan per kota.
         View::composer('layouts.navigation', function ($view) {

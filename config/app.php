@@ -16,6 +16,12 @@ return [
     'name' => env('APP_NAME', 'Laravel'),
 
     /*
+    | Password akun hasil seeder (admin, Budi, Siti, penonton contoh).
+    | Di hosting wajib diisi lewat SEED_PASSWORD dengan password yang kuat.
+    */
+    'seed_password' => env('SEED_PASSWORD', 'password'),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
