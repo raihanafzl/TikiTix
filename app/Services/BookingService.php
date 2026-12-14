@@ -169,6 +169,20 @@ class BookingService
      *
      * @return array<int, int>
      */
+    /**
+     * ID kursi yang sedang terisi (lunas atau ditahan dan belum kedaluwarsa),
+     * terurut. Dipakai endpoint status kursi untuk pembaruan denah berkala.
+     *
+     * @return list<int>
+     */
+    public function currentOccupiedSeatIds(Showtime $showtime): array
+    {
+        $ids = $this->occupiedSeatIds($showtime);
+        sort($ids);
+
+        return array_values($ids);
+    }
+
     protected function occupiedSeatIds(Showtime $showtime): array
     {
         return BookingSeat::query()
