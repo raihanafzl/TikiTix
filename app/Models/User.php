@@ -39,6 +39,11 @@ class User extends Authenticatable
         return $this->hasMany(Booking::class);
     }
 
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
     /** Role dicek dari kolom users.role, bukan dari domain email. */
     public function isAdmin(): bool
     {

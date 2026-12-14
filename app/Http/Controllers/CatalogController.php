@@ -8,12 +8,13 @@ use App\Models\Cinema;
 use App\Models\Film;
 use App\Services\CatalogFilters;
 use App\Services\CatalogService;
+use App\Services\ReviewService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CatalogController extends Controller
 {
-    public function __construct(private CatalogService $catalog)
+    public function __construct(private CatalogService $catalog, private ReviewService $reviews)
     {
     }
 
@@ -50,8 +51,14 @@ class CatalogController extends Controller
             }
         }
 
+        $user = $request->user();
+
         return view('catalog.show', [
             'film' => $film,
+            'reviewSummary' => $this->reviews->summary($film),
+            'reviews' => $this->reviews->latest($film),
+            'myReview' => $user ? $this->reviews->findOwn($user, $film) : null,
+            'canReview' => $user ? $this->reviews->hasWatched($user, $film) : false,
             'filters' => $filters,
             'dates' => $dates,
             'selectedDate' => $selectedDate,
