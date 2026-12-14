@@ -114,6 +114,12 @@
                 <section class="panel overflow-hidden px-4 pb-6 pt-8 sm:px-8" aria-labelledby="judul-denah">
                     <h2 id="judul-denah" class="sr-only">Denah kursi</h2>
 
+                    {{-- Inovasi: pratinjau sudut pandang 3D dari kursi --}}
+                    <div class="-mt-2 mb-6 flex flex-col items-center gap-1 text-center">
+                        <x-seat-3d-view :rows="$rows" :film="$showtime->film" />
+                        <p class="text-xs text-slate-500">Lihat dulu pandangan ke layar sebelum memilih kursi.</p>
+                    </div>
+
                     {{-- Layar melengkung yang menyala --}}
                     <div class="relative mx-auto mb-12 max-w-xl" aria-hidden="false">
                         <div class="h-3 rounded-[50%/100%_100%_0_0] border-t-4 border-navy-700 shadow-screen"></div>
