@@ -5,9 +5,6 @@
 @endphp
 
 <x-app-layout>
-    <x-slot name="header">
-        <a href="{{ route('films.show', $showtime->film) }}" class="text-sm text-indigo-600 hover:underline">&larr; Kembali ke jadwal film</a>
-    </x-slot>
 
     <div class="py-8"
          {{-- Status kursi diperbarui berkala lewat seats.status (hanya tampilan; server tetap penentu saat Lanjut). --}}
@@ -31,10 +28,10 @@
             rupiah(v) { return 'Rp' + v.toLocaleString('id-ID') },
             isOccupied(id) { return this.occupied.includes(id) },
             seatClass(id) {
-                if (this.isOccupied(id)) return 'bg-gray-400 text-gray-100 cursor-not-allowed';
+                if (this.isOccupied(id)) return 'bg-ink-600/70 text-gray-600 cursor-not-allowed [background-image:repeating-linear-gradient(45deg,transparent_0_4px,rgba(255,255,255,.05)_4px_6px)]';
                 return this.selected.includes(id)
-                    ? 'bg-indigo-600 text-white cursor-pointer'
-                    : 'bg-white border border-gray-300 text-gray-700 hover:border-indigo-500 cursor-pointer';
+                    ? 'bg-gold-400 text-ink-950 font-bold shadow-glow -translate-y-0.5 cursor-pointer'
+                    : 'bg-ink-700 text-gray-300 ring-1 ring-inset ring-white/10 hover:bg-gold-400/20 hover:text-white hover:ring-gold-400/60 cursor-pointer';
             },
             init() {
                 this.updatedAt = new Date().toLocaleTimeString('id-ID');
@@ -82,19 +79,24 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <x-flash />
 
+            <a href="{{ route('films.show', $showtime->film) }}" class="inline-block text-sm text-gray-400 hover:text-gold-300">&larr; Kembali ke jadwal film</a>
+
             {{-- Ringkasan jadwal --}}
-            <section class="bg-white rounded-lg shadow-sm p-5">
-                <h1 class="text-xl font-bold text-gray-900">{{ $showtime->film->title }}</h1>
-                <p class="mt-1 text-sm text-gray-600">
+            <section class="panel flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
+                <x-poster :film="$showtime->film" size="xs" class="hidden aspect-[2/3] w-20 shrink-0 rounded-lg ring-1 ring-white/10 sm:block" />
+                <div class="min-w-0 flex-1">
+                <h1 class="font-display text-4xl uppercase leading-none tracking-wide text-white">{{ $showtime->film->title }}</h1>
+                <p class="mt-1 text-sm text-gray-300">
                     {{ $showtime->studio->cinema->name }} · {{ $showtime->studio->name }} ({{ $showtime->studio->type->label() }})
                 </p>
-                <p class="text-sm text-gray-600">
+                <p class="text-sm text-gray-300">
                     {{ $showtime->startsAt()->translatedFormat('l, j F Y') }} · {{ $showtime->startsAt()->format('H:i') }}–{{ $showtime->endsAt()->format('H:i') }}
                 </p>
-                <p class="mt-1 text-sm font-medium text-indigo-700">
+                <p class="mt-1 text-sm font-medium text-gold-300">
                     Rp{{ number_format($price, 0, ',', '.') }} / kursi
-                    <span class="text-gray-500 font-normal">({{ $showtime->isWeekend() ? 'harga weekend' : 'harga weekday' }})</span>
+                    <span class="text-gray-400 font-normal">({{ $showtime->isWeekend() ? 'harga weekend' : 'harga weekday' }})</span>
                 </p>
+                </div>
             </section>
 
             <form method="POST" action="{{ route('seats.store', $showtime) }}" class="space-y-6"
@@ -103,29 +105,32 @@
 
                 {{-- Pemberitahuan perubahan kursi --}}
                 <div x-show="notice" x-cloak role="alert"
-                     class="flex items-start justify-between gap-3 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                     class="flex items-start justify-between gap-3 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">
                     <p x-text="notice"></p>
                     <button type="button" x-on:click="notice = ''" class="shrink-0 font-semibold hover:underline">Tutup</button>
                 </div>
 
                 {{-- Denah --}}
-                <section class="bg-white rounded-lg shadow-sm p-5" aria-labelledby="judul-denah">
+                <section class="panel overflow-hidden px-4 pb-6 pt-8 sm:px-8" aria-labelledby="judul-denah">
                     <h2 id="judul-denah" class="sr-only">Denah kursi</h2>
 
-                    <div class="mx-auto mb-6 max-w-md rounded-b-xl bg-gray-300 py-1 text-center text-xs font-semibold tracking-[0.3em] text-gray-700">
-                        LAYAR
+                    {{-- Layar melengkung yang menyala --}}
+                    <div class="relative mx-auto mb-12 max-w-xl" aria-hidden="false">
+                        <div class="h-3 rounded-[50%/100%_100%_0_0] border-t-4 border-gold-200/80 shadow-screen"></div>
+                        <div class="pointer-events-none absolute inset-x-6 top-2 h-16 bg-gradient-to-b from-gold-200/15 to-transparent [clip-path:polygon(0_0,100%_0,90%_100%,10%_100%)]"></div>
+                        <p class="mt-1 text-center text-xs font-semibold tracking-[0.5em] text-gray-400">LAYAR</p>
                     </div>
 
                     <div class="overflow-x-auto">
                         <div class="mx-auto w-max space-y-2">
                             @foreach ($rows as $label => $seats)
                                 <div class="flex items-center gap-2">
-                                    <span class="w-6 text-right text-xs font-semibold text-gray-500">{{ $label }}</span>
+                                    <span class="w-6 text-right font-display text-lg text-gray-500">{{ $label }}</span>
                                     <div class="flex gap-1.5">
                                         @foreach ($seats as $item)
                                             @php $seat = $item['seat']; @endphp
                                             {{-- Warna kursi diatur Alpine (seatClass) agar bisa berubah saat status diperbarui. --}}
-                                            <label class="relative flex h-9 w-9 items-center justify-center rounded-t-lg text-[11px] font-medium select-none"
+                                            <label class="relative flex h-9 w-9 items-center justify-center rounded-t-xl rounded-b-md text-[11px] font-medium transition duration-150 select-none"
                                                    :class="seatClass({{ $seat->id }})"
                                                    title="{{ $seat->code }} – {{ $item['occupied'] ? 'Terisi' : 'Tersedia' }}"
                                                    :title="@js($seat->code) + ' – ' + (isOccupied({{ $seat->id }}) ? 'Terisi' : 'Tersedia')"
@@ -141,42 +146,42 @@
                                                        x-model.number="selected"
                                                        :disabled="isOccupied({{ $seat->id }}) || (!selected.includes({{ $seat->id }}) && count >= max)">
                                                 <span>{{ $seat->number }}</span>
-                                                <span class="pointer-events-none absolute inset-0 rounded-t-lg peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500"></span>
+                                                <span class="pointer-events-none absolute inset-0 rounded-t-xl rounded-b-md peer-focus-visible:ring-2 peer-focus-visible:ring-gold-400"></span>
                                             </label>
                                         @endforeach
                                     </div>
-                                    <span class="w-6 text-xs font-semibold text-gray-500">{{ $label }}</span>
+                                    <span class="w-6 font-display text-lg text-gray-500">{{ $label }}</span>
                                 </div>
                             @endforeach
                         </div>
                     </div>
 
                     {{-- Legenda --}}
-                    <div class="mt-6 flex flex-wrap justify-center gap-5 text-xs text-gray-600">
-                        <span class="flex items-center gap-1.5"><span class="h-4 w-4 rounded-t border border-gray-300 bg-white"></span> Tersedia</span>
-                        <span class="flex items-center gap-1.5"><span class="h-4 w-4 rounded-t bg-gray-400"></span> Terisi</span>
-                        <span class="flex items-center gap-1.5"><span class="h-4 w-4 rounded-t bg-indigo-600"></span> Dipilih</span>
+                    <div class="mt-8 flex flex-wrap justify-center gap-6 text-xs text-gray-300">
+                        <span class="flex items-center gap-2"><span class="h-4 w-4 rounded-t-md rounded-b-sm bg-ink-700 ring-1 ring-inset ring-white/10"></span> Tersedia</span>
+                        <span class="flex items-center gap-2"><span class="h-4 w-4 rounded-t-md rounded-b-sm bg-ink-600/70"></span> Terisi</span>
+                        <span class="flex items-center gap-2"><span class="h-4 w-4 rounded-t-md rounded-b-sm bg-gold-400 shadow-glow"></span> Dipilih</span>
                     </div>
 
-                    <p class="mt-3 text-center text-xs text-gray-500" aria-live="polite" data-seat-status-info>
+                    <p class="mt-3 text-center text-xs text-gray-400" aria-live="polite" data-seat-status-info>
                         <span x-show="! problem">Status kursi diperbarui otomatis · terakhir <span x-text="updatedAt"></span></span>
-                        <span x-show="problem" x-cloak x-text="problem" class="text-red-600"></span>
+                        <span x-show="problem" x-cloak x-text="problem" class="text-rose-300"></span>
                     </p>
 
                     <x-input-error :messages="array_merge($errors->get('seats'), $errors->get('seats.*') ? array_merge(...array_values($errors->get('seats.*'))) : [])" class="mt-4 text-center" />
                 </section>
 
                 {{-- Ringkasan & tombol --}}
-                <section class="sticky bottom-0 bg-white rounded-lg shadow-md p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <section class="sticky bottom-3 z-10 flex flex-col gap-3 rounded-2xl border border-gold-400/20 bg-ink-800/95 p-4 shadow-2xl shadow-black/60 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
                     <div class="text-sm">
-                        <p class="text-gray-600">
+                        <p class="text-gray-300">
                             Kursi dipilih:
-                            <span class="font-semibold text-gray-900" x-text="count ? labels : '–'">–</span>
-                            <span class="text-gray-500" x-show="count >= max" x-cloak>(maksimal {{ $maxSeats }} kursi)</span>
+                            <span class="font-semibold text-white" x-text="count ? labels : '–'">–</span>
+                            <span class="text-gray-400" x-show="count >= max" x-cloak>(maksimal {{ $maxSeats }} kursi)</span>
                         </p>
-                        <p class="text-gray-600">
-                            Total: <span class="text-lg font-bold text-gray-900" x-text="rupiah(total)">Rp0</span>
-                            <span class="text-gray-500" x-text="count ? '(' + count + ' × ' + rupiah(price) + ')' : ''"></span>
+                        <p class="text-gray-300">
+                            Total: <span class="text-xl font-bold text-gold-300" x-text="rupiah(total)">Rp0</span>
+                            <span class="text-gray-400" x-text="count ? '(' + count + ' × ' + rupiah(price) + ')' : ''"></span>
                         </p>
                     </div>
                     <x-primary-button x-bind:disabled="count === 0" class="justify-center disabled:opacity-50 disabled:cursor-not-allowed">
