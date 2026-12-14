@@ -4,5 +4,5 @@
       onsubmit="return confirm(@js('Hapus '.$label.'? Tindakan ini tidak bisa dibatalkan.'))">
     @csrf
     @method('DELETE')
-    <button type="submit" class="text-red-600 hover:text-red-800 font-medium">Hapus</button>
+    <button type="submit" class="font-medium text-rose-300 hover:text-rose-200">Hapus</button>
 </form>
