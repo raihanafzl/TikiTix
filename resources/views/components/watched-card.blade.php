@@ -3,9 +3,12 @@
 @php
     $showtime = $booking->showtime;
     $film = $showtime->film;
+    $shareText = 'Saya sudah menonton '.$film->title.' di '.$showtime->studio->cinema->name
+        .' pada '.$showtime->startsAt()->translatedFormat('j F Y').' 🎬 #CineTix';
 @endphp
 
-<div x-data="saveAsImage(@js('watched-'.$booking->booking_code.'.png'))" class="flex flex-col" data-watched="{{ $booking->booking_code }}">
+<div x-data="watchedCard(@js('watched-'.$booking->booking_code.'.png'))" class="flex flex-col"
+     data-watched="{{ $booking->booking_code }}" data-share-text="{{ $shareText }}">
     {{-- Area yang dirender html2canvas --}}
     <article x-ref="card" class="relative overflow-hidden rounded-xl bg-gray-900 text-white shadow-md">
         <div class="relative aspect-[2/3] w-full">
@@ -35,10 +38,20 @@
         </div>
     </article>
 
-    <button type="button" @click="save" :disabled="saving" data-html2canvas-ignore
-            class="mt-2 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50">
-        <span x-show="!saving">Simpan sebagai gambar</span>
-        <span x-show="saving" x-cloak>Menyimpan…</span>
-    </button>
+    <div class="mt-2 flex flex-col gap-2" data-html2canvas-ignore>
+        <button type="button" @click="share" :disabled="busy" data-share
+                class="inline-flex items-center justify-center gap-1 rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 disabled:opacity-50">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.7 13.3l6.6 3.4M15.3 7.3l-6.6 3.4M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zm12 7a3 3 0 100-6 3 3 0 000 6z"/>
+            </svg>
+            Bagikan
+        </button>
+        <button type="button" @click="save" :disabled="busy"
+                class="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50">
+            <span x-show="!busy">Simpan sebagai gambar</span>
+            <span x-show="busy" x-cloak>Memproses…</span>
+        </button>
+    </div>
+    <p x-show="info" x-text="info" x-cloak class="mt-1 text-xs text-gray-600" role="status"></p>
     <p x-show="error" x-text="error" x-cloak class="mt-1 text-xs text-red-600" role="alert"></p>
 </div>
