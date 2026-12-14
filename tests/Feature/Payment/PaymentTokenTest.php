@@ -34,7 +34,7 @@ class PaymentTokenTest extends PaymentTestCase
         $this->assertSame(['SEAT-A1', 'SEAT-A2'], array_column($params['item_details'], 'id'));
         $this->assertSame(100000, array_sum(array_map(fn ($i) => $i['price'] * $i['quantity'], $params['item_details'])));
         $this->assertSame($booking->user->email, $params['customer_details']['email']);
-        $this->assertSame(['start_time' => '2026-12-04 10:02:30 +0000', 'unit' => 'minute', 'duration' => 7], $params['expiry']);
+        $this->assertSame(['start_time' => '2026-12-04 10:02:30 +0700', 'unit' => 'minute', 'duration' => 7], $params['expiry']);
         $this->assertSame(route('bookings.show', $booking), $params['callbacks']['finish']);
     }
 
