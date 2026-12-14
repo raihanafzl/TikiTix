@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\BookingStatus;
 use App\Enums\PaymentChannel;
+use App\Exceptions\BusinessRuleException;
 use App\Exceptions\PaymentGatewayException;
 use App\Models\Booking;
 use App\Services\PaymentService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -42,5 +45,28 @@ class PaymentController extends Controller
             'token' => $token,
             'redirect' => route('bookings.show', $booking),
         ]);
+    }
+
+    /**
+     * Cek status pembayaran langsung ke Midtrans (dipanggil otomatis setelah popup
+     * Snap selesai, atau lewat tombol "Cek status pembayaran").
+     */
+    public function sync(Request $request, Booking $booking): RedirectResponse
+    {
+        abort_unless($booking->user_id === $request->user()->id, 403, 'Pemesanan ini bukan milik Anda.');
+
+        $back = redirect()->route('bookings.show', $booking);
+
+        try {
+            $booking = $this->payments->syncStatus($booking);
+        } catch (BusinessRuleException|PaymentGatewayException $e) {
+            return $back->with('error', $e->getMessage());
+        }
+
+        return match ($booking->status) {
+            BookingStatus::Paid => $back->with('success', 'Pembayaran berhasil! E-ticket Anda sudah terbit.'),
+            BookingStatus::Pending => $back->with('info', 'Pembayaran belum kami terima. Selesaikan pembayaran, lalu cek lagi.'),
+            default => $back->with('error', 'Pembayaran gagal atau kedaluwarsa, kursi sudah dilepas. Silakan pesan ulang.'),
+        };
     }
 }

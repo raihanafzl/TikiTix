@@ -68,7 +68,8 @@
                         </p>
                         <p class="mt-1" x-show="left === 0" x-cloak>Waktu habis. Kursi akan dilepas dan pemesanan menjadi kedaluwarsa.</p>
                         @if ($booking->payment?->snap_token)
-                            <p class="mt-2">Menunggu konfirmasi pembayaran dari Midtrans. Status akan diperbarui otomatis; muat ulang halaman ini beberapa saat lagi.</p>
+                            <p class="mt-2">Sudah membayar? Tekan tombol di bawah untuk mengecek status pembayaran ke Midtrans.</p>
+                            @include('bookings._sync-button')
                         @endif
                         <a href="{{ route('checkout.show', $booking) }}" class="mt-2 inline-block font-semibold text-gold-300 hover:underline">
                             {{ $booking->payment?->snap_token ? 'Kembali ke checkout' : 'Lanjut ke checkout' }} &rarr;
@@ -88,6 +89,10 @@
                 @elseif ($booking->status === BookingStatus::Pending || $booking->status === BookingStatus::Expired)
                     <div class="rounded-xl bg-ink-850 border border-white/10 p-4 text-sm text-gray-200">
                         Batas waktu pembayaran sudah lewat. Silakan <a href="{{ route('films.show', $showtime->film) }}" class="text-gold-300 hover:underline">pesan ulang</a>.
+                        @if ($booking->status === BookingStatus::Pending && $booking->payment?->snap_token)
+                            <p class="mt-2">Sempat membayar sebelum waktu habis? Cek dulu statusnya:</p>
+                            @include('bookings._sync-button')
+                        @endif
                     </div>
                 @endif
             </section>

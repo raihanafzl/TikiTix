@@ -13,6 +13,14 @@ class FakeSnapGateway implements SnapGateway
 
     public bool $fail = false;
 
+    /** Respons GET status; null = transaksi belum ada (404). */
+    public ?array $status = null;
+
+    public bool $failStatus = false;
+
+    /** @var array<int, string> order_id yang dicek statusnya */
+    public array $statusChecks = [];
+
     public function createToken(array $params): string
     {
         if ($this->fail) {
@@ -22,5 +30,16 @@ class FakeSnapGateway implements SnapGateway
         $this->calls[] = $params;
 
         return 'snap-token-'.count($this->calls);
+    }
+
+    public function transactionStatus(string $orderId): ?array
+    {
+        $this->statusChecks[] = $orderId;
+
+        if ($this->failStatus) {
+            throw new RuntimeException('cURL Error: Could not resolve host api.sandbox.midtrans.com');
+        }
+
+        return $this->status;
     }
 }

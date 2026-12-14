@@ -34,6 +34,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/checkout/{booking}/bayar', [PaymentController::class, 'token'])->middleware('verified')->name('payments.token');
     Route::get('/riwayat', [BookingController::class, 'index'])->name('bookings.index');
     Route::get('/pesanan/{booking}', [BookingController::class, 'show'])->name('bookings.show');
+    Route::post('/pesanan/{booking}/cek-status', [PaymentController::class, 'sync'])->middleware('throttle:10,1')->name('payments.sync');
     Route::get('/tiket/{booking}', [TicketController::class, 'show'])->name('tickets.show');
 
     Route::post('/film/{film}/ulasan', [ReviewController::class, 'store'])->name('reviews.store');
