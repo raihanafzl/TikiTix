@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             CinemaSeeder::class,
             FilmSeeder::class,
             ShowtimeSeeder::class,
+            AudienceSeeder::class,
         ]);
     }
 }
