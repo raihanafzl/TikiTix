@@ -39,7 +39,7 @@ Folder `public/build` tidak ikut di Git, jadi nanti di-upload manual (lihat lang
 
 Taruh aplikasi **di luar** `public_html`, misalnya `~/tikitix`:
 
-- cPanel > *Git Version Control* > *Create* > clone `https://github.com/raihanafzl/cinetix2` ke `/home/<akun>/tikitix`, **atau**
+- cPanel > *Git Version Control* > *Create* > clone `https://github.com/raihanafzl/TikiTix` ke `/home/<akun>/tikitix`, **atau**
 - upload zip repo lewat *File Manager* lalu ekstrak (tanpa `node_modules`, `vendor`, `.env`, `public/hot`).
 
 Lalu upload isi `public/build` dari laptop ke `~/tikitix/public/build`.
