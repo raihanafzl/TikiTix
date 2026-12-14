@@ -52,6 +52,10 @@
             <span x-show="busy" x-cloak>Memproses…</span>
         </button>
     </div>
+    <a href="{{ route('films.show', $film) }}#ulasan" class="mt-2 inline-flex items-center justify-center gap-1 text-xs font-semibold text-gold-300 hover:text-gold-200" data-review-link>
+        <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.25 4.1 1 5.85L10 14.9l-5.25 2.75 1-5.85L1.5 7.7l5.9-.9L10 1.5z"/></svg>
+        Beri ulasan
+    </a>
     <p x-show="info" x-text="info" x-cloak class="mt-1 text-xs text-gray-400" role="status"></p>
     <p x-show="error" x-text="error" x-cloak class="mt-1 text-xs text-rose-300" role="alert"></p>
 </div>

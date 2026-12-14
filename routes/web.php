@@ -7,6 +7,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\MidtransNotificationController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SeatSelectionController;
 use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
@@ -30,6 +31,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/riwayat', [BookingController::class, 'index'])->name('bookings.index');
     Route::get('/pesanan/{booking}', [BookingController::class, 'show'])->name('bookings.show');
     Route::get('/tiket/{booking}', [TicketController::class, 'show'])->name('tickets.show');
+
+    Route::post('/film/{film}/ulasan', [ReviewController::class, 'store'])->name('reviews.store');
+    Route::delete('/film/{film}/ulasan', [ReviewController::class, 'destroy'])->name('reviews.destroy');
 });
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
@@ -41,6 +45,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('transaksi', [Admin\TransactionController::class, 'index'])->name('transactions.index');
     Route::get('tiket', [Admin\TicketValidationController::class, 'index'])->name('tickets.index');
     Route::post('tiket/{booking}/check-in', [Admin\TicketValidationController::class, 'checkIn'])->name('tickets.checkin');
+    Route::get('ulasan', [Admin\ReviewController::class, 'index'])->name('reviews.index');
+    Route::delete('ulasan/{review}', [Admin\ReviewController::class, 'destroy'])->name('reviews.destroy');
 });
 
 require __DIR__.'/auth.php';

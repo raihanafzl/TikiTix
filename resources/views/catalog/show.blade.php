@@ -32,6 +32,13 @@
                         <div><dt class="sr-only">Rating usia</dt><dd><span class="rounded border border-white/25 px-1.5 text-xs font-semibold">{{ $film->rating }}</span></dd></div>
                         <div><dt class="inline text-gray-500">Rilis:</dt> <dd class="inline">{{ $film->release_date->translatedFormat('j F Y') }}</dd></div>
                     </dl>
+                    @if ($reviewSummary['count'] > 0)
+                        <a href="#ulasan" class="mt-3 inline-flex items-center gap-2 rounded-full bg-black/30 px-3 py-1 text-sm ring-1 ring-white/10 transition hover:ring-gold-400/60" data-film-rating>
+                            <x-star-rating :value="$reviewSummary['average']" />
+                            <span class="font-bold text-white">{{ number_format($reviewSummary['average'], 1, ',', '') }}</span>
+                            <span class="text-gray-400">({{ $reviewSummary['count'] }} ulasan)</span>
+                        </a>
+                    @endif
                     <p class="mt-4 max-w-2xl leading-relaxed text-gray-300">{{ $film->synopsis }}</p>
                 </div>
             </div>
@@ -120,6 +127,8 @@
                     @endif
                 @endif
             </section>
+
+            @include('catalog._reviews')
         </div>
     </div>
 </x-app-layout>

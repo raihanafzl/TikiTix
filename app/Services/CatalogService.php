@@ -22,6 +22,8 @@ class CatalogService
     public function films(CatalogFilters $filters): LengthAwarePaginator
     {
         $query = Film::query()
+            ->withAvg('reviews', 'rating')
+            ->withCount('reviews')
             ->where('status', $filters->tab)
             // Karakter % / _ dari pengguna dibiarkan: hanya memperluas hasil, tidak berbahaya.
             ->when($filters->search, fn (Builder $q, string $s) => $q->where('title', 'like', '%'.$s.'%'));
