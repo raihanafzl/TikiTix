@@ -5,7 +5,8 @@
 
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Checkout</h2>
+        <h2 class="display-title text-4xl leading-none">Checkout</h2>
+        <p class="mt-1 text-sm text-gray-400">Langkah terakhir sebelum kursimu terkunci.</p>
     </x-slot>
 
     <div class="py-8">
@@ -29,8 +30,8 @@
                     },
                  }"
                  x-init="tick(); setInterval(() => tick(), 1000)"
-                 :class="left <= 120 ? 'bg-red-50 border-red-200 text-red-900' : 'bg-amber-50 border-amber-200 text-amber-900'"
-                 class="rounded-lg border bg-amber-50 border-amber-200 text-amber-900 p-4 flex items-center justify-between gap-4"
+                 :class="left <= 120 ? 'bg-rose-500/10 border-rose-400/30 text-rose-200' : 'bg-amber-400/10 border-amber-400/30 text-amber-100'"
+                 class="rounded-2xl border bg-amber-400/10 border-amber-400/30 text-amber-100 p-4 flex items-center justify-between gap-4"
                  role="timer" aria-live="polite">
                 <div class="text-sm">
                     <p class="font-semibold">Selesaikan pembayaran sebelum {{ $booking->expires_at->format('H:i') }}</p>
@@ -39,57 +40,57 @@
                 </div>
                 <div class="text-right">
                     <p class="text-xs">Sisa waktu</p>
-                    <p class="font-mono text-3xl font-bold tabular-nums" x-text="label" data-countdown>{{ sprintf('%02d:%02d', intdiv($secondsLeft, 60), $secondsLeft % 60) }}</p>
+                    <p class="font-display text-5xl leading-none tabular-nums tracking-wider" x-text="label" data-countdown>{{ sprintf('%02d:%02d', intdiv($secondsLeft, 60), $secondsLeft % 60) }}</p>
                 </div>
             </div>
 
             {{-- Ringkasan --}}
-            <section class="bg-white rounded-lg shadow-sm p-6" aria-labelledby="judul-ringkasan">
+            <section class="panel p-6" aria-labelledby="judul-ringkasan">
                 <div class="flex flex-wrap items-start justify-between gap-3">
-                    <h3 id="judul-ringkasan" class="text-lg font-semibold text-gray-900">Ringkasan Pemesanan</h3>
-                    <p class="text-sm text-gray-500">Kode: <span class="font-mono font-semibold text-gray-900">{{ $booking->booking_code }}</span></p>
+                    <h3 id="judul-ringkasan" class="display-title text-2xl">Ringkasan Pemesanan</h3>
+                    <p class="text-sm text-gray-400">Kode: <span class="font-mono font-semibold text-white">{{ $booking->booking_code }}</span></p>
                 </div>
 
-                <dl class="mt-4 divide-y text-sm">
+                <dl class="mt-4 divide-y divide-white/5 text-sm">
                     <div class="flex justify-between gap-4 py-2">
-                        <dt class="text-gray-500">Film</dt>
-                        <dd class="text-right font-medium text-gray-900">{{ $showtime->film->title }}</dd>
+                        <dt class="text-gray-400">Film</dt>
+                        <dd class="text-right font-medium text-white">{{ $showtime->film->title }}</dd>
                     </div>
                     <div class="flex justify-between gap-4 py-2">
-                        <dt class="text-gray-500">Bioskop</dt>
-                        <dd class="text-right font-medium text-gray-900">{{ $studio->cinema->name }}, {{ $studio->cinema->city }}</dd>
+                        <dt class="text-gray-400">Bioskop</dt>
+                        <dd class="text-right font-medium text-white">{{ $studio->cinema->name }}, {{ $studio->cinema->city }}</dd>
                     </div>
                     <div class="flex justify-between gap-4 py-2">
-                        <dt class="text-gray-500">Studio</dt>
-                        <dd class="text-right font-medium text-gray-900">{{ $studio->name }} ({{ $studio->type->label() }})</dd>
+                        <dt class="text-gray-400">Studio</dt>
+                        <dd class="text-right font-medium text-white">{{ $studio->name }} ({{ $studio->type->label() }})</dd>
                     </div>
                     <div class="flex justify-between gap-4 py-2">
-                        <dt class="text-gray-500">Tanggal</dt>
-                        <dd class="text-right font-medium text-gray-900">{{ $showtime->startsAt()->translatedFormat('l, j F Y') }}</dd>
+                        <dt class="text-gray-400">Tanggal</dt>
+                        <dd class="text-right font-medium text-white">{{ $showtime->startsAt()->translatedFormat('l, j F Y') }}</dd>
                     </div>
                     <div class="flex justify-between gap-4 py-2">
-                        <dt class="text-gray-500">Jam</dt>
-                        <dd class="text-right font-medium text-gray-900">{{ $showtime->startsAt()->format('H:i') }}–{{ $showtime->endsAt()->format('H:i') }}</dd>
+                        <dt class="text-gray-400">Jam</dt>
+                        <dd class="text-right font-medium text-white">{{ $showtime->startsAt()->format('H:i') }}–{{ $showtime->endsAt()->format('H:i') }}</dd>
                     </div>
                     <div class="flex justify-between gap-4 py-2">
-                        <dt class="text-gray-500">Kursi</dt>
-                        <dd class="text-right font-medium text-gray-900">{{ $seatCodes->implode(', ') }}</dd>
+                        <dt class="text-gray-400">Kursi</dt>
+                        <dd class="text-right font-medium text-white">{{ $seatCodes->implode(', ') }}</dd>
                     </div>
                     <div class="flex justify-between gap-4 py-2">
-                        <dt class="text-gray-500">Harga</dt>
-                        <dd class="text-right text-gray-900">
+                        <dt class="text-gray-400">Harga</dt>
+                        <dd class="text-right text-white">
                             {{ $seatCodes->count() }} × {{ $rupiah($pricePerSeat) }}
-                            <span class="text-gray-500">({{ $showtime->isWeekend() ? 'weekend' : 'weekday' }})</span>
+                            <span class="text-gray-400">({{ $showtime->isWeekend() ? 'weekend' : 'weekday' }})</span>
                         </dd>
                     </div>
-                    <div class="flex justify-between gap-4 pt-3">
-                        <dt class="font-semibold text-gray-900">Total</dt>
-                        <dd class="text-right text-xl font-bold text-gray-900">{{ $rupiah($booking->total_price) }}</dd>
+                    <div class="mt-2 flex items-center justify-between gap-4 border-t-2 border-dashed border-white/15 pt-4">
+                        <dt class="font-semibold text-white">Total</dt>
+                        <dd class="text-right text-3xl font-extrabold tracking-tight text-gold-300">{{ $rupiah($booking->total_price) }}</dd>
                     </div>
                 </dl>
             </section>
 
-            <section class="bg-white rounded-lg shadow-sm p-6 space-y-4"
+            <section class="panel space-y-4 p-6"
                      x-data="{
                         channel: @js($booking->payment?->channel?->value),
                         loading: false,
@@ -134,16 +135,16 @@
                         },
                      }">
                 <fieldset>
-                    <legend class="text-lg font-semibold text-gray-900">Metode Pembayaran</legend>
+                    <legend class="display-title text-2xl">Metode Pembayaran</legend>
                     <div class="mt-3 grid gap-3 sm:grid-cols-2" data-payment-channels>
                         @foreach (\App\Enums\PaymentChannel::cases() as $option)
-                            <label class="flex cursor-pointer items-start gap-3 rounded-lg border p-4 transition"
-                                   :class="channel === @js($option->value) ? 'border-indigo-600 bg-indigo-50 ring-1 ring-indigo-600' : 'border-gray-200 hover:border-gray-300'">
+                            <label class="flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition"
+                                   :class="channel === @js($option->value) ? 'border-gold-400 bg-gold-400/10 ring-1 ring-gold-400' : 'border-white/10 bg-ink-850/60 hover:border-white/25'">
                                 <input type="radio" name="channel" value="{{ $option->value }}" x-model="channel"
-                                       class="mt-1 border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                                       class="mt-1 border-white/15 text-gold-300 focus:ring-gold-400">
                                 <span>
-                                    <span class="block font-semibold text-gray-900">{{ $option->label() }}</span>
-                                    <span class="block text-sm text-gray-600">{{ $option->description() }}</span>
+                                    <span class="block font-semibold text-white">{{ $option->label() }}</span>
+                                    <span class="block text-sm text-gray-300">{{ $option->description() }}</span>
                                 </span>
                             </label>
                         @endforeach
@@ -151,14 +152,14 @@
                 </fieldset>
 
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <p class="text-sm text-gray-600">Pembayaran diproses aman oleh Midtrans (mode sandbox).</p>
+                    <p class="text-sm text-gray-300">Pembayaran diproses aman oleh Midtrans (mode sandbox).</p>
                     <x-primary-button type="button" id="tombol-bayar" class="justify-center disabled:opacity-50"
                                       x-on:click="pay()" x-bind:disabled="loading || ! channel">
                         <span x-show="! loading">Bayar Sekarang</span>
                         <span x-show="loading" x-cloak>Memproses…</span>
                     </x-primary-button>
                 </div>
-                <p x-show="error" x-text="error" x-cloak class="text-sm text-red-600" role="alert"></p>
+                <p x-show="error" x-text="error" x-cloak class="text-sm text-rose-300" role="alert"></p>
             </section>
 
             <script src="{{ $snapJsUrl }}" data-client-key="{{ $clientKey }}"></script>

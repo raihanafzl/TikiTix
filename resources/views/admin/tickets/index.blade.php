@@ -1,8 +1,8 @@
 @php
     $tones = [
-        'success' => 'border-green-300 bg-green-50 text-green-900',
-        'warning' => 'border-amber-300 bg-amber-50 text-amber-900',
-        'danger' => 'border-red-300 bg-red-50 text-red-900',
+        'success' => 'border-emerald-400/40 bg-emerald-500/10 text-emerald-200',
+        'warning' => 'border-amber-400/40 bg-amber-400/10 text-amber-100',
+        'danger' => 'border-rose-400/40 bg-rose-500/10 text-rose-200',
     ];
     $badges = [
         'success' => 'bg-green-600',
@@ -12,7 +12,7 @@
 @endphp
 
 <x-admin-layout title="Validasi Tiket">
-    <form method="GET" action="{{ route('admin.tickets.index') }}" class="bg-white shadow-sm rounded-lg p-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+    <form method="GET" action="{{ route('admin.tickets.index') }}" class="panel p-4 flex flex-col gap-3 sm:flex-row sm:items-end">
         <div class="flex-1">
             <x-input-label for="kode" value="Kode booking" />
             <x-text-input id="kode" name="kode" class="mt-1 block w-full font-mono uppercase tracking-wider"

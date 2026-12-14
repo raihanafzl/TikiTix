@@ -2,7 +2,7 @@
 
 <div class="grid gap-4 sm:grid-cols-2">
     <x-admin-field name="film_id" label="Film">
-        <select id="film_id" name="film_id" required class="block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+        <select id="film_id" name="film_id" required class="block w-full border-white/15 focus:border-gold-400 focus:ring-gold-400 rounded-md shadow-sm">
             <option value="">— Pilih film —</option>
             @foreach ($films as $film)
                 <option value="{{ $film->id }}" @selected((int) old('film_id', $showtime->film_id) === $film->id)>
@@ -13,7 +13,7 @@
     </x-admin-field>
 
     <x-admin-field name="studio_id" label="Studio">
-        <select id="studio_id" name="studio_id" required class="block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+        <select id="studio_id" name="studio_id" required class="block w-full border-white/15 focus:border-gold-400 focus:ring-gold-400 rounded-md shadow-sm">
             <option value="">— Pilih studio —</option>
             @foreach ($studios as $studio)
                 <option value="{{ $studio->id }}" @selected((int) old('studio_id', $showtime->studio_id) === $studio->id)>
@@ -47,5 +47,5 @@
 
 <div class="mt-6 flex items-center gap-4">
     <x-primary-button>Simpan</x-primary-button>
-    <a href="{{ route('admin.showtimes.index') }}" class="text-sm text-gray-600 hover:underline">Batal</a>
+    <a href="{{ route('admin.showtimes.index') }}" class="text-sm text-gray-300 hover:underline">Batal</a>
 </div>
