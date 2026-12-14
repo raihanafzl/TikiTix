@@ -8,13 +8,13 @@
         x-show="open"
         x-transition.opacity.duration.150ms
         @keydown.escape.window="open = false"
-        aria-label="Asisten Tanya CineTix"
+        aria-label="Asisten Tanya TikiTix"
         class="panel mb-3 flex max-h-[75vh] w-[calc(100vw-2.5rem)] flex-col overflow-hidden sm:w-96"
     >
         <header class="flex items-center justify-between gap-2 border-b border-white/10 bg-ink-900/90 px-4 py-3">
             <div class="flex items-center gap-2">
                 <span class="inline-block h-2.5 w-2.5 rounded-full bg-gold-400"></span>
-                <h2 class="display-title text-2xl leading-none">Tanya CineTix</h2>
+                <h2 class="display-title text-2xl leading-none">Tanya TikiTix</h2>
             </div>
 
             <div class="flex items-center gap-2">
@@ -72,7 +72,7 @@
                 maxlength="500"
                 :disabled="loading"
                 placeholder="Tulis pertanyaanmu…"
-                aria-label="Pertanyaan untuk asisten CineTix"
+                aria-label="Pertanyaan untuk asisten TikiTix"
                 class="block w-full text-sm"
             />
             <button
@@ -96,7 +96,7 @@
             <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd" d="M10 2c-4.418 0-8 2.91-8 6.5 0 1.855.96 3.53 2.5 4.715V17l3.356-1.864c.69.11 1.407.164 2.144.164 4.418 0 8-2.91 8-6.5S14.418 2 10 2Z" clip-rule="evenodd" />
             </svg>
-            <span>Tanya CineTix</span>
+            <span>Tanya TikiTix</span>
         </button>
     </div>
 </div>

@@ -5,7 +5,7 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="flex shrink-0 items-center">
-                    <a href="{{ route('home') }}" aria-label="CineTix – Beranda">
+                    <a href="{{ route('home') }}" aria-label="TikiTix – Beranda">
                         <x-application-logo />
                     </a>
                 </div>

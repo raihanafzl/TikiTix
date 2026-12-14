@@ -123,7 +123,7 @@ class AudienceSeeder extends Seeder
         $booking = Booking::create([
             'user_id' => $user->id,
             'showtime_id' => $showtime->id,
-            'booking_code' => 'CTX-'.Str::upper(Str::random(8)),
+            'booking_code' => 'TTX-'.Str::upper(Str::random(8)),
             'total_price' => $price * $seats,
             'status' => BookingStatus::Paid,
             'expires_at' => null,

@@ -13,7 +13,7 @@ class CinemaFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => 'CineTix '.fake()->unique()->city(),
+            'name' => 'TikiTix '.fake()->unique()->city(),
             'city' => fake()->city(),
             'address' => fake()->streetAddress(),
         ];

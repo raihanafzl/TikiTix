@@ -9,13 +9,13 @@ use Tests\Feature\Booking\BookingTestCase;
 
 /**
  * Uji asap desain: setiap halaman terbuka normal dan memakai tema "bioskop gelap"
- * (layout bertanda data-theme) serta wordmark CineTix. Hak akses tidak berubah.
+ * (layout bertanda data-theme) serta wordmark TikiTix. Hak akses tidak berubah.
  */
 class DesignSmokeTest extends BookingTestCase
 {
     private const THEME = 'data-theme="bioskop-gelap"';
 
-    private const BRAND = 'data-brand="cinetix"';
+    private const BRAND = 'data-brand="tikitix"';
 
     private function assertThemed($response): void
     {

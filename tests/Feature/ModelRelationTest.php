@@ -73,11 +73,11 @@ class ModelRelationTest extends TestCase
 
     public function test_booking_code_duplikat_ditolak(): void
     {
-        Booking::factory()->create(['booking_code' => 'CTX-SAMA']);
+        Booking::factory()->create(['booking_code' => 'TTX-SAMA']);
 
         $this->expectException(UniqueConstraintViolationException::class);
 
-        Booking::factory()->create(['booking_code' => 'CTX-SAMA']);
+        Booking::factory()->create(['booking_code' => 'TTX-SAMA']);
     }
 
     public function test_satu_booking_hanya_boleh_punya_satu_payment(): void

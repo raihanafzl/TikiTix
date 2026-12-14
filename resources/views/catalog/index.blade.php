@@ -59,7 +59,7 @@
         <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <h2 class="display-title text-4xl">Film di CineTix</h2>
+                    <h2 class="display-title text-4xl">Film di TikiTix</h2>
                     <p class="text-sm text-gray-400">Pilih film, jadwal, dan kursi favoritmu.</p>
                 </div>
 

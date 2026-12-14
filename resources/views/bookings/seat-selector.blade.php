@@ -1,4 +1,4 @@
-<div x-data="cineTixSeatTransition()" x-init="init()" class="relative w-full">
+<div x-data="tikiTixSeatTransition()" x-init="init()" class="relative w-full">
     <style>
         :root {
             --cinema-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -9,7 +9,7 @@
             --origin-y: 45%;
         }
 
-        .cinetix-3d-viewport {
+        .tikitix-3d-viewport {
             position: relative;
             width: 100%;
             min-height: 760px;
@@ -23,7 +23,7 @@
         }
 
         /* Layer 1: Peta Kursi 2D */
-        .cinetix-2d-layer {
+        .tikitix-2d-layer {
             position: absolute;
             inset: 0;
             display: flex;
@@ -39,25 +39,25 @@
             background: radial-gradient(circle at 50% 8%, rgba(251, 191, 36, 0.06), #09080A 65%);
         }
 
-        .cinetix-2d-layer.is-diving {
+        .tikitix-2d-layer.is-diving {
             transform: translate3d(0px, 90px, 320px) rotateX(65deg) scale(2.25);
             opacity: 0;
             filter: blur(2px);
             pointer-events: none;
         }
 
-        .cinetix-screen-arc {
+        .tikitix-screen-arc {
             filter: drop-shadow(0 6px 20px rgba(251, 191, 36, 0.35));
             transition: transform 0.9s var(--dive-ease), opacity 0.7s ease;
         }
 
-        .cinetix-2d-layer.is-diving .cinetix-screen-arc {
+        .tikitix-2d-layer.is-diving .tikitix-screen-arc {
             transform: translateY(-22px) scaleX(1.3);
             opacity: 0.2;
         }
 
         /* Tombol Kursi */
-        .cinetix-seat-btn {
+        .tikitix-seat-btn {
             position: relative;
             aspect-ratio: 1 / 0.92;
             border-radius: 7px;
@@ -75,19 +75,19 @@
             user-select: none;
         }
 
-        .cinetix-seat-btn:hover:not(:disabled) {
+        .tikitix-seat-btn:hover:not(:disabled) {
             transform: translateY(-2px) scale(1.07);
             border-color: rgba(251, 191, 36, 0.65);
             color: #ffffff;
         }
 
-        .cinetix-seat-btn.is-vip {
+        .tikitix-seat-btn.is-vip {
             border-radius: 9px;
             background: linear-gradient(180deg, #5E1D27 0%, #370E14 100%);
             border-color: rgba(245, 158, 11, 0.4);
         }
 
-        .cinetix-seat-btn.is-occupied {
+        .tikitix-seat-btn.is-occupied {
             background: #1A181D;
             border-color: rgba(255, 255, 255, 0.05);
             color: transparent;
@@ -95,7 +95,7 @@
             opacity: 0.45;
         }
 
-        .cinetix-seat-btn.is-selected {
+        .tikitix-seat-btn.is-selected {
             background: linear-gradient(180deg, #86EFAC 0%, #4ADE80 100%);
             border-color: #DCFCE7;
             color: #052E16;
@@ -105,7 +105,7 @@
         }
 
         /* Layer 2: Tampilan Perspektif 3D */
-        .cinetix-3d-layer {
+        .tikitix-3d-layer {
             position: absolute;
             inset: 0;
             display: flex;
@@ -118,14 +118,14 @@
             z-index: 10;
         }
 
-        .cinetix-3d-layer.is-active {
+        .tikitix-3d-layer.is-active {
             opacity: 1;
             transform: scale(1) translateZ(0px);
             pointer-events: auto;
             z-index: 30;
         }
 
-        .cinetix-theater-stage {
+        .tikitix-theater-stage {
             position: relative;
             width: 100%;
             height: 58%;
@@ -138,7 +138,7 @@
             justify-content: center;
         }
 
-        .cinetix-screen-3d {
+        .tikitix-screen-3d {
             position: relative;
             width: 88%;
             aspect-ratio: 2.15 / 1;
@@ -149,7 +149,7 @@
             transition: transform 0.65s var(--cinema-ease);
         }
 
-        .cinetix-foreground-seats {
+        .tikitix-foreground-seats {
             position: absolute;
             bottom: -14px;
             left: -8%;
@@ -165,12 +165,12 @@
             z-index: 15;
         }
 
-        .cinetix-3d-layer.is-active .cinetix-foreground-seats.has-front-row {
+        .tikitix-3d-layer.is-active .tikitix-foreground-seats.has-front-row {
             transform: translateY(0px) scale(1);
             opacity: 1;
         }
 
-        .cinetix-headrest {
+        .tikitix-headrest {
             width: 44%;
             height: 100%;
             border-radius: 24px 24px 0 0;
@@ -178,7 +178,7 @@
             box-shadow: inset 0 2px 7px rgba(255, 175, 175, 0.3), 0 -10px 28px rgba(0, 0, 0, 0.82);
         }
 
-        .cinetix-detail-sheet {
+        .tikitix-detail-sheet {
             position: relative;
             flex: 1;
             margin-top: -22px;
@@ -195,12 +195,12 @@
             transition: transform 0.75s var(--dive-ease) 0.12s, opacity 0.55s ease 0.12s;
         }
 
-        .cinetix-3d-layer.is-active .cinetix-detail-sheet {
+        .tikitix-3d-layer.is-active .tikitix-detail-sheet {
             transform: translateY(0);
             opacity: 1;
         }
 
-        .cinetix-mini-dot {
+        .tikitix-mini-dot {
             width: 5px;
             height: 5px;
             border-radius: 1.5px;
@@ -208,9 +208,9 @@
         }
     </style>
 
-    <div class="cinetix-3d-viewport" id="cinetix-viewport">
+    <div class="tikitix-3d-viewport" id="tikitix-viewport">
         <!-- LAYER 1: DENAH KURSI 2D -->
-        <section class="cinetix-2d-layer" :class="{ 'is-diving': is3DMode }">
+        <section class="tikitix-2d-layer" :class="{ 'is-diving': is3DMode }">
             <div class="px-5 pt-4 pb-2 text-center">
                 <p class="text-xs font-semibold text-amber-400 tracking-wide">
                     {{ $showtime->film->title ?? 'Film Bioskop' }} • {{ $showtime->studio->name ?? 'Studio' }}
@@ -221,7 +221,7 @@
 
                 <!-- Layar Bioskop Melengkung -->
                 <div class="relative w-full pt-3 pb-1 flex flex-col items-center">
-                    <svg viewBox="0 0 360 34" class="w-full max-w-[360px] h-7 overflow-visible cinetix-screen-arc">
+                    <svg viewBox="0 0 360 34" class="w-full max-w-[360px] h-7 overflow-visible tikitix-screen-arc">
                         <defs>
                             <linearGradient id="cineArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                                 <stop offset="0%" stop-color="rgba(251,191,36,0.1)" />
@@ -236,7 +236,7 @@
             </div>
 
             <!-- Grid Kursi 8 Baris x 12 Kolom -->
-            <div id="cinetix-seat-grid" class="flex-1 px-3 sm:px-6 flex flex-col justify-center space-y-1.5">
+            <div id="tikitix-seat-grid" class="flex-1 px-3 sm:px-6 flex flex-col justify-center space-y-1.5">
                 <template x-for="rowChar in rows" :key="rowChar">
                     <div class="grid grid-cols-[18px_repeat(12,minmax(0,1fr))_18px] items-center gap-1 sm:gap-1.5 max-w-[440px] w-full mx-auto">
                         <span class="text-[10px] font-semibold text-zinc-500 text-center" x-text="rowChar"></span>
@@ -248,7 +248,7 @@
                                 :disabled="occupiedSeats.has(`${rowChar}${col}`)"
                                 @click="handleSeatClick(`${rowChar}${col}`, $event.currentTarget)"
                                 :class="[
-                                    'cinetix-seat-btn',
+                                    'tikitix-seat-btn',
                                     (rowChar === 'G' || rowChar === 'H') ? 'is-vip' : '',
                                     occupiedSeats.has(`${rowChar}${col}`) ? 'is-occupied' : '',
                                     selectedSeat === `${rowChar}${col}` ? 'is-selected' : '',
@@ -297,7 +297,7 @@
         </section>
 
         <!-- LAYER 2: PERSPEKTIF 3D KURSI -->
-        <section class="cinetix-3d-layer" :class="{ 'is-active': is3DMode }">
+        <section class="tikitix-3d-layer" :class="{ 'is-active': is3DMode }">
             <!-- Kontrol Atas -->
             <div class="absolute top-3 left-4 right-4 z-30 flex items-center justify-between">
                 <button
@@ -325,29 +325,29 @@
             </div>
 
             <!-- Panggung 3D -->
-            <div class="cinetix-theater-stage">
-                <div class="cinetix-screen-3d" :style="screen3DStyle()">
+            <div class="tikitix-theater-stage">
+                <div class="tikitix-screen-3d" :style="screen3DStyle()">
                     @if(!empty($showtime->film->poster))
                         <img src="{{ asset('storage/' . $showtime->film->poster) }}" alt="{{ $showtime->film->title }}" class="w-full h-full object-cover" />
                     @else
                         <div class="w-full h-full bg-gradient-to-br from-amber-800/70 via-stone-900 to-zinc-950 flex items-center justify-center p-6 text-center">
                             <div>
                                 <p class="text-[10px] uppercase tracking-[0.28em] text-amber-300/80 mb-1">Pratinjau Layar Studio</p>
-                                <h4 class="text-lg font-bold text-white">{{ $showtime->film->title ?? 'CineTix Screening' }}</h4>
+                                <h4 class="text-lg font-bold text-white">{{ $showtime->film->title ?? 'TikiTix Screening' }}</h4>
                             </div>
                         </div>
                     @endif
                 </div>
 
                 <!-- Sandaran Kursi Depan -->
-                <div class="cinetix-foreground-seats" :class="{ 'has-front-row': geometry().rowIndex > 0 }" :style="headrestStyle()">
-                    <div class="cinetix-headrest"></div>
-                    <div class="cinetix-headrest"></div>
+                <div class="tikitix-foreground-seats" :class="{ 'has-front-row': geometry().rowIndex > 0 }" :style="headrestStyle()">
+                    <div class="tikitix-headrest"></div>
+                    <div class="tikitix-headrest"></div>
                 </div>
             </div>
 
             <!-- Panel Informasi Kursi (Bahasa Indonesia) -->
-            <div class="cinetix-detail-sheet">
+            <div class="tikitix-detail-sheet">
                 <div class="w-10 h-1 rounded-full bg-white/20 mx-auto mb-2"></div>
 
                 <div class="flex items-start justify-between gap-3">
@@ -368,7 +368,7 @@
                                         :disabled="occupiedSeats.has(`${rowChar}${col}`)"
                                         @click="selectFromMiniMap(`${rowChar}${col}`)"
                                         :class="[
-                                            'cinetix-mini-dot',
+                                            'tikitix-mini-dot',
                                             selectedSeat === `${rowChar}${col}` ? 'bg-[#4ADE80] scale-125' : (occupiedSeats.has(`${rowChar}${col}`) ? 'bg-white/10' : 'bg-white/25 hover:bg-white/60 cursor-pointer')
                                         ]"
                                     ></button>
@@ -416,7 +416,7 @@
     </div>
 
     <script>
-        function cineTixSeatTransition() {
+        function tikiTixSeatTransition() {
             return {
                 rows: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
                 cols: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
@@ -491,7 +491,7 @@
                 },
 
                 syncOrigin(el) {
-                    const viewport = document.getElementById('cinetix-viewport');
+                    const viewport = document.getElementById('tikitix-viewport');
                     if (!el || !viewport) return;
                     const vRect = viewport.getBoundingClientRect();
                     const sRect = el.getBoundingClientRect();
@@ -560,8 +560,8 @@
 
                 submitSeatToCheckout() {
                     // Hubungkan ke form/route checkout Midtrans milikmu (contoh: set input hidden lalu submit)
-                    const form = document.getElementById('cinetix-checkout-form');
-                    const input = document.getElementById('cinetix-selected-seat-input');
+                    const form = document.getElementById('tikitix-checkout-form');
+                    const input = document.getElementById('tikitix-selected-seat-input');
                     if (form && input) {
                         input.value = this.selectedSeat;
                         form.submit();

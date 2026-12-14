@@ -36,8 +36,8 @@ class FilmDetailTest extends TestCase
         Carbon::setTestNow('2026-12-04 10:00:00');
 
         $this->film = Film::factory()->create(['title' => 'Operasi Garuda', 'duration_min' => 120]);
-        $this->jakarta = Cinema::factory()->create(['name' => 'CineTix Jakarta', 'city' => 'Jakarta']);
-        $this->bandung = Cinema::factory()->create(['name' => 'CineTix Bandung', 'city' => 'Bandung']);
+        $this->jakarta = Cinema::factory()->create(['name' => 'TikiTix Jakarta', 'city' => 'Jakarta']);
+        $this->bandung = Cinema::factory()->create(['name' => 'TikiTix Bandung', 'city' => 'Bandung']);
         $this->jktImax = Studio::factory()->for($this->jakarta)->create(['name' => 'Studio IMAX', 'type' => StudioType::Imax, 'rows' => 1, 'seats_per_row' => 1]);
         $this->bdgRegular = Studio::factory()->for($this->bandung)->create(['name' => 'Studio 1', 'type' => StudioType::Regular, 'rows' => 1, 'seats_per_row' => 1]);
     }
@@ -83,16 +83,16 @@ class FilmDetailTest extends TestCase
 
         // Dua cabang pada 5 Des, diurutkan nama; jam diurutkan.
         $schedule = $response->viewData('schedule');
-        $this->assertSame(['CineTix Bandung', 'CineTix Jakarta'], $schedule->pluck('cinema.name')->all());
+        $this->assertSame(['TikiTix Bandung', 'TikiTix Jakarta'], $schedule->pluck('cinema.name')->all());
         $this->assertSame(['13:00', '19:00'], $schedule[1]['showtimes']->map(fn ($s) => $s->startsAt()->format('H:i'))->all());
 
-        $response->assertSeeInOrder(['CineTix Bandung', '16:00', 'CineTix Jakarta', '13:00', '19:00']);
+        $response->assertSeeInOrder(['TikiTix Bandung', '16:00', 'TikiTix Jakarta', '13:00', '19:00']);
 
         // Memilih 7 Des hanya menampilkan Bandung 20:00.
         $this->get("/film/{$this->film->id}?tanggal=2026-12-07")
             ->assertOk()
             ->assertSee('20:00')
-            ->assertDontSee('CineTix Jakarta</h3>', false)
+            ->assertDontSee('TikiTix Jakarta</h3>', false)
             ->assertViewHas('selectedDate', fn ($d) => $d->toDateString() === '2026-12-07');
     }
 
@@ -112,11 +112,11 @@ class FilmDetailTest extends TestCase
 
         $byCinema = $this->get("/film/{$this->film->id}?cabang={$this->bandung->id}")->assertOk();
         $this->assertSame(['2026-12-06'], $byCinema->viewData('dates')->map->toDateString()->all());
-        $this->assertSame(['CineTix Bandung'], $byCinema->viewData('schedule')->pluck('cinema.name')->all());
+        $this->assertSame(['TikiTix Bandung'], $byCinema->viewData('schedule')->pluck('cinema.name')->all());
 
         $byType = $this->get("/film/{$this->film->id}?tipe=imax")->assertOk();
         $this->assertSame(['2026-12-05'], $byType->viewData('dates')->map->toDateString()->all());
-        $this->assertSame(['CineTix Jakarta'], $byType->viewData('schedule')->pluck('cinema.name')->all());
+        $this->assertSame(['TikiTix Jakarta'], $byType->viewData('schedule')->pluck('cinema.name')->all());
 
         $this->get("/film/{$this->film->id}?cabang={$this->bandung->id}&tipe=imax")
             ->assertOk()

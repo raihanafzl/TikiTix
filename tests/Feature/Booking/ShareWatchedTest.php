@@ -19,7 +19,7 @@ class ShareWatchedTest extends BookingTestCase
         parent::setUp();
 
         $this->user = User::factory()->create();
-        $this->studio->cinema->update(['name' => 'CineTix Uji']);
+        $this->studio->cinema->update(['name' => 'TikiTix Uji']);
     }
 
     private function booking(BookingStatus $status, ?Showtime $showtime = null, ?User $user = null, string $seat = 'A1'): Booking
@@ -71,7 +71,7 @@ class ShareWatchedTest extends BookingTestCase
             ->assertSee('data-share', false);
 
         $this->assertSame(
-            'Saya sudah menonton Film Lampau di CineTix Uji pada 1 Desember 2026 🎬 #CineTix',
+            'Saya sudah menonton Film Lampau di TikiTix Uji pada 1 Desember 2026 🎬 #TikiTix',
             $this->shareTextOf($response->getContent(), $booking),
         );
     }
@@ -84,7 +84,7 @@ class ShareWatchedTest extends BookingTestCase
 
         $this->assertStringNotContainsString('<Selamanya>', $html);
         $this->assertSame(
-            'Saya sudah menonton Dia & "Aku" <Selamanya> di CineTix Uji pada 1 Desember 2026 🎬 #CineTix',
+            'Saya sudah menonton Dia & "Aku" <Selamanya> di TikiTix Uji pada 1 Desember 2026 🎬 #TikiTix',
             $this->shareTextOf($html, $booking),
         );
     }

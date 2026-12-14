@@ -10,7 +10,7 @@
     <div class="flex flex-wrap items-end justify-between gap-3">
         <h2 id="judul-ulasan" class="display-title text-3xl">Rating &amp; Ulasan</h2>
         @if ($count > 0)
-            <p class="text-sm text-gray-400">{{ $count }} ulasan dari penonton CineTix</p>
+            <p class="text-sm text-gray-400">{{ $count }} ulasan dari penonton TikiTix</p>
         @endif
     </div>
 
@@ -94,7 +94,7 @@
                     @endif
                 @else
                     <p class="rounded-xl border border-white/10 bg-ink-850/60 px-4 py-3 text-sm text-gray-400" data-review-locked>
-                        Ulasan bisa ditulis setelah Anda menonton film ini di CineTix.
+                        Ulasan bisa ditulis setelah Anda menonton film ini di TikiTix.
                     </p>
                 @endif
             @else

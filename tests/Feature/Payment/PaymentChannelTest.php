@@ -171,7 +171,7 @@ class PaymentChannelTest extends PaymentTestCase
         $this->requestToken($booking, 'ewallet');
 
         $this->postJson('/midtrans/notification', $this->notification($booking, 'settlement', [
-            'order_id' => 'CTX-TIDAKADA-2',
+            'order_id' => 'TTX-TIDAKADA-2',
         ]))->assertNotFound();
 
         $this->assertBookingStatus($booking, BookingStatus::Pending);

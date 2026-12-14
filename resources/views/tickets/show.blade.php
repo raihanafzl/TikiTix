@@ -20,7 +20,7 @@
                 {{-- Kepala tiket --}}
                 <header class="relative overflow-hidden bg-gradient-to-br from-gold-300 to-gold-500 px-6 py-5 text-ink-950">
                     <div class="absolute -right-6 -top-6 h-24 w-24 rounded-full border-[10px] border-ink-950/10" aria-hidden="true"></div>
-                    <p class="text-xs font-bold uppercase tracking-[0.3em] text-ink-950/70">E-Ticket CineTix</p>
+                    <p class="text-xs font-bold uppercase tracking-[0.3em] text-ink-950/70">E-Ticket TikiTix</p>
                     <h1 class="mt-1 font-display text-4xl uppercase leading-none tracking-wide">{{ $showtime->film->title }}</h1>
                     <p class="mt-1 text-sm font-medium text-ink-950/75">{{ $showtime->film->genre }} · {{ $showtime->film->duration_min }} menit · {{ $showtime->film->rating }}</p>
                 </header>

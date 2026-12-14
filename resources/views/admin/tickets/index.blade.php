@@ -16,7 +16,7 @@
         <div class="flex-1">
             <x-input-label for="kode" value="Kode booking" />
             <x-text-input id="kode" name="kode" class="mt-1 block w-full font-mono uppercase tracking-wider"
-                          :value="old('kode', $code)" placeholder="CTX-XXXXXXXX" autofocus autocomplete="off" required />
+                          :value="old('kode', $code)" placeholder="TTX-XXXXXXXX" autofocus autocomplete="off" required />
             <x-input-error :messages="$errors->get('kode')" class="mt-2" />
         </div>
         <x-primary-button class="justify-center">Periksa</x-primary-button>

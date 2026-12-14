@@ -15,14 +15,14 @@ class CinemaSeeder extends Seeder
     {
         $cinemas = [
             [
-                'data' => ['name' => 'CineTix Grand Mall', 'city' => 'Jakarta', 'address' => 'Jl. Jend. Sudirman No. 1, Jakarta Pusat'],
+                'data' => ['name' => 'TikiTix Grand Mall', 'city' => 'Jakarta', 'address' => 'Jl. Jend. Sudirman No. 1, Jakarta Pusat'],
                 'studios' => [
                     ['name' => 'Studio 1', 'type' => StudioType::Regular, 'rows' => 8, 'seats_per_row' => 10],
                     ['name' => 'Studio IMAX', 'type' => StudioType::Imax, 'rows' => 10, 'seats_per_row' => 14],
                 ],
             ],
             [
-                'data' => ['name' => 'CineTix Paris Van Java', 'city' => 'Bandung', 'address' => 'Jl. Sukajadi No. 131, Bandung'],
+                'data' => ['name' => 'TikiTix Paris Van Java', 'city' => 'Bandung', 'address' => 'Jl. Sukajadi No. 131, Bandung'],
                 'studios' => [
                     ['name' => 'Studio 1', 'type' => StudioType::Regular, 'rows' => 8, 'seats_per_row' => 10],
                     ['name' => 'Studio Premiere', 'type' => StudioType::Premiere, 'rows' => 5, 'seats_per_row' => 6],

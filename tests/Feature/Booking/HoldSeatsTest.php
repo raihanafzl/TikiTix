@@ -25,7 +25,7 @@ class HoldSeatsTest extends BookingTestCase
         $this->assertSame(BookingStatus::Pending, $booking->status);
         $this->assertTrue($booking->expires_at->equalTo(Carbon::parse('2026-12-04 10:10:00')));
         $this->assertNull($booking->paid_at);
-        $this->assertMatchesRegularExpression('/^CTX-[A-Z0-9]{8}$/', $booking->booking_code);
+        $this->assertMatchesRegularExpression('/^TTX-[A-Z0-9]{8}$/', $booking->booking_code);
 
         // Sabtu → harga weekend 50.000 × 3 kursi.
         $this->assertSame(150000, $booking->total_price);

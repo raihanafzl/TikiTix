@@ -81,7 +81,7 @@ class ChatContextService
 
             $cinemas = Cinema::query()->orderBy('city')->orderBy('name')->get(['name', 'city', 'address']);
             $lines[] = '';
-            $lines[] = 'DAFTAR BIOSKOP CINETIX:';
+            $lines[] = 'DAFTAR BIOSKOP TIKITIX:';
             if ($cinemas->isEmpty()) {
                 $lines[] = '- Belum ada data bioskop.';
             } else {
@@ -91,7 +91,7 @@ class ChatContextService
             }
 
             $lines[] = '';
-            $lines[] = 'CARA MEMESAN TIKET DI CINETIX:';
+            $lines[] = 'CARA MEMESAN TIKET DI TIKITIX:';
             $lines[] = '1. Pilih film di Beranda, lalu pilih tanggal dan jam tayang di halaman detail film.';
             $lines[] = '2. Masuk ke akun dengan email terverifikasi (atau Masuk dengan Google), lalu pilih kursi di denah (maksimal 8 kursi, ditahan 10 menit).';
             $lines[] = '3. Pilih metode pembayaran di halaman Checkout dan selesaikan pembayaran lewat Midtrans.';

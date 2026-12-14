@@ -34,8 +34,8 @@ class CatalogFilterTest extends TestCase
 
         Carbon::setTestNow('2026-12-04 10:00:00');
 
-        $this->jakarta = Cinema::factory()->create(['name' => 'CineTix Jakarta', 'city' => 'Jakarta']);
-        $this->bandung = Cinema::factory()->create(['name' => 'CineTix Bandung', 'city' => 'Bandung']);
+        $this->jakarta = Cinema::factory()->create(['name' => 'TikiTix Jakarta', 'city' => 'Jakarta']);
+        $this->bandung = Cinema::factory()->create(['name' => 'TikiTix Bandung', 'city' => 'Bandung']);
         $this->jktRegular = Studio::factory()->for($this->jakarta)->create(['type' => StudioType::Regular, 'rows' => 1, 'seats_per_row' => 1]);
         $this->jktImax = Studio::factory()->for($this->jakarta)->create(['type' => StudioType::Imax, 'rows' => 1, 'seats_per_row' => 1]);
         $this->bdgRegular = Studio::factory()->for($this->bandung)->create(['type' => StudioType::Regular, 'rows' => 1, 'seats_per_row' => 1]);

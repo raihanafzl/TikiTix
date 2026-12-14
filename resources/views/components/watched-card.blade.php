@@ -4,7 +4,7 @@
     $showtime = $booking->showtime;
     $film = $showtime->film;
     $shareText = 'Saya sudah menonton '.$film->title.' di '.$showtime->studio->cinema->name
-        .' pada '.$showtime->startsAt()->translatedFormat('j F Y').' 🎬 #CineTix';
+        .' pada '.$showtime->startsAt()->translatedFormat('j F Y').' 🎬 #TikiTix';
 @endphp
 
 <div x-data="watchedCard(@js('watched-'.$booking->booking_code.'.png'))" class="flex flex-col"
@@ -33,7 +33,7 @@
                 <p class="mt-1 text-xs text-gray-200">{{ $showtime->startsAt()->translatedFormat('j F Y') }} · {{ $showtime->startsAt()->format('H:i') }}</p>
                 <p class="text-xs text-gray-300">{{ $showtime->studio->cinema->name }} · {{ $showtime->studio->name }}</p>
                 <p class="mt-1 text-xs font-semibold">Kursi {{ $seatCodes->implode(', ') }}</p>
-                <p class="mt-2 border-t border-dashed border-white/20 pt-2 text-[10px] uppercase tracking-widest text-gold-300/80">CineTix · {{ $booking->booking_code }}</p>
+                <p class="mt-2 border-t border-dashed border-white/20 pt-2 text-[10px] uppercase tracking-widest text-gold-300/80">TikiTix · {{ $booking->booking_code }}</p>
             </div>
         </div>
     </article>

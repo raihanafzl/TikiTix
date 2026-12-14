@@ -92,7 +92,7 @@ class PaymentService
         });
     }
 
-    /** CTX-AB12CD34 → CTX-AB12CD34-2 → CTX-AB12CD34-3 … */
+    /** TTX-AB12CD34 → TTX-AB12CD34-2 → TTX-AB12CD34-3 … */
     private function nextOrderId(string $bookingCode, ?string $currentOrderId): string
     {
         $attempt = preg_match('/^'.preg_quote($bookingCode, '/').'-(\d+)$/', (string) $currentOrderId, $m)

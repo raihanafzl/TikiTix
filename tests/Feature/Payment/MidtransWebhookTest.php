@@ -167,7 +167,7 @@ class MidtransWebhookTest extends PaymentTestCase
     {
         $booking = $this->bookingWithPayment();
 
-        $this->notify($this->notification($booking, 'settlement', ['order_id' => 'CTX-TIDAKADA']))
+        $this->notify($this->notification($booking, 'settlement', ['order_id' => 'TTX-TIDAKADA']))
             ->assertNotFound();
 
         $this->assertBookingStatus($booking, BookingStatus::Pending);

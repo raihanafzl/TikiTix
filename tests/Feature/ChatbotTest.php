@@ -64,7 +64,7 @@ class ChatbotTest extends TestCase
     public function test_tamu_bisa_bertanya_dan_request_ke_gemini_memuat_data_db_serta_header_key(): void
     {
         $cinema = Cinema::factory()->create([
-            'name' => 'CineTix Grand Indonesia',
+            'name' => 'TikiTix Grand Indonesia',
             'city' => 'Jakarta',
             'address' => 'Jl. M.H. Thamrin No. 1',
         ]);
@@ -116,7 +116,7 @@ class ChatbotTest extends TestCase
                 && ! str_contains($request->url(), self::API_KEY)
                 && $request->hasHeader('x-goog-api-key', self::API_KEY)
                 && str_contains($payload, 'Film Uji Tayang')
-                && str_contains($payload, 'CineTix Grand Indonesia')
+                && str_contains($payload, 'TikiTix Grand Indonesia')
                 && str_contains($payload, 'IMAX')
                 && str_contains($payload, '65.000')
                 && str_contains($payload, 'Film Segera Hadir');
@@ -225,7 +225,7 @@ class ChatbotTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertSee('Tanya CineTix')
+            ->assertSee('Tanya TikiTix')
             ->assertSee('Halo! Mau nonton apa hari ini? Tanyakan jadwal, harga, atau film yang sedang tayang.')
             ->assertSee('Percakapan baru')
             ->assertDontSee('x-html', false);

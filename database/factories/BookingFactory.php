@@ -19,7 +19,7 @@ class BookingFactory extends Factory
         return [
             'user_id' => User::factory(),
             'showtime_id' => Showtime::factory(),
-            'booking_code' => 'CTX-'.Str::upper(Str::random(8)),
+            'booking_code' => 'TTX-'.Str::upper(Str::random(8)),
             'total_price' => 40000,
             'status' => BookingStatus::Pending,
             'expires_at' => now()->addMinutes(10),

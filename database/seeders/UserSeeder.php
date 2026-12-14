@@ -13,7 +13,7 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::factory()->admin()->create([
-            'name' => 'Admin CineTix',
+            'name' => 'Admin TikiTix',
             'email' => 'admin@admin.com',
             'phone' => '081200000000',
         ]);
