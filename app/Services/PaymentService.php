@@ -161,8 +161,70 @@ class PaymentService
         $this->verifySignature($payload);
 
         $orderId = (string) $payload['order_id'];
-        $payment = $this->resolvePayment($orderId);
 
+        return $this->applyTransaction($this->resolvePayment($orderId), $payload, $orderId);
+    }
+
+    /**
+     * Tanyakan status transaksi terbaru booking langsung ke API Midtrans, lalu
+     * terapkan dengan aturan yang sama seperti webhook. Dipakai saat pembeli kembali
+     * dari popup Snap, sehingga status tetap ter-update walau server tidak bisa
+     * dihubungi Midtrans (misalnya saat dijalankan di localhost).
+     *
+     * Respons datang dari panggilan server-ke-server yang diautentikasi server key,
+     * jadi tidak perlu verifikasi signature_key seperti webhook.
+     *
+     * @throws BusinessRuleException jika booking belum punya transaksi atau nominal tidak cocok
+     * @throws PaymentGatewayException jika Midtrans tidak bisa dihubungi
+     */
+    public function syncStatus(Booking $booking): Booking
+    {
+        if ($booking->status !== BookingStatus::Pending) {
+            return $booking;
+        }
+
+        $payment = $booking->payment()->first();
+
+        if (! $payment?->midtrans_order_id) {
+            throw new BusinessRuleException('Anda belum memulai pembayaran untuk pemesanan ini.');
+        }
+
+        try {
+            $transaction = $this->gateway->transactionStatus($payment->midtrans_order_id);
+        } catch (Throwable $e) {
+            Log::error('Midtrans gagal mengecek status transaksi', [
+                'booking_code' => $booking->booking_code,
+                'order_id' => $payment->midtrans_order_id,
+                'error' => $e->getMessage(),
+            ]);
+
+            throw new PaymentGatewayException('Status pembayaran belum bisa dicek. Silakan coba lagi.', previous: $e);
+        }
+
+        if ($transaction === null) {
+            return $booking->refresh();
+        }
+
+        $result = $this->applyTransaction($payment, $transaction, $payment->midtrans_order_id);
+
+        Log::info('Status Midtrans dicek manual', [
+            'order_id' => $payment->midtrans_order_id,
+            'transaction_status' => $transaction['transaction_status'] ?? null,
+            'result' => $result,
+        ]);
+
+        return $booking->refresh();
+    }
+
+    /**
+     * Terapkan status transaksi Midtrans (dari webhook atau cek status) ke booking.
+     *
+     * @return string ringkasan tindakan
+     *
+     * @throws BusinessRuleException jika nominal tidak cocok
+     */
+    private function applyTransaction(Payment $payment, array $payload, string $orderId): string
+    {
         return DB::transaction(function () use ($payment, $payload, $orderId) {
             $booking = Booking::lockForUpdate()->findOrFail($payment->booking_id);
             $payment->refresh();

@@ -122,8 +122,8 @@
                                     return;
                                 }
                                 window.snap.pay(data.token, {
-                                    onSuccess: () => window.location.href = data.redirect,
-                                    onPending: () => window.location.href = data.redirect,
+                                    onSuccess: () => this.$refs.syncForm.submit(),
+                                    onPending: () => this.$refs.syncForm.submit(),
                                     onError: () => this.error = 'Pembayaran gagal. Silakan coba lagi.',
                                     onClose: () => {},
                                 });
@@ -160,6 +160,11 @@
                     </x-primary-button>
                 </div>
                 <p x-show="error" x-text="error" x-cloak class="text-sm text-rose-300" role="alert"></p>
+
+                {{-- Dikirim otomatis setelah popup Snap selesai: cek status langsung ke Midtrans. --}}
+                <form x-ref="syncForm" method="POST" action="{{ route('payments.sync', $booking) }}" class="hidden" data-sync-form>
+                    @csrf
+                </form>
             </section>
 
             <script src="{{ $snapJsUrl }}" data-client-key="{{ $clientKey }}"></script>
