@@ -82,4 +82,93 @@ Alpine.data('watchedCard', (filename) => ({
     },
 }));
 
+/**
+ * Asisten film "Tanya CineTix": mengirim pertanyaan ke endpoint /asisten,
+ * menyimpan tampilan pesan dengan x-text (anti-XSS), dan mereset sesi chat.
+ */
+Alpine.data('chatbot', (sendUrl, resetUrl) => ({
+    open: false,
+    messages: [],
+    input: '',
+    loading: false,
+    error: '',
+
+    csrfToken() {
+        return document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+    },
+
+    scrollToBottom() {
+        this.$nextTick(() => {
+            if (this.$refs.list) {
+                this.$refs.list.scrollTop = this.$refs.list.scrollHeight;
+            }
+        });
+    },
+
+    async send() {
+        const message = this.input.trim();
+        if (!message || this.loading) return;
+
+        this.error = '';
+        this.input = '';
+        this.messages.push({ role: 'user', text: message });
+        this.loading = true;
+        this.scrollToBottom();
+
+        try {
+            const response = await fetch(sendUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                    'X-CSRF-TOKEN': this.csrfToken(),
+                },
+                body: JSON.stringify({ message }),
+            });
+
+            if (response.status === 429) {
+                this.error = 'Terlalu banyak pertanyaan. Tunggu sebentar.';
+                return;
+            }
+
+            const data = await response.json().catch(() => ({}));
+
+            if (response.status === 422) {
+                this.error = data?.errors?.message?.[0] ?? data?.message ?? 'Pertanyaan tidak dapat diproses.';
+                return;
+            }
+
+            if (!response.ok || !data?.reply) {
+                this.error = data?.message ?? 'Asisten sedang sibuk. Coba lagi sebentar lagi.';
+                return;
+            }
+
+            this.messages.push({ role: 'model', text: data.reply });
+            this.scrollToBottom();
+        } catch {
+            this.error = 'Asisten sedang sibuk. Coba lagi sebentar lagi.';
+        } finally {
+            this.loading = false;
+        }
+    },
+
+    async reset() {
+        if (this.loading) return;
+
+        this.error = '';
+        try {
+            await fetch(resetUrl, {
+                method: 'DELETE',
+                headers: {
+                    Accept: 'application/json',
+                    'X-CSRF-TOKEN': this.csrfToken(),
+                },
+            });
+            this.messages = [];
+        } catch {
+            this.error = 'Gagal memulai percakapan baru. Coba lagi.';
+        }
+    },
+}));
+
 Alpine.start();
