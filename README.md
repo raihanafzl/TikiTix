@@ -1,58 +1,153 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# TikiTix – Tiket Bioskop Online
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**TikiTix** adalah website pemesanan tiket bioskop online. Pengguna bisa melihat film yang sedang dan akan tayang, memilih jadwal dan kursi lewat denah interaktif, membayar dengan Midtrans, lalu menerima e-ticket ber-QR Code. Admin mengelola bioskop, studio, film, dan jadwal, memantau transaksi, serta memvalidasi tiket di pintu masuk.
 
-## About Laravel
+🌐 **Website:** https://tikitix.my.id
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+![Beranda TikiTix](docs/screenshots/01-beranda.png)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur Utama
 
-## Learning Laravel
+### Untuk pembeli
+- **Login dan register**: daftar dengan email (verifikasi lewat Gmail), lupa password, atau **masuk dengan Google**.
+- **Katalog film**: tab Sedang Tayang / Segera Tayang, pencarian judul, filter kota, bioskop, dan tanggal.
+- **Rekomendasi**: deret *Paling Laris* dan *Rating Tertinggi* di beranda.
+- **Pilih kursi realtime**: denah kursi diperbarui otomatis setiap 5 detik. Ada juga **pratinjau 3D**, yaitu pandangan ke layar dari kursi yang dipilih.
+- **Anti double booking**: kursi ditahan 10 menit. Satu kursi tidak bisa dibeli dua orang, karena dijaga oleh `UNIQUE(showtime_id, seat_id)` serta transaksi database dengan `lockForUpdate`.
+- **Pembayaran Midtrans (sandbox)**: pilih E-Wallet (GoPay, ShopeePay, QRIS) atau Transfer Bank (Virtual Account).
+- **E-ticket QR Code**: kode booking unik untuk ditunjukkan di pintu masuk.
+- **Riwayat transaksi**: semua status pesanan dan kartu koleksi **Watched** yang bisa disimpan atau dibagikan.
+- **Rating dan ulasan**: hanya untuk penonton yang sudah membeli tiket dan menonton filmnya.
+- **Asisten "Tanya TikiTix"**: chatbot berbasis Gemini AI yang menjawab memakai data film dan jadwal asli dari database.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Untuk admin
+- **Dashboard** berisi ringkasan penjualan hari ini.
+- **CRUD** bioskop, studio (kursi dibuat otomatis), film (upload poster), dan jadwal tayang (mencegah jadwal bentrok).
+- **Rekap transaksi** dengan filter tanggal, bioskop, dan status.
+- **Moderasi ulasan.**
+- **Validasi tiket dan check-in**: satu tiket tidak bisa dipakai dua kali.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Teknologi
 
-## Agentic Development
+| Bagian | Teknologi |
+|---|---|
+| Backend | Laravel 13, PHP 8.3 |
+| Database | MySQL |
+| Frontend | Blade (HTML), Tailwind CSS, Alpine.js, Vite |
+| Autentikasi | Laravel Breeze, Laravel Socialite (Google OAuth) |
+| Pembayaran | Midtrans Snap (sandbox) |
+| Lainnya | Simple QrCode, Gemini API, html2canvas |
+| Pengujian | PHPUnit (Feature test) |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
+## Cara Menjalankan (Setup Lokal)
+
+### Prasyarat
+- PHP 8.3 atau lebih baru, beserta Composer
+- Node.js dan npm
+- MySQL
+
+### Langkah
+
+1. Clone repository lalu masuk ke folder proyek:
+   ```bash
+   git clone https://github.com/raihanafzl/TikiTix.git
+   cd TikiTix
+   ```
+2. Install dependency:
+   ```bash
+   composer install
+   npm install
+   ```
+3. Siapkan file `.env`:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+4. Buat database MySQL kosong, misalnya `tikitix`, lalu isi bagian database di `.env`:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=tikitix
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+5. Isi kunci layanan di `.env`. Semuanya opsional untuk mencoba alur dasar:
+   - `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`: dari dashboard Midtrans **Sandbox**
+   - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`: untuk login Google
+   - `GEMINI_API_KEY`: untuk asisten Tanya TikiTix
+   - `MAIL_*`: untuk email verifikasi dan reset password lewat Gmail. Kalau dibiarkan, email hanya ditulis ke log.
+6. Buat tabel, isi data contoh, dan sambungkan folder poster:
+   ```bash
+   php artisan migrate --seed
+   php artisan storage:link
+   ```
+7. Jalankan aplikasi di dua terminal:
+   ```bash
+   php artisan serve
+   ```
+   ```bash
+   npm run dev
+   ```
+8. Buka http://localhost:8000
+
+Agar pesanan yang tidak dibayar otomatis kedaluwarsa setelah 10 menit, jalankan juga scheduler di terminal lain:
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan schedule:work
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Akun contoh (hasil seeder)
+| Role | Email |
+|---|---|
+| Admin | `admin@admin.com` |
+| Pembeli | `budi@example.com` |
 
-## Contributing
+Password kedua akun diambil dari nilai `SEED_PASSWORD` di `.env`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Menjalankan test
+```bash
+php artisan test
+```
 
-## Code of Conduct
+Panduan deploy ke hosting (cPanel) ada di [DEPLOY.md](DEPLOY.md).
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Screenshot
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Detail film dan jadwal | Pilih kursi |
+|---|---|
+| ![Detail film](docs/screenshots/02-detail-film.png) | ![Pilih kursi](docs/screenshots/03-pilih-kursi.png) |
 
-## License
+| Checkout dan metode pembayaran | Riwayat dan kartu Watched |
+|---|---|
+| ![Checkout](docs/screenshots/04-checkout.png) | ![Riwayat](docs/screenshots/05-riwayat.png) |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| E-ticket QR Code | Dashboard admin |
+|---|---|
+| ![E-ticket](docs/screenshots/06-e-ticket.png) | ![Dashboard admin](docs/screenshots/07-dashboard-admin.png) |
+
+| Kelola film (admin) | Rekap transaksi (admin) |
+|---|---|
+| ![Kelola film](docs/screenshots/08-admin-film.png) | ![Rekap transaksi](docs/screenshots/09-rekap-transaksi.png) |
+
+**Tampilan di HP (responsive)**
+
+<img src="docs/screenshots/10-tampilan-hp.png" alt="Tampilan di HP" width="300">
+
+---
+
+## Tim
+
+| Nama | Peran |
+|---|---|
+| Faiz | Frontend |
+| Ilham | Frontend |
+| Firly | Backend 1 |
+| M. Rafif Raihan Afzaal | Backend 2 |
