@@ -1,5 +1,6 @@
 import Alpine from 'alpinejs';
 import html2canvas from 'html2canvas';
+import seat3d from './seat3d';
 
 window.Alpine = Alpine;
 
@@ -170,5 +171,8 @@ Alpine.data('chatbot', (sendUrl, resetUrl) => ({
         }
     },
 }));
+
+/** Pratinjau sudut pandang 3D dari kursi (halaman pilih kursi). */
+Alpine.data('seat3d', seat3d);
 
 Alpine.start();
