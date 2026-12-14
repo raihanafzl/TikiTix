@@ -48,11 +48,11 @@ class AudienceSeeder extends Seeder
 
     public function run(): void
     {
-        $viewers = collect(self::VIEWERS)->map(fn ($v, $i) => User::factory()->create([
-            'name' => $v[0],
-            'email' => $v[1],
-            'phone' => '08127'.str_pad((string) $i, 7, '0', STR_PAD_LEFT),
-        ]));
+        $viewers = collect(self::VIEWERS)->map(fn ($v, $i) => UserSeeder::account(
+            $v[0],
+            $v[1],
+            '08127'.str_pad((string) $i, 7, '0', STR_PAD_LEFT),
+        ));
 
         $films = Film::where('status', FilmStatus::NowPlaying)->orderBy('id')->get();
         $studios = Studio::with('seats')->orderBy('id')->get();
