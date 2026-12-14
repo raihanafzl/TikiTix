@@ -1,4 +1,4 @@
-# ERD CineTix
+# ERD TikiTix
 
 Sembilan tabel inti. Skema hanya berubah lewat migration baru.
 
@@ -46,7 +46,7 @@ status, raw_response (json), timestamps
 - Booking expired/cancelled: baris booking_seats dihapus agar kursi bebas,
   baris booking tetap sebagai riwayat.
 - Collectible Stub tidak butuh tabel baru; ditentukan dari status paid
-  dan waktu tayang yang sudah lewat.# ERD CineTix
+  dan waktu tayang yang sudah lewat.# ERD TikiTix
 
 Sembilan tabel inti. Skema hanya berubah lewat migration baru.
 

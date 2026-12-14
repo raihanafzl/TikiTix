@@ -16,7 +16,7 @@
             <div class="absolute inset-0 opacity-20 [background-image:repeating-linear-gradient(0deg,transparent_0_3px,rgba(255,255,255,.06)_3px_4px)]" aria-hidden="true"></div>
             <span class="relative font-display {{ $titleSize }} uppercase leading-[0.95] tracking-wide text-white drop-shadow-lg">{{ $film->title }}</span>
             @if ($size !== 'xs')
-                <span class="relative mt-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/60">CineTix Pictures</span>
+                <span class="relative mt-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/60">TikiTix Pictures</span>
             @endif
         </div>
     @endif

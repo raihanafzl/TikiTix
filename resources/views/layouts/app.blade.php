@@ -6,7 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="theme-color" content="#0B0B12">
 
-        <title>CineTix – Tiket Bioskop Online</title>
+        <title>TikiTix – Tiket Bioskop Online</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -43,7 +43,7 @@
                         <span class="hidden sm:inline">·</span>
                         <span>Nonton jadi lebih mudah.</span>
                     </div>
-                    <p>&copy; {{ now()->year }} CineTix. Pembayaran aman melalui Midtrans.</p>
+                    <p>&copy; {{ now()->year }} TikiTix. Pembayaran aman melalui Midtrans.</p>
                 </div>
             </footer>
         </div>

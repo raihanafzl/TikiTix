@@ -14,7 +14,7 @@
                 @endif
             </h2>
             <p class="text-sm text-gray-400">
-                {{ $isSales ? 'Tiket paling banyak terjual dalam '.\App\Services\RecommendationService::SALES_DAYS.' hari terakhir.' : 'Pilihan penonton CineTix berdasarkan rating dan jumlah ulasan.' }}
+                {{ $isSales ? 'Tiket paling banyak terjual dalam '.\App\Services\RecommendationService::SALES_DAYS.' hari terakhir.' : 'Pilihan penonton TikiTix berdasarkan rating dan jumlah ulasan.' }}
             </p>
         </div>
     </div>

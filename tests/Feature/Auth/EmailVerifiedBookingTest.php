@@ -114,7 +114,7 @@ class EmailVerifiedBookingTest extends BookingTestCase
         $resetMail = (new ResetPassword('token-uji'))->toMail($user);
         $resetHtml = (string) $resetMail->render();
 
-        $this->assertSame('Atur Ulang Kata Sandi CineTix', $resetMail->subject);
+        $this->assertSame('Atur Ulang Kata Sandi TikiTix', $resetMail->subject);
         $this->assertStringContainsString('Anda menerima email ini karena ada permintaan atur ulang kata sandi untuk akun Anda.', $resetHtml);
         $this->assertStringContainsString('Atur Ulang Kata Sandi', $resetHtml);
         $this->assertStringContainsString('Tautan ini kedaluwarsa dalam 60 menit.', $resetHtml);

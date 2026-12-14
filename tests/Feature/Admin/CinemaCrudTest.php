@@ -29,16 +29,16 @@ class CinemaCrudTest extends TestCase
         $this->actingAs($this->admin)->get('/admin/cinemas/create')->assertOk();
 
         $this->actingAs($this->admin)
-            ->post('/admin/cinemas', ['name' => 'CineTix Uji', 'city' => 'Surabaya', 'address' => 'Jl. Uji 1'])
+            ->post('/admin/cinemas', ['name' => 'TikiTix Uji', 'city' => 'Surabaya', 'address' => 'Jl. Uji 1'])
             ->assertSessionHasNoErrors()
             ->assertRedirect('/admin/cinemas');
 
-        $cinema = Cinema::where('name', 'CineTix Uji')->firstOrFail();
+        $cinema = Cinema::where('name', 'TikiTix Uji')->firstOrFail();
 
         $this->actingAs($this->admin)->get("/admin/cinemas/{$cinema->id}/edit")->assertOk();
 
         $this->actingAs($this->admin)
-            ->put("/admin/cinemas/{$cinema->id}", ['name' => 'CineTix Baru', 'city' => 'Malang', 'address' => 'Jl. Baru 2'])
+            ->put("/admin/cinemas/{$cinema->id}", ['name' => 'TikiTix Baru', 'city' => 'Malang', 'address' => 'Jl. Baru 2'])
             ->assertSessionHasNoErrors()
             ->assertRedirect('/admin/cinemas');
 

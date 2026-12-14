@@ -83,7 +83,7 @@ Alpine.data('watchedCard', (filename) => ({
 }));
 
 /**
- * Asisten film "Tanya CineTix": mengirim pertanyaan ke endpoint /asisten,
+ * Asisten film "Tanya TikiTix": mengirim pertanyaan ke endpoint /asisten,
  * menyimpan tampilan pesan dengan x-text (anti-XSS), dan mereset sesi chat.
  */
 Alpine.data('chatbot', (sendUrl, resetUrl) => ({

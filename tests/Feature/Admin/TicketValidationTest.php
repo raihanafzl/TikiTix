@@ -76,10 +76,10 @@ class TicketValidationTest extends BookingTestCase
 
     public function test_kode_tidak_ditemukan(): void
     {
-        $this->check('CTX-TIDAKADA')
+        $this->check('TTX-TIDAKADA')
             ->assertOk()
             ->assertSee('data-status="'.TicketValidation::NOT_FOUND.'"', false)
-            ->assertSee('Tidak ada pemesanan dengan kode CTX-TIDAKADA.')
+            ->assertSee('Tidak ada pemesanan dengan kode TTX-TIDAKADA.')
             ->assertDontSee('Tandai Masuk');
     }
 

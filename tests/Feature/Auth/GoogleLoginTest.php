@@ -129,12 +129,12 @@ class GoogleLoginTest extends TestCase
     public function test_admin_login_lewat_google_tetap_admin_dan_diarahkan_ke_admin(): void
     {
         $admin = User::factory()->admin()->create([
-            'email' => 'admin@cinetix.test',
+            'email' => 'admin@tikitix.test',
         ]);
 
         $this->fakeGoogle([
             'id' => 'g-admin-01',
-            'email' => 'admin@cinetix.test',
+            'email' => 'admin@tikitix.test',
         ]);
 
         $this->get('/auth/google/callback')

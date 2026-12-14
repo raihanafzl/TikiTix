@@ -6,7 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="theme-color" content="#0B0B12">
 
-        <title>CineTix – Tiket Bioskop Online</title>
+        <title>TikiTix – Tiket Bioskop Online</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -29,7 +29,7 @@
                     <p class="mt-4 max-w-sm text-gray-400">Pilih film, tentukan kursi favoritmu, bayar dalam hitungan detik, dan simpan tiket digital di saku.</p>
                 </div>
 
-                <p class="relative text-xs text-gray-600">&copy; {{ now()->year }} CineTix</p>
+                <p class="relative text-xs text-gray-600">&copy; {{ now()->year }} TikiTix</p>
             </aside>
 
             {{-- Sisi kanan: formulir --}}

@@ -40,7 +40,7 @@ class ReviewService
     public function save(User $user, Film $film, array $data): Review
     {
         if (! $this->hasWatched($user, $film)) {
-            throw new BusinessRuleException('Ulasan hanya bisa diberikan setelah Anda menonton film ini di CineTix.');
+            throw new BusinessRuleException('Ulasan hanya bisa diberikan setelah Anda menonton film ini di TikiTix.');
         }
 
         $review = Review::firstOrNew(['user_id' => $user->id, 'film_id' => $film->id]);

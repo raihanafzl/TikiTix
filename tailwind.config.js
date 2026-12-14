@@ -13,7 +13,7 @@ export default {
     theme: {
         extend: {
             /*
-             * Tema "bioskop gelap" CineTix. Ganti nilai di sini untuk mengubah warna seluruh situs.
+             * Tema "bioskop gelap" TikiTix. Ganti nilai di sini untuk mengubah warna seluruh situs.
              * ink  = latar & permukaan (gelap -> sedikit terang)
              * gold = aksen utama (lampu bioskop): tombol utama, kursi dipilih, harga
              * curtain = aksen kedua (tirai merah): badge tayang, stempel Watched

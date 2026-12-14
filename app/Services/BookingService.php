@@ -201,7 +201,7 @@ class BookingService
     private function newBookingCode(): string
     {
         do {
-            $code = 'CTX-'.Str::upper(Str::random(8));
+            $code = 'TTX-'.Str::upper(Str::random(8));
         } while (Booking::where('booking_code', $code)->exists());
 
         return $code;

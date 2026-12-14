@@ -125,7 +125,7 @@ class ReviewTest extends BookingTestCase
     {
         $this->review($this->user)
             ->assertRedirect(route('films.show', $this->film).'#ulasan')
-            ->assertSessionHas('error', 'Ulasan hanya bisa diberikan setelah Anda menonton film ini di CineTix.');
+            ->assertSessionHas('error', 'Ulasan hanya bisa diberikan setelah Anda menonton film ini di TikiTix.');
 
         $this->assertSame(0, Review::count());
     }
