@@ -47,5 +47,7 @@
                 </div>
             </footer>
         </div>
+
+        <x-chatbot />
     </body>
 </html>

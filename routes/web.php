@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\MidtransNotificationController;
 use App\Http\Controllers\PaymentController;
@@ -14,6 +15,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [CatalogController::class, 'index'])->name('home');
 Route::get('/film/{film}', [CatalogController::class, 'show'])->name('films.show');
+
+Route::post('/asisten', [ChatbotController::class, 'send'])->middleware('throttle:10,1')->name('chatbot.send');
+Route::delete('/asisten', [ChatbotController::class, 'reset'])->name('chatbot.reset');
 
 // Webhook Midtrans: publik, dikecualikan dari CSRF (bootstrap/app.php), diverifikasi lewat signature_key.
 Route::post('/midtrans/notification', MidtransNotificationController::class)->name('midtrans.notification');
