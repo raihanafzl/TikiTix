@@ -5,122 +5,143 @@
 @endphp
 
 <x-app-layout>
-    {{-- Info film: latar poster diburamkan --}}
-    <section class="relative isolate overflow-hidden border-b border-white/5">
-        <div class="absolute inset-0 -z-10">
-            <x-poster :film="$film" size="lg" class="h-full w-full scale-110 opacity-35 blur-2xl" />
-            <div class="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/80 to-ink-900/40"></div>
+    {{-- Info film: latar poster diburamkan, teks putih --}}
+    <section class="relative isolate overflow-hidden bg-navy-950 text-white" data-film-hero>
+        <div class="absolute inset-0 -z-10" aria-hidden="true">
+            <x-poster :film="$film" size="lg" class="h-full w-full scale-110 opacity-45 blur-2xl" />
+            <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-950/40"></div>
         </div>
 
-        <div class="mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6 lg:px-8">
-            <a href="{{ route('home', $film->status === FilmStatus::Upcoming ? ['tab' => 'upcoming'] : []) }}" class="text-sm text-gray-400 hover:text-gold-300">&larr; Kembali ke daftar film</a>
+        <div class="mx-auto max-w-6xl px-4 pb-20 pt-6 sm:px-6 lg:px-8">
+            <a href="{{ route('home', $film->status === FilmStatus::Upcoming ? ['tab' => 'upcoming'] : []) }}" class="text-sm text-slate-300 hover:text-white">&larr; Kembali ke daftar film</a>
 
-            <div class="mt-6 flex flex-col gap-8 sm:flex-row sm:items-end">
-                <div class="w-44 shrink-0 self-center overflow-hidden rounded-2xl shadow-2xl shadow-black/60 ring-1 ring-white/15 sm:w-52 sm:self-auto">
+            <div class="mt-6 flex flex-col gap-8 sm:flex-row sm:items-center">
+                <div class="w-44 shrink-0 self-center overflow-hidden rounded-xl shadow-2xl ring-1 ring-white/20 sm:w-56 sm:self-auto">
                     <x-poster :film="$film" size="md" class="aspect-[2/3]" />
                 </div>
                 <div class="min-w-0">
                     <span @class([
-                        'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest ring-1 ring-inset',
-                        'bg-curtain-500/15 text-curtain-400 ring-curtain-400/30' => $film->status === FilmStatus::NowPlaying,
-                        'bg-gold-400/15 text-gold-300 ring-gold-400/30' => $film->status === FilmStatus::Upcoming,
+                        'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-bold uppercase tracking-widest',
+                        'bg-curtain-500 text-white' => $film->status === FilmStatus::NowPlaying,
+                        'bg-gold-400 text-ink-950' => $film->status === FilmStatus::Upcoming,
                     ])>{{ $film->status->label() }}</span>
-                    <h1 class="mt-3 font-display text-5xl uppercase leading-[0.95] tracking-wide text-white sm:text-6xl">{{ $film->title }}</h1>
-                    <dl class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-300">
-                        <div><dt class="sr-only">Genre</dt><dd>{{ $film->genre }}</dd></div>
+                    <h1 class="mt-3 font-display text-5xl uppercase leading-[0.95] tracking-wide sm:text-6xl">{{ $film->title }}</h1>
+                    <p class="mt-2 text-sm font-semibold uppercase tracking-wider text-slate-200">{{ $film->genre }} · {{ intdiv($film->duration_min, 60) }}j {{ $film->duration_min % 60 }}m</p>
+                    <dl class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-200">
+                        <div><dt class="sr-only">Rating usia</dt><dd><span class="rounded border border-slate-300 px-1.5 text-xs font-semibold">{{ $film->rating }}</span></dd></div>
+                        <span class="text-slate-500" aria-hidden="true">|</span>
                         <div><dt class="sr-only">Durasi</dt><dd>{{ $film->duration_min }} menit</dd></div>
-                        <div><dt class="sr-only">Rating usia</dt><dd><span class="rounded border border-white/25 px-1.5 text-xs font-semibold">{{ $film->rating }}</span></dd></div>
-                        <div><dt class="inline text-gray-500">Rilis:</dt> <dd class="inline">{{ $film->release_date->translatedFormat('j F Y') }}</dd></div>
+                        <span class="text-slate-500" aria-hidden="true">|</span>
+                        <div><dt class="inline text-slate-300">Rilis:</dt> <dd class="inline">{{ $film->release_date->translatedFormat('j F Y') }}</dd></div>
                     </dl>
                     @if ($reviewSummary['count'] > 0)
-                        <a href="#ulasan" class="mt-3 inline-flex items-center gap-2 rounded-full bg-black/30 px-3 py-1 text-sm ring-1 ring-white/10 transition hover:ring-gold-400/60" data-film-rating>
+                        <a href="#ulasan" class="mt-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm ring-1 ring-white/20 transition hover:bg-white/20" data-film-rating>
                             <x-star-rating :value="$reviewSummary['average']" />
                             <span class="font-bold text-white">{{ number_format($reviewSummary['average'], 1, ',', '') }}</span>
-                            <span class="text-gray-400">({{ $reviewSummary['count'] }} ulasan)</span>
+                            <span class="text-slate-300">({{ $reviewSummary['count'] }} ulasan)</span>
                         </a>
                     @endif
-                    <p class="mt-4 max-w-2xl leading-relaxed text-gray-300">{{ $film->synopsis }}</p>
+                    <p class="mt-4 max-w-2xl leading-relaxed text-slate-200"><span class="font-semibold text-white">Sinopsis:</span> {{ $film->synopsis }}</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="py-8">
+    <div class="pb-8">
         <div class="mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
             {{-- Jadwal --}}
-            <section class="panel space-y-5 p-6" aria-labelledby="judul-jadwal">
-                <h2 id="judul-jadwal" class="display-title text-3xl">Jadwal Tayang</h2>
+            <section id="jadwal" class="relative -mt-12 scroll-mt-28 space-y-5" aria-labelledby="judul-jadwal">
+                <h2 id="judul-jadwal" class="sr-only">Jadwal Tayang</h2>
 
                 @if ($film->status === FilmStatus::Upcoming)
-                    <p class="text-gray-300">Segera tayang mulai {{ $film->release_date->translatedFormat('j F Y') }}. Jadwal akan diumumkan kemudian.</p>
+                    <p class="panel p-6 text-slate-600">Segera tayang mulai {{ $film->release_date->translatedFormat('j F Y') }}. Jadwal akan diumumkan kemudian.</p>
                 @else
-                    <form method="GET" action="{{ route('films.show', $film) }}" class="flex flex-wrap items-end gap-3">
-                        @if ($selectedDate)
-                            <input type="hidden" name="tanggal" value="{{ $selectedDate->toDateString() }}">
-                        @endif
-                        <div>
-                            <x-input-label for="cabang" value="Cabang" />
-                            <select id="cabang" name="cabang" class="mt-1 {{ $selectClass }}">
-                                <option value="">Semua cabang</option>
+                    {{-- Bar pilihan: bioskop, tipe studio, tanggal --}}
+                    <div class="panel flex flex-col gap-3 p-3 shadow-lg lg:flex-row lg:items-stretch" data-schedule-bar>
+                        <form method="GET" action="{{ route('films.show', $film) }}#jadwal" class="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center">
+                            @if ($selectedDate)
+                                <input type="hidden" name="tanggal" value="{{ $selectedDate->toDateString() }}">
+                            @endif
+                            <label for="cabang" class="sr-only">Bioskop</label>
+                            <select id="cabang" name="cabang" onchange="this.form.submit()" class="flex-1 border-0 bg-slate-50 font-semibold text-navy-900 {{ $selectClass }}">
+                                <option value="">Semua bioskop</option>
                                 @foreach ($cinemas as $cinema)
                                     <option value="{{ $cinema->id }}" @selected($filters->cinemaId === $cinema->id)>{{ $cinema->city }} – {{ $cinema->name }}</option>
                                 @endforeach
                             </select>
-                        </div>
-                        <div>
-                            <x-input-label for="tipe" value="Tipe studio" />
-                            <select id="tipe" name="tipe" class="mt-1 {{ $selectClass }}">
-                                <option value="">Semua tipe</option>
+                            <label for="tipe" class="sr-only">Tipe studio</label>
+                            <select id="tipe" name="tipe" onchange="this.form.submit()" class="flex-1 border-0 bg-slate-50 font-semibold text-navy-900 {{ $selectClass }}">
+                                <option value="">Semua tipe studio</option>
                                 @foreach ($types as $type)
                                     <option value="{{ $type->value }}" @selected($filters->type === $type)>{{ $type->label() }}</option>
                                 @endforeach
                             </select>
-                        </div>
-                        <x-secondary-button type="submit">Terapkan</x-secondary-button>
-                    </form>
+                            <button type="submit" class="sr-only focus:not-sr-only focus:rounded-md focus:bg-navy-800 focus:px-3 focus:py-2 focus:text-sm focus:text-white">Terapkan</button>
+                        </form>
+
+                        @if ($dates->isNotEmpty())
+                            {{-- Pilihan tanggal --}}
+                            <nav class="flex gap-1 overflow-x-auto lg:border-s lg:border-slate-200 lg:ps-3" aria-label="Pilih tanggal">
+                                @foreach ($dates as $date)
+                                    @php $active = $selectedDate && $date->isSameDay($selectedDate); @endphp
+                                    <a href="{{ route('films.show', array_merge(['film' => $film], $filters->query(['tab' => null, 'q' => null, 'tanggal' => $date->toDateString()]))) }}#jadwal"
+                                       @class([
+                                           'w-16 shrink-0 rounded-lg px-1 py-1.5 text-center text-sm transition',
+                                           'bg-navy-800 text-white' => $active,
+                                           'text-slate-500 hover:bg-navy-50 hover:text-navy-900' => ! $active,
+                                       ])
+                                       @if ($active) aria-current="date" @endif>
+                                        <span class="block text-[11px] uppercase">{{ $date->translatedFormat('M') }}</span>
+                                        <span class="block text-lg font-bold leading-tight">{{ $date->translatedFormat('j') }}</span>
+                                        <span class="block whitespace-nowrap text-[11px]">{{ $date->isToday() ? 'Hari ini' : $date->translatedFormat('D') }}</span>
+                                    </a>
+                                @endforeach
+                            </nav>
+                        @endif
+                    </div>
 
                     @if ($dates->isEmpty())
-                        <p class="text-gray-300">Tidak ada jadwal yang sesuai dalam 7 hari ke depan.</p>
+                        <p class="panel p-6 text-slate-600">Tidak ada jadwal yang sesuai dalam 7 hari ke depan.</p>
                     @else
-                        {{-- Pilihan tanggal --}}
-                        <nav class="flex gap-2 overflow-x-auto pb-1" aria-label="Pilih tanggal">
-                            @foreach ($dates as $date)
-                                @php $active = $selectedDate && $date->isSameDay($selectedDate); @endphp
-                                <a href="{{ route('films.show', array_merge(['film' => $film], $filters->query(['tab' => null, 'q' => null, 'tanggal' => $date->toDateString()]))) }}"
-                                   @class([
-                                       'w-[4.5rem] shrink-0 rounded-xl border px-1.5 py-2 text-center text-sm transition',
-                                       'border-gold-400 bg-gold-400 text-ink-950 shadow-glow' => $active,
-                                       'border-white/10 bg-ink-850 text-gray-200 hover:border-gold-400/60' => ! $active,
-                                   ])
-                                   @if ($active) aria-current="date" @endif>
-                                    <span class="block whitespace-nowrap text-[11px] uppercase tracking-wide opacity-80">{{ $date->isToday() ? 'Hari ini' : $date->translatedFormat('D') }}</span>
-                                    <span class="block font-display text-2xl leading-none">{{ $date->translatedFormat('j') }}</span>
-                                    <span class="block text-[11px] uppercase">{{ $date->translatedFormat('M') }}</span>
-                                </a>
-                            @endforeach
-                        </nav>
-
-                        {{-- Jadwal per cabang --}}
+                        {{-- Jadwal per bioskop, dikelompokkan per studio --}}
                         <div class="space-y-4">
                             @foreach ($schedule as $group)
-                                <div class="rounded-xl border border-white/10 bg-ink-850/60 p-4" data-cabang="{{ $group['cinema']->id }}">
-                                    <h3 class="font-semibold text-white">{{ $group['cinema']->name }}</h3>
-                                    <p class="text-xs text-gray-400">{{ $group['cinema']->city }} · {{ $group['cinema']->address }}</p>
+                                <div class="panel overflow-hidden" data-cabang="{{ $group['cinema']->id }}" x-data="{ buka: true }">
+                                    <button type="button" @click="buka = ! buka" :aria-expanded="buka"
+                                            class="flex w-full items-center justify-between gap-3 px-5 py-4 text-left">
+                                        <span>
+                                            <h3 class="text-lg font-bold text-navy-900">{{ $group['cinema']->name }}</h3>
+                                            <span class="block text-xs text-slate-500">{{ $group['cinema']->city }} · {{ $group['cinema']->address }}</span>
+                                        </span>
+                                        <svg class="h-5 w-5 shrink-0 text-slate-400 transition" :class="buka || 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m18 15-6-6-6 6"/></svg>
+                                    </button>
 
-                                    <ul class="mt-3 flex flex-wrap gap-2">
-                                        @foreach ($group['showtimes'] as $showtime)
-                                            <li>
-                                                <a href="{{ route('seats.show', $showtime) }}"
-                                                   class="block min-w-[8.5rem] rounded-xl border border-white/10 bg-ink-800 px-3 py-2 text-sm transition hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-400/10 focus:outline-none focus:ring-2 focus:ring-gold-400"
-                                                   aria-label="Pilih kursi {{ $showtime->startsAt()->format('H:i') }} di {{ $showtime->studio->name }}">
-                                                    <span class="block font-display text-2xl leading-none text-white">{{ $showtime->startsAt()->format('H:i') }}</span>
-                                                    <span class="block text-xs text-gray-400">s.d. {{ $showtime->endsAt()->format('H:i') }}</span>
-                                                    <span class="block text-xs text-gray-300">{{ $showtime->studio->name }} · {{ $showtime->studio->type->label() }}</span>
-                                                    <span class="block text-xs font-medium text-gold-300">{{ $rupiah($showtime->price()) }}</span>
-                                                </a>
-                                            </li>
+                                    <div x-show="buka" class="space-y-4 border-t border-slate-100 bg-slate-50/70 px-5 py-4">
+                                        @foreach ($group['showtimes']->groupBy('studio_id') as $studioShowtimes)
+                                            @php $studio = $studioShowtimes->first()->studio; @endphp
+                                            <div data-studio="{{ $studio->id }}">
+                                                <p class="text-sm">
+                                                    <span class="font-bold uppercase text-navy-900">{{ $studio->type->label() }}</span>
+                                                    <span class="text-slate-400">·</span>
+                                                    <span class="text-slate-600">{{ $studio->name }}</span>
+                                                    <span class="text-slate-400">·</span>
+                                                    <span class="font-semibold text-gold-700">{{ $rupiah($studioShowtimes->first()->price()) }}</span>
+                                                </p>
+                                                <ul class="mt-2 flex flex-wrap gap-2">
+                                                    @foreach ($studioShowtimes as $showtime)
+                                                        <li>
+                                                            <a href="{{ route('seats.show', $showtime) }}"
+                                                               class="block rounded-md border border-slate-300 bg-white px-4 py-1.5 text-sm font-semibold text-navy-900 transition hover:border-navy-800 hover:bg-navy-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-navy-700"
+                                                               title="Selesai {{ $showtime->endsAt()->format('H:i') }}"
+                                                               aria-label="Pilih kursi {{ $showtime->startsAt()->format('H:i') }} di {{ $studio->name }}">
+                                                                {{ $showtime->startsAt()->format('H:i') }}
+                                                            </a>
+                                                        </li>
+                                                    @endforeach
+                                                </ul>
+                                            </div>
                                         @endforeach
-                                    </ul>
+                                    </div>
                                 </div>
                             @endforeach
                         </div>

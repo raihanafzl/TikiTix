@@ -19,14 +19,14 @@
         {{-- Sidebar (desktop) / pita menu geser (HP) --}}
         <aside class="lg:w-56 lg:shrink-0">
             <nav class="panel flex gap-1 overflow-x-auto p-2 lg:sticky lg:top-24 lg:flex-col lg:overflow-visible" aria-label="Menu admin">
-                <p class="hidden px-3 pb-2 pt-1 text-[11px] font-bold uppercase tracking-[0.25em] text-gray-500 lg:block">Panel Admin</p>
+                <p class="hidden px-3 pb-2 pt-1 text-[11px] font-bold uppercase tracking-[0.25em] text-slate-500 lg:block">Panel Admin</p>
                 @foreach ($menu as $route => [$label, $pattern, $icon])
                     @php $active = request()->routeIs($pattern); @endphp
                     <a href="{{ route($route) }}"
                        @class([
                            'flex shrink-0 items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium transition',
                            'bg-gold-400 text-ink-950 shadow-glow' => $active,
-                           'text-gray-300 hover:bg-white/5 hover:text-white' => ! $active,
+                           'text-slate-600 hover:bg-slate-50 hover:text-navy-900' => ! $active,
                        ])
                        @if ($active) aria-current="page" @endif>
                         <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -42,13 +42,13 @@
             <h2 class="display-title text-4xl leading-none">{{ $title }}</h2>
 
             @if (session('success'))
-                <div class="rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300" role="status">
+                <div class="rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700" role="status">
                     {{ session('success') }}
                 </div>
             @endif
 
             @if (session('error'))
-                <div class="rounded-xl border border-rose-400/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300" role="alert">
+                <div class="rounded-xl border border-rose-400/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-700" role="alert">
                     {{ session('error') }}
                 </div>
             @endif

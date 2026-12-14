@@ -10,7 +10,7 @@
 <div x-data="watchedCard(@js('watched-'.$booking->booking_code.'.png'))" class="flex flex-col"
      data-watched="{{ $booking->booking_code }}" data-share-text="{{ $shareText }}">
     {{-- Area yang dirender html2canvas --}}
-    <article x-ref="card" class="relative overflow-hidden rounded-2xl bg-ink-950 text-white shadow-xl shadow-black/50 ring-1 ring-white/10">
+    <article x-ref="card" class="relative overflow-hidden rounded-2xl bg-ink-950 text-white shadow-xl shadow-slate-900/20 ring-1 ring-white/10">
         <div class="relative aspect-[2/3] w-full">
             @if ($film->poster_url)
                 <img src="{{ $film->poster_url }}" alt="Poster {{ $film->title }}" crossorigin="anonymous"
@@ -47,15 +47,15 @@
             Bagikan
         </button>
         <button type="button" @click="save" :disabled="busy"
-                class="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-gray-200 transition hover:border-white/30 hover:bg-white/10 disabled:opacity-50">
+                class="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 disabled:opacity-50">
             <span x-show="!busy">Simpan sebagai gambar</span>
             <span x-show="busy" x-cloak>Memproses…</span>
         </button>
     </div>
-    <a href="{{ route('films.show', $film) }}#ulasan" class="mt-2 inline-flex items-center justify-center gap-1 text-xs font-semibold text-gold-300 hover:text-gold-200" data-review-link>
+    <a href="{{ route('films.show', $film) }}#ulasan" class="mt-2 inline-flex items-center justify-center gap-1 text-xs font-semibold text-gold-700 hover:text-gold-600" data-review-link>
         <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.25 4.1 1 5.85L10 14.9l-5.25 2.75 1-5.85L1.5 7.7l5.9-.9L10 1.5z"/></svg>
         Beri ulasan
     </a>
-    <p x-show="info" x-text="info" x-cloak class="mt-1 text-xs text-gray-400" role="status"></p>
+    <p x-show="info" x-text="info" x-cloak class="mt-1 text-xs text-slate-500" role="status"></p>
     <p x-show="error" x-text="error" x-cloak class="mt-1 text-xs text-rose-300" role="alert"></p>
 </div>

@@ -10,7 +10,7 @@
     <div class="flex flex-wrap items-end justify-between gap-3">
         <h2 id="judul-ulasan" class="display-title text-3xl">Rating &amp; Ulasan</h2>
         @if ($count > 0)
-            <p class="text-sm text-gray-400">{{ $count }} ulasan dari penonton TikiTix</p>
+            <p class="text-sm text-slate-500">{{ $count }} ulasan dari penonton TikiTix</p>
         @endif
     </div>
 
@@ -18,19 +18,19 @@
 
     <div class="grid gap-6 lg:grid-cols-[16rem_1fr]">
         {{-- Ringkasan --}}
-        <div class="rounded-xl border border-white/10 bg-ink-850/60 p-5" data-review-summary>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-5" data-review-summary>
             @if ($count > 0)
                 <div class="flex items-end gap-2">
-                    <span class="font-display text-6xl leading-none text-white">{{ number_format($average, 1, ',', '') }}</span>
-                    <span class="pb-1 text-sm text-gray-400">/ 5</span>
+                    <span class="font-display text-6xl leading-none text-navy-900">{{ number_format($average, 1, ',', '') }}</span>
+                    <span class="pb-1 text-sm text-slate-500">/ 5</span>
                 </div>
                 <x-star-rating :value="$average" size="h-5 w-5" class="mt-2" />
                 <ul class="mt-4 space-y-1.5" aria-label="Sebaran rating">
                     @foreach ($reviewSummary['distribution'] as $star => $total)
-                        <li class="flex items-center gap-2 text-xs text-gray-400">
+                        <li class="flex items-center gap-2 text-xs text-slate-500">
                             <span class="w-3 text-right">{{ $star }}</span>
-                            <svg class="h-3 w-3 text-gold-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.25 4.1 1 5.85L10 14.9l-5.25 2.75 1-5.85L1.5 7.7l5.9-.9L10 1.5z"/></svg>
-                            <span class="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-600">
+                            <svg class="h-3 w-3 text-gold-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.25 4.1 1 5.85L10 14.9l-5.25 2.75 1-5.85L1.5 7.7l5.9-.9L10 1.5z"/></svg>
+                            <span class="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200">
                                 <span class="block h-full rounded-full bg-gold-400" style="width: {{ $count ? round($total / $count * 100) : 0 }}%"></span>
                             </span>
                             <span class="w-6 text-right tabular-nums">{{ $total }}</span>
@@ -38,8 +38,8 @@
                     @endforeach
                 </ul>
             @else
-                <p class="font-semibold text-white">Belum ada ulasan</p>
-                <p class="mt-1 text-sm text-gray-400">Jadilah penonton pertama yang memberi rating untuk film ini.</p>
+                <p class="font-semibold text-navy-900">Belum ada ulasan</p>
+                <p class="mt-1 text-sm text-slate-500">Jadilah penonton pertama yang memberi rating untuk film ini.</p>
             @endif
         </div>
 
@@ -52,7 +52,7 @@
                           x-data="{ rating: {{ $currentRating }}, hover: 0, labels: @js($starLabels) }" data-review-form>
                         @csrf
                         <fieldset>
-                            <legend class="font-semibold text-white">{{ $myReview ? 'Ubah ulasan Anda' : 'Beri rating film ini' }}</legend>
+                            <legend class="font-semibold text-navy-900">{{ $myReview ? 'Ubah ulasan Anda' : 'Beri rating film ini' }}</legend>
                             <div class="mt-2 flex items-center gap-3">
                                 <div class="flex items-center gap-1" @mouseleave="hover = 0">
                                     @for ($i = 1; $i <= 5; $i++)
@@ -60,14 +60,14 @@
                                             <input type="radio" name="rating" value="{{ $i }}" class="sr-only" x-model.number="rating" @checked($currentRating === $i)>
                                             <span class="sr-only">{{ $i }} bintang – {{ $starLabels[$i] }}</span>
                                             <svg class="h-8 w-8 transition" viewBox="0 0 20 20" aria-hidden="true"
-                                                 :class="(hover || rating) >= {{ $i }} ? 'text-gold-400 scale-110' : 'text-ink-500'"
+                                                 :class="(hover || rating) >= {{ $i }} ? 'text-gold-600 scale-110' : 'text-slate-400'"
                                                  fill="currentColor">
                                                 <path d="M10 1.5l2.6 5.3 5.9.9-4.25 4.1 1 5.85L10 14.9l-5.25 2.75 1-5.85L1.5 7.7l5.9-.9L10 1.5z"/>
                                             </svg>
                                         </label>
                                     @endfor
                                 </div>
-                                <span class="text-sm font-semibold text-gold-300" x-text="labels[hover || rating] ?? ''" aria-live="polite"></span>
+                                <span class="text-sm font-semibold text-gold-700" x-text="labels[hover || rating] ?? ''" aria-live="polite"></span>
                             </div>
                             <x-input-error :messages="$errors->get('rating')" class="mt-2" />
                         </fieldset>
@@ -89,41 +89,41 @@
                               onsubmit="return confirm('Hapus ulasan Anda untuk film ini?')" class="-mt-3">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="text-sm text-gray-400 hover:text-rose-300">Hapus ulasan saya</button>
+                            <button type="submit" class="text-sm text-slate-500 hover:text-rose-700">Hapus ulasan saya</button>
                         </form>
                     @endif
                 @else
-                    <p class="rounded-xl border border-white/10 bg-ink-850/60 px-4 py-3 text-sm text-gray-400" data-review-locked>
+                    <p class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-500" data-review-locked>
                         Ulasan bisa ditulis setelah Anda menonton film ini di TikiTix.
                     </p>
                 @endif
             @else
-                <p class="rounded-xl border border-white/10 bg-ink-850/60 px-4 py-3 text-sm text-gray-400">
-                    <a href="{{ route('login') }}" class="font-semibold text-gold-300 hover:text-gold-200">Masuk</a>
+                <p class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-500">
+                    <a href="{{ route('login') }}" class="font-semibold text-gold-700 hover:text-gold-700">Masuk</a>
                     untuk memberi ulasan setelah menonton film ini.
                 </p>
             @endauth
 
             {{-- Daftar ulasan --}}
             @if ($reviews->isNotEmpty())
-                <ul class="divide-y divide-white/5" data-review-list>
+                <ul class="divide-y divide-slate-100" data-review-list>
                     @foreach ($reviews as $review)
                         <li class="py-4 first:pt-0" data-review="{{ $review->id }}">
                             <div class="flex items-start gap-3">
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-400/15 text-sm font-bold text-gold-300" aria-hidden="true">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-400/15 text-sm font-bold text-gold-700" aria-hidden="true">
                                     {{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($review->reviewerName(), 0, 1)) }}
                                 </span>
                                 <div class="min-w-0 flex-1">
                                     <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                                        <span class="font-semibold text-white">{{ $review->reviewerName() }}</span>
+                                        <span class="font-semibold text-navy-900">{{ $review->reviewerName() }}</span>
                                         @if (auth()->id() === $review->user_id)
-                                            <span class="rounded-full bg-gold-400/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-300">Ulasan Anda</span>
+                                            <span class="rounded-full bg-gold-400/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-700">Ulasan Anda</span>
                                         @endif
                                         <x-star-rating :value="$review->rating" size="h-3.5 w-3.5" />
-                                        <span class="text-xs text-gray-500">{{ $review->created_at->translatedFormat('j M Y') }}</span>
+                                        <span class="text-xs text-slate-500">{{ $review->created_at->translatedFormat('j M Y') }}</span>
                                     </div>
                                     @if ($review->comment)
-                                        <p class="mt-1.5 whitespace-pre-line break-words text-sm leading-relaxed text-gray-300">{{ $review->comment }}</p>
+                                        <p class="mt-1.5 whitespace-pre-line break-words text-sm leading-relaxed text-slate-600">{{ $review->comment }}</p>
                                     @endif
                                 </div>
                             </div>

@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="mb-6">
         <h1 class="display-title text-4xl leading-none">Masuk</h1>
-        <p class="mt-1 text-sm text-gray-400">Selamat datang kembali! Masuk untuk memesan tiket.</p>
+        <p class="mt-1 text-sm text-slate-500">Selamat datang kembali! Masuk untuk memesan tiket.</p>
     </div>
 
     <!-- Session Status -->
@@ -19,9 +19,9 @@
         </a>
 
         <div class="my-5 flex items-center gap-3" aria-hidden="true">
-            <div class="h-px flex-1 bg-white/10"></div>
-            <span class="text-xs uppercase tracking-wider text-gray-500">atau</span>
-            <div class="h-px flex-1 bg-white/10"></div>
+            <div class="h-px flex-1 bg-slate-100"></div>
+            <span class="text-xs uppercase tracking-wider text-slate-500">atau</span>
+            <div class="h-px flex-1 bg-slate-100"></div>
         </div>
     @endif
 
@@ -50,14 +50,14 @@
         <!-- Remember Me -->
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-white/15 text-gold-300 shadow-sm focus:ring-gold-400" name="remember">
-                <span class="ms-2 text-sm text-gray-300">{{ __('Remember me') }}</span>
+                <input id="remember_me" type="checkbox" class="rounded border-slate-200 text-gold-700 shadow-sm focus:ring-gold-400" name="remember">
+                <span class="ms-2 text-sm text-slate-600">{{ __('Remember me') }}</span>
             </label>
         </div>
 
         <div class="mt-6 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
             @if (Route::has('password.request'))
-                <a class="text-sm text-gray-400 hover:text-gold-300 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gold-400" href="{{ route('password.request') }}">
+                <a class="text-sm text-slate-500 hover:text-gold-700 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gold-400" href="{{ route('password.request') }}">
                     {{ __('Forgot your password?') }}
                 </a>
             @endif
@@ -69,8 +69,8 @@
     </form>
 
     @if (Route::has('register'))
-        <p class="mt-6 border-t border-white/10 pt-5 text-center text-sm text-gray-400">
-            Belum punya akun? <a href="{{ route('register') }}" class="font-semibold text-gold-300 hover:text-gold-200">Daftar sekarang</a>
+        <p class="mt-6 border-t border-slate-200 pt-5 text-center text-sm text-slate-500">
+            Belum punya akun? <a href="{{ route('register') }}" class="font-semibold text-gold-700 hover:text-gold-700">Daftar sekarang</a>
         </p>
     @endif
 </x-guest-layout>

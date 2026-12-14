@@ -10,7 +10,7 @@
     <div class="sm:col-span-2">
         <x-admin-field name="synopsis" label="Sinopsis">
             <textarea id="synopsis" name="synopsis" rows="4" required
-                      class="block w-full border-white/15 focus:border-gold-400 focus:ring-gold-400 rounded-md shadow-sm">{{ old('synopsis', $film->synopsis) }}</textarea>
+                      class="block w-full border-slate-200 focus:border-gold-400 focus:ring-gold-400 rounded-md shadow-sm">{{ old('synopsis', $film->synopsis) }}</textarea>
         </x-admin-field>
     </div>
 
@@ -31,7 +31,7 @@
     </x-admin-field>
 
     <x-admin-field name="status" label="Status">
-        <select id="status" name="status" required class="block w-full border-white/15 focus:border-gold-400 focus:ring-gold-400 rounded-md shadow-sm">
+        <select id="status" name="status" required class="block w-full border-slate-200 focus:border-gold-400 focus:ring-gold-400 rounded-md shadow-sm">
             @foreach ($statuses as $status)
                 <option value="{{ $status->value }}" @selected(old('status', $film->status?->value) === $status->value)>{{ $status->label() }}</option>
             @endforeach
@@ -40,7 +40,7 @@
 
     <x-admin-field name="poster" label="Poster" :hint="$film->exists ? 'Biarkan kosong jika tidak ingin mengganti. JPG/PNG/WEBP, maks. 2 MB.' : 'JPG/PNG/WEBP, maks. 2 MB.'">
         <input id="poster" name="poster" type="file" accept="image/jpeg,image/png,image/webp" @required(! $film->exists)
-               class="block w-full text-sm text-gray-200 file:mr-3 file:rounded-md file:border-0 file:bg-ink-700 file:px-3 file:py-2">
+               class="block w-full text-sm text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2">
         @if ($film->poster_url)
             <img src="{{ $film->poster_url }}" alt="Poster saat ini" class="mt-2 h-32 rounded object-cover">
         @endif
@@ -49,5 +49,5 @@
 
 <div class="mt-6 flex items-center gap-4">
     <x-primary-button>Simpan</x-primary-button>
-    <a href="{{ route('admin.films.index') }}" class="text-sm text-gray-300 hover:underline">Batal</a>
+    <a href="{{ route('admin.films.index') }}" class="text-sm text-slate-600 hover:underline">Batal</a>
 </div>

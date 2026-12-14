@@ -2,10 +2,12 @@
 
 namespace App\Providers;
 
+use App\Models\Cinema;
 use App\Services\Midtrans\MidtransSnapGateway;
 use App\Services\Midtrans\SnapGateway;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -29,5 +31,10 @@ class AppServiceProvider extends ServiceProvider
         // Nama hari/bulan mengikuti bahasa aplikasi (mis. "Sab, 5 Des").
         Carbon::setLocale(config('app.locale'));
         CarbonImmutable::setLocale(config('app.locale'));
+
+        // Pilihan lokasi di header: bioskop dikelompokkan per kota.
+        View::composer('layouts.navigation', function ($view) {
+            $view->with('headerCinemas', Cinema::orderBy('city')->orderBy('name')->get(['id', 'name', 'city'])->groupBy('city'));
+        });
     }
 }

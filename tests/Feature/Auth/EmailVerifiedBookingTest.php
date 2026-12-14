@@ -128,7 +128,7 @@ class EmailVerifiedBookingTest extends BookingTestCase
         $this->actingAs($user)
             ->get(route('verification.notice'))
             ->assertOk()
-            ->assertSee('data-theme="bioskop-gelap"', false)
+            ->assertSee('data-theme="bioskop-terang"', false)
             ->assertSee('Verifikasi Email')
             ->assertSee('Kirim Ulang Email Verifikasi')
             ->assertSee('Keluar');

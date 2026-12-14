@@ -8,12 +8,12 @@ use App\Models\User;
 use Tests\Feature\Booking\BookingTestCase;
 
 /**
- * Uji asap desain: setiap halaman terbuka normal dan memakai tema "bioskop gelap"
+ * Uji asap desain: setiap halaman terbuka normal dan memakai tema "bioskop terang"
  * (layout bertanda data-theme) serta wordmark TikiTix. Hak akses tidak berubah.
  */
 class DesignSmokeTest extends BookingTestCase
 {
-    private const THEME = 'data-theme="bioskop-gelap"';
+    private const THEME = 'data-theme="bioskop-terang"';
 
     private const BRAND = 'data-brand="tikitix"';
 
@@ -53,7 +53,7 @@ class DesignSmokeTest extends BookingTestCase
     {
         $this->get(route('home'))
             ->assertSee('data-hero', false)
-            ->assertSee('Beli Tiket');
+            ->assertSee('Pesan Sekarang');
 
         // Saat mencari, hero disembunyikan agar hasil langsung terlihat.
         $this->get(route('home', ['q' => 'Film']))->assertDontSee('data-hero', false);

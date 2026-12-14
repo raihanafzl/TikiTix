@@ -6,7 +6,7 @@
         {{ $slot }}
     </div>
     @if ($hint)
-        <p class="mt-1 text-xs text-gray-400">{{ $hint }}</p>
+        <p class="mt-1 text-xs text-slate-500">{{ $hint }}</p>
     @endif
     <x-input-error :messages="$errors->get($name)" class="mt-2" />
 </div>

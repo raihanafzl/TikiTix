@@ -2,15 +2,15 @@
 @if ($paginator->hasPages())
     @php
         $base = 'inline-flex h-9 min-w-[2.25rem] items-center justify-center rounded-full px-3 text-sm font-medium transition';
-        $idle = $base.' border border-white/10 bg-ink-800 text-gray-300 hover:border-gold-400/60 hover:text-white';
-        $off = $base.' border border-white/5 bg-ink-850 text-gray-600 cursor-not-allowed';
+        $idle = $base.' border border-slate-200 bg-white text-slate-600 hover:border-gold-400/60 hover:text-navy-900';
+        $off = $base.' border border-slate-100 bg-white text-slate-400 cursor-not-allowed';
     @endphp
 
     <nav role="navigation" aria-label="Navigasi halaman" class="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
-        <p class="text-sm text-gray-400">
+        <p class="text-sm text-slate-500">
             Menampilkan
-            <span class="font-semibold text-gray-200">{{ $paginator->firstItem() }}</span>–<span class="font-semibold text-gray-200">{{ $paginator->lastItem() }}</span>
-            dari <span class="font-semibold text-gray-200">{{ $paginator->total() }}</span>
+            <span class="font-semibold text-slate-700">{{ $paginator->firstItem() }}</span>–<span class="font-semibold text-slate-700">{{ $paginator->lastItem() }}</span>
+            dari <span class="font-semibold text-slate-700">{{ $paginator->total() }}</span>
         </p>
 
         <div class="flex flex-wrap items-center gap-1.5">

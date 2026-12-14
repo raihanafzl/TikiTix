@@ -13,12 +13,22 @@ export default {
     theme: {
         extend: {
             /*
-             * Tema "bioskop gelap" TikiTix. Ganti nilai di sini untuk mengubah warna seluruh situs.
-             * ink  = latar & permukaan (gelap -> sedikit terang)
-             * gold = aksen utama (lampu bioskop): tombol utama, kursi dipilih, harga
-             * curtain = aksen kedua (tirai merah): badge tayang, stempel Watched
+             * Tema "bioskop terang" TikiTix. Ganti nilai di sini untuk mengubah warna seluruh situs.
+             * navy = header, footer, judul, tombol jam tayang
+             * gold = aksen merek: tombol utama, kursi dipilih (text-gold-600/700 untuk teks di latar terang)
+             * ink  = warna gelap lama, masih dipakai untuk kartu Watched dan teks di atas tombol emas
+             * curtain = aksen kedua (merah): badge tayang, stempel Watched
              */
             colors: {
+                navy: {
+                    950: '#06122E',
+                    900: '#0B1F4B',
+                    800: '#132C66',
+                    700: '#1D3C85',
+                    600: '#2B52A8',
+                    100: '#E6ECF7',
+                    50: '#F3F6FB',
+                },
                 ink: {
                     950: '#07070C',
                     900: '#0B0B12',
@@ -33,6 +43,8 @@ export default {
                     300: '#FFD15C',
                     400: '#F5B301',
                     500: '#D99A00',
+                    600: '#B07A00',
+                    700: '#8A5F00',
                 },
                 curtain: {
                     400: '#FB4D6E',
@@ -44,12 +56,12 @@ export default {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
                 display: ['"Bebas Neue"', 'Figtree', ...defaultTheme.fontFamily.sans],
             },
-            // Garis bawaan (class `border`/`divide-y` tanpa warna) dibuat tipis & gelap.
+            // Garis bawaan (class `border`/`divide-y` tanpa warna) dibuat abu-abu muda.
             borderColor: {
-                DEFAULT: 'rgb(255 255 255 / 0.1)',
+                DEFAULT: '#E2E8F0',
             },
             boxShadow: {
-                glow: '0 0 40px -8px rgba(245, 179, 1, 0.45)',
+                glow: '0 6px 18px -6px rgba(176, 122, 0, 0.45)',
                 screen: '0 18px 50px -6px rgba(255, 225, 160, 0.35)',
             },
         },

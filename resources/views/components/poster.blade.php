@@ -7,7 +7,7 @@
     $titleSize = ['xs' => 'text-sm', 'sm' => 'text-xl', 'md' => 'text-2xl sm:text-3xl', 'lg' => 'text-4xl sm:text-5xl'][$size] ?? 'text-2xl';
 @endphp
 
-<div {{ $attributes->merge(['class' => 'relative overflow-hidden bg-ink-700']) }}>
+<div {{ $attributes->merge(['class' => 'relative overflow-hidden bg-slate-100']) }}>
     @if ($film->poster_url)
         <img src="{{ $film->poster_url }}" alt="Poster {{ $film->title }}" class="h-full w-full object-cover" loading="lazy">
     @else

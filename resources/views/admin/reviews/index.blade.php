@@ -36,22 +36,22 @@
             <tbody>
                 @forelse ($reviews as $review)
                     <tr data-admin-review="{{ $review->id }}">
-                        <td class="px-4 py-2 font-medium text-white">{{ $review->film->title }}</td>
+                        <td class="px-4 py-2 font-medium text-navy-900">{{ $review->film->title }}</td>
                         <td class="px-4 py-2">
-                            <span class="block text-white">{{ $review->user->name }}</span>
-                            <span class="block text-xs text-gray-500">{{ $review->user->email }}</span>
+                            <span class="block text-navy-900">{{ $review->user->name }}</span>
+                            <span class="block text-xs text-slate-500">{{ $review->user->email }}</span>
                         </td>
                         <td class="px-4 py-2 whitespace-nowrap"><x-star-rating :value="$review->rating" size="h-3.5 w-3.5" /></td>
-                        <td class="max-w-md px-4 py-2 text-gray-300">
+                        <td class="max-w-md px-4 py-2 text-slate-600">
                             <span class="line-clamp-3 break-words">{{ $review->comment ?? '–' }}</span>
                         </td>
-                        <td class="px-4 py-2 whitespace-nowrap text-gray-400">{{ $review->created_at->translatedFormat('j M Y H:i') }}</td>
+                        <td class="px-4 py-2 whitespace-nowrap text-slate-500">{{ $review->created_at->translatedFormat('j M Y H:i') }}</td>
                         <td class="px-4 py-2 text-right">
                             <x-admin-delete-button :action="route('admin.reviews.destroy', $review)" :label="'ulasan '.$review->user->name.' untuk '.$review->film->title" />
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="px-4 py-6 text-center text-gray-400">Belum ada ulasan.</td></tr>
+                    <tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">Belum ada ulasan.</td></tr>
                 @endforelse
             </tbody>
         </table>

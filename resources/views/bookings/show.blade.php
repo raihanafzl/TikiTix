@@ -16,43 +16,43 @@
             <section class="panel space-y-5 p-6">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                        <p class="text-xs text-gray-400">Kode pemesanan</p>
-                        <p class="text-xl font-mono font-bold tracking-wider text-gold-300">{{ $booking->booking_code }}</p>
+                        <p class="text-xs text-slate-500">Kode pemesanan</p>
+                        <p class="text-xl font-mono font-bold tracking-wider text-gold-700">{{ $booking->booking_code }}</p>
                     </div>
                     <span @class([
-                        'rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset ring-white/10',
-                        'bg-amber-400/15 text-amber-200' => $booking->status === BookingStatus::Pending,
-                        'bg-emerald-500/15 text-emerald-300' => $booking->status === BookingStatus::Paid,
-                        'bg-ink-700 text-gray-200' => in_array($booking->status, [BookingStatus::Cancelled, BookingStatus::Expired], true),
+                        'rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset ring-slate-200',
+                        'bg-amber-400/15 text-amber-800' => $booking->status === BookingStatus::Pending,
+                        'bg-emerald-500/15 text-emerald-700' => $booking->status === BookingStatus::Paid,
+                        'bg-slate-100 text-slate-700' => in_array($booking->status, [BookingStatus::Cancelled, BookingStatus::Expired], true),
                     ])>{{ $booking->status->label() }}</span>
                 </div>
 
                 <dl class="grid gap-3 text-sm sm:grid-cols-2">
                     <div>
-                        <dt class="text-gray-400">Film</dt>
-                        <dd class="font-medium text-white">{{ $showtime->film->title }}</dd>
+                        <dt class="text-slate-500">Film</dt>
+                        <dd class="font-medium text-navy-900">{{ $showtime->film->title }}</dd>
                     </div>
                     <div>
-                        <dt class="text-gray-400">Bioskop</dt>
-                        <dd class="font-medium text-white">{{ $showtime->studio->cinema->name }} · {{ $showtime->studio->name }}</dd>
+                        <dt class="text-slate-500">Bioskop</dt>
+                        <dd class="font-medium text-navy-900">{{ $showtime->studio->cinema->name }} · {{ $showtime->studio->name }}</dd>
                     </div>
                     <div>
-                        <dt class="text-gray-400">Jadwal</dt>
-                        <dd class="font-medium text-white">{{ $showtime->startsAt()->translatedFormat('l, j F Y') }} · {{ $showtime->startsAt()->format('H:i') }}</dd>
+                        <dt class="text-slate-500">Jadwal</dt>
+                        <dd class="font-medium text-navy-900">{{ $showtime->startsAt()->translatedFormat('l, j F Y') }} · {{ $showtime->startsAt()->format('H:i') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-gray-400">Kursi ({{ $seatCodes->count() }})</dt>
-                        <dd class="font-medium text-white">{{ $seatCodes->isEmpty() ? '–' : $seatCodes->implode(', ') }}</dd>
+                        <dt class="text-slate-500">Kursi ({{ $seatCodes->count() }})</dt>
+                        <dd class="font-medium text-navy-900">{{ $seatCodes->isEmpty() ? '–' : $seatCodes->implode(', ') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-gray-400">Total</dt>
-                        <dd class="text-2xl font-extrabold tracking-tight text-gold-300">Rp{{ number_format($booking->total_price, 0, ',', '.') }}</dd>
+                        <dt class="text-slate-500">Total</dt>
+                        <dd class="text-2xl font-extrabold tracking-tight text-gold-700">Rp{{ number_format($booking->total_price, 0, ',', '.') }}</dd>
                     </div>
                 </dl>
 
                 @if ($isActiveHold)
                     {{-- Hitung mundur hanya tampilan; batas waktu ditegakkan server lewat expires_at. --}}
-                    <div class="rounded-xl bg-amber-400/10 border border-amber-400/30 p-4 text-sm text-amber-100"
+                    <div class="rounded-xl bg-amber-400/10 border border-amber-400/30 p-4 text-sm text-amber-800"
                          x-data="{
                             deadline: {{ $booking->expires_at->getTimestampMs() }},
                             left: 0,
@@ -71,12 +71,12 @@
                             <p class="mt-2">Sudah membayar? Tekan tombol di bawah untuk mengecek status pembayaran ke Midtrans.</p>
                             @include('bookings._sync-button')
                         @endif
-                        <a href="{{ route('checkout.show', $booking) }}" class="mt-2 inline-block font-semibold text-gold-300 hover:underline">
+                        <a href="{{ route('checkout.show', $booking) }}" class="mt-2 inline-block font-semibold text-gold-700 hover:underline">
                             {{ $booking->payment?->snap_token ? 'Kembali ke checkout' : 'Lanjut ke checkout' }} &rarr;
                         </a>
                     </div>
                 @elseif ($booking->status === BookingStatus::Paid)
-                    <div class="rounded-xl bg-emerald-500/10 border border-emerald-400/30 p-4 text-sm text-emerald-200">
+                    <div class="rounded-xl bg-emerald-500/10 border border-emerald-400/30 p-4 text-sm text-emerald-700">
                         Pembayaran berhasil{{ $booking->paid_at ? ' pada '.$booking->paid_at->translatedFormat('j F Y H:i') : '' }}
                         @if ($booking->payment?->method)
                             via {{ str_replace('_', ' ', $booking->payment->method) }}
@@ -87,8 +87,8 @@
                         </a>
                     </div>
                 @elseif ($booking->status === BookingStatus::Pending || $booking->status === BookingStatus::Expired)
-                    <div class="rounded-xl bg-ink-850 border border-white/10 p-4 text-sm text-gray-200">
-                        Batas waktu pembayaran sudah lewat. Silakan <a href="{{ route('films.show', $showtime->film) }}" class="text-gold-300 hover:underline">pesan ulang</a>.
+                    <div class="rounded-xl bg-white border border-slate-200 p-4 text-sm text-slate-700">
+                        Batas waktu pembayaran sudah lewat. Silakan <a href="{{ route('films.show', $showtime->film) }}" class="text-gold-700 hover:underline">pesan ulang</a>.
                         @if ($booking->status === BookingStatus::Pending && $booking->payment?->snap_token)
                             <p class="mt-2">Sempat membayar sebelum waktu habis? Cek dulu statusnya:</p>
                             @include('bookings._sync-button')

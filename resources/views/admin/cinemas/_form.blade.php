@@ -18,5 +18,5 @@
 
 <div class="mt-6 flex items-center gap-4">
     <x-primary-button>Simpan</x-primary-button>
-    <a href="{{ route('admin.cinemas.index') }}" class="text-sm text-gray-300 hover:underline">Batal</a>
+    <a href="{{ route('admin.cinemas.index') }}" class="text-sm text-slate-600 hover:underline">Batal</a>
 </div>
