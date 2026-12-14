@@ -1,11 +1,11 @@
 @if (session('success'))
-    <div class="rounded-md bg-green-50 border border-green-200 px-4 py-3 text-sm text-green-800" role="status">
+    <div class="rounded-xl bg-emerald-500/10 border border-emerald-400/30 px-4 py-3 text-sm text-emerald-300" role="status">
         {{ session('success') }}
     </div>
 @endif
 
 @if (session('error'))
-    <div class="rounded-md bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800" role="alert">
+    <div class="rounded-xl bg-rose-500/10 border border-rose-400/30 px-4 py-3 text-sm text-rose-300" role="alert">
         {{ session('error') }}
     </div>
 @endif
