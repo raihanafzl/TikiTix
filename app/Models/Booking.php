@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\BookingStatus;
+use App\Services\RecommendationService;
 use Database\Factories\BookingFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,6 +17,18 @@ class Booking extends Model
 {
     /** @use HasFactory<BookingFactory> */
     use HasFactory;
+
+    protected static function booted(): void
+    {
+        // Rekomendasi "Paling Laris" dihitung ulang begitu ada tiket yang lunas atau batal setelah lunas.
+        static::saved(function (Booking $booking) {
+            if ($booking->wasChanged('status') || $booking->wasRecentlyCreated) {
+                if ($booking->status === BookingStatus::Paid || $booking->getOriginal('status') === BookingStatus::Paid) {
+                    RecommendationService::forgetSales();
+                }
+            }
+        });
+    }
 
     protected function casts(): array
     {

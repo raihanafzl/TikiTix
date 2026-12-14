@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\RecommendationService;
 use Database\Factories\ReviewFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,6 +18,13 @@ class Review extends Model
     use HasFactory;
 
     public const MAX_COMMENT = 1000;
+
+    protected static function booted(): void
+    {
+        // Rekomendasi "Rating Tertinggi" dihitung ulang setelah ada perubahan ulasan.
+        static::saved(fn () => RecommendationService::forgetRatings());
+        static::deleted(fn () => RecommendationService::forgetRatings());
+    }
 
     protected function casts(): array
     {
