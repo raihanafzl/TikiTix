@@ -8,23 +8,42 @@ use App\Models\Cinema;
 use App\Models\Film;
 use App\Services\CatalogFilters;
 use App\Services\CatalogService;
+use App\Services\RecommendationService;
 use App\Services\ReviewService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CatalogController extends Controller
 {
-    public function __construct(private CatalogService $catalog, private ReviewService $reviews)
+    public function __construct(
+        private CatalogService $catalog,
+        private ReviewService $reviews,
+        private RecommendationService $recommendations,
+    )
     {
     }
 
     public function index(Request $request): View
     {
         $filters = CatalogFilters::fromRequest($request);
+        $films = $this->catalog->films($filters);
+
+        // Hero & rekomendasi hanya di halaman pertama "Sedang Tayang" tanpa pencarian/filter.
+        $isLanding = $filters->tab === FilmStatus::NowPlaying
+            && ! $filters->search
+            && ! $filters->hasScheduleFilters()
+            && $films->onFirstPage();
+
+        $bestSellers = $isLanding ? $this->recommendations->bestSellers() : collect();
+        $topRated = $isLanding ? $this->recommendations->topRated() : collect();
 
         return view('catalog.index', [
             'filters' => $filters,
-            'films' => $this->catalog->films($filters),
+            'films' => $films,
+            // Film unggulan: terlaris #1; bila belum ada penjualan, film pertama di daftar.
+            'featured' => $isLanding ? ($bestSellers->first() ?? $films->first()) : null,
+            'bestSellers' => $bestSellers,
+            'topRated' => $topRated,
             'cinemas' => Cinema::orderBy('city')->orderBy('name')->get(),
             'types' => StudioType::cases(),
             'dates' => CatalogFilters::selectableDates(),

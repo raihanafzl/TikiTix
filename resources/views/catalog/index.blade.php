@@ -2,10 +2,6 @@
     use App\Enums\FilmStatus;
     $isNowPlaying = $filters->tab === FilmStatus::NowPlaying;
     $selectClass = 'text-sm';
-    // Hero hanya di halaman pertama "Sedang Tayang" tanpa pencarian/filter.
-    $featured = $isNowPlaying && ! $filters->search && ! $filters->hasScheduleFilters() && $films->onFirstPage()
-        ? $films->first()
-        : null;
 @endphp
 
 <x-app-layout>
@@ -46,6 +42,17 @@
                 </div>
             </div>
         </section>
+    @endif
+
+    @if ($bestSellers->isNotEmpty() || $topRated->isNotEmpty())
+        <div class="mx-auto max-w-7xl space-y-10 px-4 pt-10 sm:px-6 lg:px-8" data-recommendations>
+            @if ($bestSellers->isNotEmpty())
+                @include('catalog._recommendation-row', ['kind' => 'terlaris', 'films' => $bestSellers])
+            @endif
+            @if ($topRated->isNotEmpty())
+                @include('catalog._recommendation-row', ['kind' => 'rating', 'films' => $topRated])
+            @endif
+        </div>
     @endif
 
     <div class="py-8" id="daftar-film">
