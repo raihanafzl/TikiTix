@@ -20,7 +20,7 @@ class Booking extends Model
 
     protected static function booted(): void
     {
-        // Rekomendasi "Paling Laris" dihitung ulang begitu ada tiket yang lunas atau batal setelah lunas.
+        // cache paling laris direset kalau ada tiket lunas / batal
         static::saved(function (Booking $booking) {
             if ($booking->wasChanged('status') || $booking->wasRecentlyCreated) {
                 if ($booking->status === BookingStatus::Paid || $booking->getOriginal('status') === BookingStatus::Paid) {
@@ -42,8 +42,7 @@ class Booking extends Model
     }
 
     /**
-     * Status yang ditampilkan. Pending yang sudah lewat expires_at dianggap
-     * kedaluwarsa meski scheduler bookings:expire belum sempat menandainya.
+     * pending yg udah lewat expires_at dianggap expired walaupun scheduler belum jalan
      */
     public function effectiveStatus(): BookingStatus
     {

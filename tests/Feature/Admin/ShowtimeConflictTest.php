@@ -12,8 +12,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /**
- * Film berdurasi 120 menit + jeda 15 menit:
- * tayangan 19:00 memakai studio 19:00–21:15.
+ * film 120 menit + jeda 15 menit, jadi jadwal 19:00 pakai studio sampe 21:15
  */
 class ShowtimeConflictTest extends TestCase
 {
@@ -62,7 +61,7 @@ class ShowtimeConflictTest extends TestCase
         $this->existing('19:00');
 
         $this->submit('20:00')->assertSessionHasErrors('start_time');
-        $this->submit('17:30')->assertSessionHasErrors('start_time'); // 17:30–19:45 menabrak 19:00
+        $this->submit('17:30')->assertSessionHasErrors('start_time'); // 17:30-19:45 bentrok
         $this->submit('19:00')->assertSessionHasErrors('start_time');
 
         $this->assertSame(1, Showtime::count());
@@ -81,7 +80,7 @@ class ShowtimeConflictTest extends TestCase
     {
         $this->existing('19:00');
 
-        // Film selesai 21:00, jeda sampai 21:15.
+        // selesai 21:00 + jeda = 21:15
         $this->submit('21:10')->assertSessionHasErrors('start_time');
     }
 
@@ -91,7 +90,7 @@ class ShowtimeConflictTest extends TestCase
 
         $this->submit('21:15')->assertSessionHasNoErrors();
 
-        // Jadwal yang selesai (termasuk jeda) tepat saat tayangan lain mulai juga boleh: 16:45–19:00.
+        // selesai pas jadwal lain mulai masih boleh
         $this->submit('16:45')->assertSessionHasNoErrors();
 
         $this->assertSame(3, Showtime::count());
@@ -108,7 +107,7 @@ class ShowtimeConflictTest extends TestCase
 
     public function test_tayangan_lewat_tengah_malam_bentrok_dengan_jadwal_hari_berikutnya(): void
     {
-        // 23:00 + 120 + 15 menit = sampai 01:15 hari berikutnya.
+        // 23:00 + 135 menit = 01:15 besoknya
         $this->existing('23:00');
         $nextDay = now()->addDays(3)->toDateString();
 
@@ -121,7 +120,7 @@ class ShowtimeConflictTest extends TestCase
         $nextDay = now()->addDays(3)->toDateString();
         $this->existing('00:30', $nextDay);
 
-        // 23:00 + 135 menit = 01:15 hari berikutnya, menabrak 00:30.
+        // bentrok sama 00:30
         $this->submit('23:00')->assertSessionHasErrors('start_time');
     }
 

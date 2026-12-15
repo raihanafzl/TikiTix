@@ -12,14 +12,8 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Rekomendasi film di beranda.
- *
- * - Paling Laris: tiket LUNAS dalam 30 hari terakhir.
- * - Rating Tertinggi: rata-rata berbobot (Bayesian average) agar film dengan
- *   satu ulasan bintang 5 tidak langsung mengalahkan film dengan banyak ulasan bagus.
- *
- * Hanya film "Sedang Tayang" yang masih punya jadwal mendatang (bisa dibeli).
- * Urutan disimpan di cache 10 menit; data film selalu diambil segar.
+ * rekomendasi di beranda: paling laris (30 hari) dan rating tertinggi (bayesian average).
+ * cuma film now playing yg masih ada jadwal, disimpan di cache 10 menit
  */
 class RecommendationService
 {
@@ -27,7 +21,7 @@ class RecommendationService
 
     public const SALES_DAYS = 30;
 
-    /** Bobot "ulasan bayangan" bernilai rata-rata global (m pada rumus Bayesian). */
+    // bobot rata-rata global (m)
     public const PRIOR_WEIGHT = 3;
 
     public const CACHE_TTL = 600;
@@ -85,8 +79,7 @@ class RecommendationService
     }
 
     /**
-     * Bayesian average: (v / (v + m)) * R + (m / (v + m)) * C
-     * R = rata-rata film, v = jumlah ulasan film, C = rata-rata semua ulasan, m = PRIOR_WEIGHT.
+     * bayesian: (v/(v+m))*R + (m/(v+m))*C
      */
     public function weightedRating(float $average, int $count, float $globalAverage): float
     {
@@ -106,7 +99,7 @@ class RecommendationService
     }
 
     /**
-     * Ambil film yang masih bisa dibeli sesuai urutan id, maksimal $limit.
+     * ambil film yg masih bisa dibeli sesuai urutan id
      *
      * @param  array<int, int>  $orderedIds
      * @return Collection<int, Film>

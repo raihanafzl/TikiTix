@@ -10,11 +10,7 @@ use App\Models\Studio;
 use App\Models\User;
 use Tests\Feature\Booking\BookingTestCase;
 
-/**
- * Tampilan model bioskop (tema terang): header biru tua, slider hero, "Pilih Film",
- * dan jadwal per bioskop di detail film.
- * Jadwal uji: Sabtu 5 Des 2026 19:00 (waktu dibekukan Jumat 4 Des 10:00).
- */
+// tampilan bioskop: header, slider, pilih film, jadwal per bioskop
 class TampilanBioskopTest extends BookingTestCase
 {
     public function test_semua_halaman_memakai_tema_terang(): void
@@ -60,7 +56,7 @@ class TampilanBioskopTest extends BookingTestCase
 
     public function test_beranda_memuat_slider_dan_pilih_film(): void
     {
-        // Film "Sedang Tayang" hanya muncul bila punya jadwal mendatang.
+        // now playing cuma kalau ada jadwal
         foreach (Film::factory()->count(6)->create(['status' => FilmStatus::NowPlaying]) as $i => $film) {
             Showtime::factory()->for($film)->for($this->studio)->create([
                 'show_date' => $this->showtime->show_date,
@@ -77,7 +73,7 @@ class TampilanBioskopTest extends BookingTestCase
             ->assertSee('Sedang Tayang')
             ->assertSee('Segera Tayang');
 
-        // Slider berisi maksimal 5 film, dengan tombol navigasi.
+        // slider max 5 film
         $this->assertSame(5, substr_count($html, 'data-hero-slide'));
         $this->assertStringContainsString('aria-label="Film berikutnya"', $html);
         $this->assertCount(5, $response->viewData('heroFilms'));

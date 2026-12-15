@@ -8,8 +8,7 @@ use App\Models\Studio;
 class SeatGenerator
 {
     /**
-     * Buat kursi studio dari rows x seats_per_row.
-     * Baris diberi label A, B, ..., Z, AA, AB, ... dan nomor kursi 1..n.
+     * bikin kursi studio, baris A, B, C... nomor 1..n
      */
     public function generate(Studio $studio): int
     {

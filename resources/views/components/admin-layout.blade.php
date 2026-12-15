@@ -1,7 +1,7 @@
 @props(['title'])
 
 @php
-    // [label, pola route aktif, path ikon (heroicons outline 24)]
+    // [label, route, ikon]
     $menu = [
         'admin.dashboard' => ['Dashboard', 'admin.dashboard', 'M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6Zm0 9.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6Zm0 9.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z'],
         'admin.films.index' => ['Film', 'admin.films.*', 'M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 0 1-1.125-1.125M3.375 19.5h1.5C5.496 19.5 6 18.996 6 18.375m-3.75.125V5.625M21.75 18.375V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m0 0h-1.5A1.125 1.125 0 0 1 18 18.375M20.625 4.5H3.375m17.25 0c.621 0 1.125.504 1.125 1.125M3.375 4.5c-.621 0-1.125.504-1.125 1.125M6 18.375V5.625m12 12.75V5.625M6 12h12'],
@@ -16,7 +16,7 @@
 
 <x-app-layout>
     <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row lg:px-8 lg:py-8">
-        {{-- Sidebar (desktop) / pita menu geser (HP) --}}
+        {{-- sidebar --}}
         <aside class="lg:w-56 lg:shrink-0">
             <nav class="panel flex gap-1 overflow-x-auto p-2 lg:sticky lg:top-24 lg:flex-col lg:overflow-visible" aria-label="Menu admin">
                 <p class="hidden px-3 pb-2 pt-1 text-[11px] font-bold uppercase tracking-[0.25em] text-slate-500 lg:block">Panel Admin</p>

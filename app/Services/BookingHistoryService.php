@@ -8,13 +8,7 @@ use App\Models\User;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
-/**
- * Riwayat pemesanan milik satu user.
- *
- * Dipisah menjadi:
- * - watched: booking lunas yang filmnya sudah selesai diputar (kartu koleksi);
- * - transaksi lainnya (dipaginasi).
- */
+// riwayat pesanan user, dipisah jadi watched (udah nonton) dan transaksi lain
 class BookingHistoryService
 {
     public const LABEL_SUCCESS = 'Berhasil';
@@ -50,7 +44,7 @@ class BookingHistoryService
         return ['watched' => $watched, 'transactions' => $transactions];
     }
 
-    /** Lunas dan jam selesai film sudah lewat. */
+    // lunas dan filmnya udah selesai
     public function isWatched(Booking $booking): bool
     {
         return $booking->status === BookingStatus::Paid
@@ -58,8 +52,7 @@ class BookingHistoryService
     }
 
     /**
-     * Status yang ditampilkan ke user. Pending yang sudah lewat expires_at
-     * dianggap batal meski scheduler belum sempat menandainya expired.
+     * pending yg lewat expires_at dianggap batal walau scheduler belum jalan
      */
     public function effectiveStatus(Booking $booking): BookingStatus
     {

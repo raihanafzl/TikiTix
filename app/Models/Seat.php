@@ -27,7 +27,7 @@ class Seat extends Model
         return $this->hasMany(BookingSeat::class);
     }
 
-    /** Kode kursi, mis. "A1". */
+    // contoh: A1
     public function getCodeAttribute(): string
     {
         return $this->row_label.$this->number;

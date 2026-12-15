@@ -11,10 +11,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
-/**
- * Waktu dibekukan: Jumat, 4 Desember 2026 pukul 10:00.
- * 5 Des = Sabtu (weekend), 7 Des = Senin (weekday).
- */
+// waktu: jumat 4 des 2026 10:00. 5 des sabtu, 7 des senin
 class FilmDetailTest extends TestCase
 {
     use RefreshDatabase;
@@ -77,18 +74,18 @@ class FilmDetailTest extends TestCase
 
         $response = $this->get("/film/{$this->film->id}")->assertOk();
 
-        // Pilihan tanggal hanya tanggal yang punya jadwal, default tanggal terdekat.
+        // tanggal cuma yg ada jadwal, default yg terdekat
         $this->assertSame(['2026-12-05', '2026-12-07'], $response->viewData('dates')->map->toDateString()->all());
         $this->assertSame('2026-12-05', $response->viewData('selectedDate')->toDateString());
 
-        // Dua cabang pada 5 Des, diurutkan nama; jam diurutkan.
+        // 2 bioskop di 5 des, urut nama & jam
         $schedule = $response->viewData('schedule');
         $this->assertSame(['TikiTix Bandung', 'TikiTix Jakarta'], $schedule->pluck('cinema.name')->all());
         $this->assertSame(['13:00', '19:00'], $schedule[1]['showtimes']->map(fn ($s) => $s->startsAt()->format('H:i'))->all());
 
         $response->assertSeeInOrder(['TikiTix Bandung', '16:00', 'TikiTix Jakarta', '13:00', '19:00']);
 
-        // Memilih 7 Des hanya menampilkan Bandung 20:00.
+        // pilih 7 des cuma bandung 20:00
         $this->get("/film/{$this->film->id}?tanggal=2026-12-07")
             ->assertOk()
             ->assertSee('20:00')

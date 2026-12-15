@@ -1,4 +1,4 @@
-{{-- Pagination bertema gelap TikiTix (menggantikan tampilan bawaan Laravel). --}}
+{{-- pagination tema tikitix --}}
 @if ($paginator->hasPages())
     @php
         $base = 'inline-flex h-9 min-w-[2.25rem] items-center justify-center rounded-full px-3 text-sm font-medium transition';

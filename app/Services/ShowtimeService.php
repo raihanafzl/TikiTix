@@ -11,11 +11,11 @@ use Illuminate\Support\Facades\DB;
 
 class ShowtimeService
 {
-    /** Jeda bersih-bersih studio setelah film selesai, dalam menit. */
+    // jeda bersih-bersih studio (menit)
     public const CLEANING_MINUTES = 15;
 
     /**
-     * Rentang pemakaian studio: [mulai, selesai film + jeda bersih-bersih).
+     * waktu studio kepakai: mulai sampai selesai + jeda
      *
      * @return array{0: CarbonImmutable, 1: CarbonImmutable}
      */
@@ -27,8 +27,7 @@ class ShowtimeService
     }
 
     /**
-     * Cari jadwal lain di studio yang sama yang rentangnya beririsan.
-     * Memeriksa H-1 s.d. H+1 agar tayangan lewat tengah malam ikut terdeteksi.
+     * cari jadwal yg bentrok di studio yg sama (cek H-1 sampai H+1 buat yg lewat tengah malam)
      */
     public function findConflict(int $studioId, int $filmId, string $date, string $time, ?int $ignoreId = null): ?Showtime
     {
@@ -39,7 +38,7 @@ class ShowtimeService
 
         $candidates = Showtime::with('film')
             ->where('studio_id', $studioId)
-            // whereDate (bukan whereBetween) agar aman bila kolom tersimpan dengan komponen jam (mis. SQLite).
+            // pakai whereDate biar aman di sqlite
             ->whereDate('show_date', '>=', $day->subDay()->toDateString())
             ->whereDate('show_date', '<=', $day->addDay()->toDateString())
             ->when($ignoreId, fn ($q) => $q->whereKeyNot($ignoreId))
@@ -108,8 +107,7 @@ class ShowtimeService
     }
 
     /**
-     * Kunci baris studio agar dua penyimpanan bersamaan tidak lolos
-     * pengecekan bentrok, lalu periksa ulang di dalam transaksi.
+     * lock studio dulu biar 2 simpan barengan ga lolos cek bentrok
      */
     private function lockStudioAndCheck(array $data, ?int $ignoreId = null): void
     {

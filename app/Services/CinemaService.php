@@ -16,7 +16,7 @@ class CinemaService
             throw new BusinessRuleException("Bioskop \"{$cinema->name}\" memiliki studio dengan jadwal tayang. Hapus jadwalnya terlebih dahulu.");
         }
 
-        // Studio dan kursi ikut terhapus (cascade).
+        // studio & kursi ikut kehapus (cascade)
         $cinema->delete();
     }
 }

@@ -4,9 +4,7 @@ namespace App\Services;
 
 use App\Models\Booking;
 
-/**
- * Hasil validasi tiket di pintu masuk.
- */
+// hasil cek tiket
 final class TicketValidation
 {
     public const VALID = 'valid';
@@ -45,7 +43,7 @@ final class TicketValidation
         };
     }
 
-    /** success | warning | danger, untuk warna tampilan. */
+    // success / warning / danger buat warna
     public function tone(): string
     {
         return match ($this->status) {

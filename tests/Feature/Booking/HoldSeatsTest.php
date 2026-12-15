@@ -27,7 +27,7 @@ class HoldSeatsTest extends BookingTestCase
         $this->assertNull($booking->paid_at);
         $this->assertMatchesRegularExpression('/^TTX-[A-Z0-9]{8}$/', $booking->booking_code);
 
-        // Sabtu → harga weekend 50.000 × 3 kursi.
+        // sabtu: 50.000 x 3 kursi
         $this->assertSame(150000, $booking->total_price);
         $this->assertSame([50000, 50000, 50000], $booking->bookingSeats->pluck('price')->all());
         $this->assertSame(3, $booking->bookingSeats->where('showtime_id', $this->showtime->id)->count());

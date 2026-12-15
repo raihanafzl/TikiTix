@@ -15,7 +15,7 @@ class FilmRequest extends FormRequest
 
     public function rules(): array
     {
-        // Poster wajib saat menambah film, opsional saat mengubah.
+        // poster wajib pas tambah film, pas edit boleh kosong
         $posterRequired = $this->isMethod('post') ? 'required' : 'nullable';
 
         return [
@@ -30,7 +30,7 @@ class FilmRequest extends FormRequest
         ];
     }
 
-    /** Data film tanpa file poster (poster ditangani FilmService). */
+    // data film tanpa poster, posternya diurus FilmService
     public function filmData(): array
     {
         return collect($this->validated())->except('poster')->all();

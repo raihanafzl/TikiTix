@@ -15,8 +15,7 @@ use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 /**
- * Waktu dibekukan: Jumat, 4 Desember 2026 pukul 10:00.
- * Jadwal default: Sabtu 5 Des 19:00 (harga weekend).
+ * waktu: jumat 4 des 2026 10:00, jadwal default sabtu 5 des 19:00 (weekend)
  */
 abstract class BookingTestCase extends TestCase
 {
@@ -65,7 +64,7 @@ abstract class BookingTestCase extends TestCase
         return array_map(fn ($c) => $this->seat($c)->id, $codes);
     }
 
-    /** Booking yang sudah ada untuk kursi tertentu. */
+    // booking yg udah ada buat kursi tertentu
     protected function existingBooking(BookingStatus $status, array $codes, ?Carbon $expiresAt = null): Booking
     {
         $booking = Booking::factory()->for($this->showtime)->create([

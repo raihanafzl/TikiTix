@@ -9,7 +9,7 @@
 
 <div x-data="watchedCard(@js('watched-'.$booking->booking_code.'.png'))" class="flex flex-col"
      data-watched="{{ $booking->booking_code }}" data-share-text="{{ $shareText }}">
-    {{-- Area yang dirender html2canvas --}}
+    {{-- bagian yg dijadiin gambar --}}
     <article x-ref="card" class="relative overflow-hidden rounded-2xl bg-ink-950 text-white shadow-xl shadow-slate-900/20 ring-1 ring-white/10">
         <div class="relative aspect-[2/3] w-full">
             @if ($film->poster_url)

@@ -13,7 +13,7 @@ class PaymentTokenTest extends PaymentTestCase
     {
         $booking = $this->heldBooking();
 
-        Carbon::setTestNow('2026-12-04 10:02:30'); // sisa hold 7 menit 30 detik
+        Carbon::setTestNow('2026-12-04 10:02:30'); // sisa 7 menit 30 detik
 
         $this->actingAs($booking->user)
             ->postJson(route('payments.token', $booking), ['channel' => 'ewallet'])

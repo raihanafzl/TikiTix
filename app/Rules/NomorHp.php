@@ -5,9 +5,7 @@ namespace App\Rules;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 
-/**
- * Nomor HP Indonesia: diawali 08, 628, atau +628, total 10–15 digit.
- */
+// format no hp indonesia: 08 / 628 / +628, 10-15 digit
 class NomorHp implements ValidationRule
 {
     public function validate(string $attribute, mixed $value, Closure $fail): void

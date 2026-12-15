@@ -18,10 +18,10 @@ use Throwable;
 
 class PaymentService
 {
-    /** Status transaksi Midtrans yang berarti dana diterima. */
+    // status midtrans yg artinya udah bayar
     private const PAID_STATUSES = ['settlement'];
 
-    /** Status transaksi Midtrans yang berarti pembayaran gagal/berakhir. */
+    // status midtrans yg artinya gagal / expired
     private const FAILED_STATUSES = ['expire', 'cancel', 'deny', 'failure'];
 
     public function __construct(
@@ -31,15 +31,11 @@ class PaymentService
     }
 
     /**
-     * Buat (atau pakai ulang) snap_token untuk booking pending dengan metode pilihan user.
+     * bikin snap_token buat booking pending. kalau metode bayarnya diganti,
+     * order_id ditambah -2, -3 dst karena midtrans ga bisa pakai order_id yg sama
      *
-     * Token dipakai ulang selama metodenya sama. Jika user mengganti metode, dibuat
-     * transaksi Midtrans baru dengan order_id {booking_code}-{n}, karena satu order_id
-     * hanya bisa punya satu transaksi di Midtrans. Notifikasi order lama tetap dikenali
-     * lewat booking_code (lihat resolvePayment()).
-     *
-     * @throws BusinessRuleException jika booking tidak bisa dibayar
-     * @throws PaymentGatewayException jika Midtrans gagal
+     * @throws BusinessRuleException
+     * @throws PaymentGatewayException
      */
     public function createSnapToken(Booking $booking, PaymentChannel $channel): string
     {
@@ -54,7 +50,7 @@ class PaymentService
         }
 
         return DB::transaction(function () use ($booking, $channel) {
-            // Kunci agar klik ganda tidak membuat dua transaksi Midtrans.
+            // lock biar double klik ga bikin 2 transaksi
             $booking = Booking::with(['payment', 'user', 'bookingSeats.seat', 'showtime.film'])
                 ->lockForUpdate()
                 ->findOrFail($booking->id);
@@ -92,7 +88,7 @@ class PaymentService
         });
     }
 
-    /** TTX-AB12CD34 → TTX-AB12CD34-2 → TTX-AB12CD34-3 … */
+    // TTX-AB12CD34, TTX-AB12CD34-2, TTX-AB12CD34-3, dst
     private function nextOrderId(string $bookingCode, ?string $currentOrderId): string
     {
         $attempt = preg_match('/^'.preg_quote($bookingCode, '/').'-(\d+)$/', (string) $currentOrderId, $m)
@@ -103,9 +99,7 @@ class PaymentService
     }
 
     /**
-     * Parameter transaksi Snap. expiry mengikuti sisa waktu hold agar Midtrans
-     * tidak menerima pembayaran setelah kursi dilepas; enabled_payments membatasi
-     * popup ke metode yang dipilih user.
+     * parameter snap. expiry ngikutin sisa waktu hold
      */
     public function snapParams(Booking $booking, PaymentChannel $channel, ?string $orderId = null): array
     {
@@ -148,13 +142,13 @@ class PaymentService
     }
 
     /**
-     * Proses notifikasi (webhook) Midtrans.
+     * proses webhook dari midtrans
      *
-     * @return string ringkasan tindakan, untuk log dan respons
+     * @return string
      *
      * @throws InvalidSignatureException
-     * @throws ModelNotFoundException jika order_id tidak dikenal
-     * @throws BusinessRuleException jika nominal tidak cocok
+     * @throws ModelNotFoundException
+     * @throws BusinessRuleException
      */
     public function handleNotification(array $payload): string
     {
@@ -166,16 +160,11 @@ class PaymentService
     }
 
     /**
-     * Tanyakan status transaksi terbaru booking langsung ke API Midtrans, lalu
-     * terapkan dengan aturan yang sama seperti webhook. Dipakai saat pembeli kembali
-     * dari popup Snap, sehingga status tetap ter-update walau server tidak bisa
-     * dihubungi Midtrans (misalnya saat dijalankan di localhost).
+     * cek status langsung ke api midtrans lalu update booking, buat di localhost
+     * yg webhooknya ga nyampe
      *
-     * Respons datang dari panggilan server-ke-server yang diautentikasi server key,
-     * jadi tidak perlu verifikasi signature_key seperti webhook.
-     *
-     * @throws BusinessRuleException jika booking belum punya transaksi atau nominal tidak cocok
-     * @throws PaymentGatewayException jika Midtrans tidak bisa dihubungi
+     * @throws BusinessRuleException
+     * @throws PaymentGatewayException
      */
     public function syncStatus(Booking $booking): Booking
     {
@@ -217,11 +206,11 @@ class PaymentService
     }
 
     /**
-     * Terapkan status transaksi Midtrans (dari webhook atau cek status) ke booking.
+     * update status booking sesuai status dari midtrans
      *
-     * @return string ringkasan tindakan
+     * @return string
      *
-     * @throws BusinessRuleException jika nominal tidak cocok
+     * @throws BusinessRuleException
      */
     private function applyTransaction(Payment $payment, array $payload, string $orderId): string
     {
@@ -248,8 +237,7 @@ class PaymentService
             $isCurrentOrder = $orderId === $payment->midtrans_order_id;
 
             if (! $isCurrentOrder && ! $isPaid) {
-                // Order lama (user sudah ganti metode). Kegagalan/kedaluwarsanya tidak
-                // boleh membatalkan booking selama order terbaru masih berjalan.
+                // order lama (udah ganti metode), jangan sampe ngebatalin booking
                 return 'notifikasi order lama, diabaikan';
             }
 
@@ -264,13 +252,13 @@ class PaymentService
                     return 'pembayaran ganda, perlu refund manual';
                 }
 
-                // Idempoten: booking lunas tidak pernah diturunkan statusnya.
+                // yg udah lunas jangan diubah lagi
                 $payment->update(['status' => $transactionStatus, 'raw_response' => $payload]);
 
                 return 'sudah lunas, diabaikan';
             }
 
-            // Order lama yang ternyata dibayar: jadikan order inilah yang tercatat.
+            // ternyata order lama yg dibayar, pakai order ini
             $payment->update([
                 'midtrans_order_id' => $orderId,
                 'status' => $transactionStatus,
@@ -280,7 +268,7 @@ class PaymentService
 
             if ($isPaid) {
                 if ($booking->status !== BookingStatus::Pending) {
-                    // Kursi sudah dilepas (mungkin sudah dibeli orang lain).
+                    // kursinya udah lepas
                     Log::warning('Pembayaran diterima untuk booking yang tidak lagi pending: perlu refund manual', [
                         'booking_code' => $booking->booking_code,
                         'booking_status' => $booking->status->value,
@@ -307,8 +295,7 @@ class PaymentService
     }
 
     /**
-     * Cari payment untuk order_id Midtrans: order terbaru (cocok persis), atau order
-     * lama {booking_code}-{n} / {booking_code} yang sudah digantikan.
+     * cari payment dari order_id (bisa order baru atau yg lama)
      *
      * @throws ModelNotFoundException
      */
@@ -328,9 +315,7 @@ class PaymentService
         return Payment::whereHas('booking', fn ($q) => $q->whereIn('booking_code', $codes))->firstOrFail();
     }
 
-    /**
-     * signature_key = sha512(order_id + status_code + gross_amount + server_key).
-     */
+    // sha512(order_id + status_code + gross_amount + server_key)
     public function verifySignature(array $payload): void
     {
         $serverKey = (string) config('services.midtrans.server_key');

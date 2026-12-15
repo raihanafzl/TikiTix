@@ -10,10 +10,7 @@ use App\Models\Showtime;
 use App\Models\User;
 use Tests\Feature\Booking\BookingTestCase;
 
-/**
- * Waktu dibekukan (BookingTestCase): Jumat 4 Des 2026 10:00.
- * Film "Film Ditonton" sudah diputar 1 Des 19:00–20:40.
- */
+// waktu: jumat 4 des 10:00, "Film Ditonton" tayang 1 des 19:00-20:40
 class ReviewTest extends BookingTestCase
 {
     private User $user;
@@ -55,7 +52,7 @@ class ReviewTest extends BookingTestCase
             ->post(route('reviews.store', $this->film), $data);
     }
 
-    // --- Menulis ulasan ---
+    // nulis ulasan
 
     public function test_penonton_bisa_memberi_rating_dan_ulasan(): void
     {
@@ -119,7 +116,7 @@ class ReviewTest extends BookingTestCase
         $this->assertSame(1, Review::count());
     }
 
-    // --- Siapa yang boleh mengulas ---
+    // siapa yg boleh ngulas
 
     public function test_belum_menonton_tidak_bisa_mengulas(): void
     {
@@ -132,7 +129,7 @@ class ReviewTest extends BookingTestCase
 
     public function test_tiket_yang_filmnya_belum_selesai_tidak_bisa_mengulas(): void
     {
-        // Jadwal besok (5 Des 19:00) milik film yang sama: sudah lunas tapi belum ditonton.
+        // jadwal besok udah lunas tapi belum ditonton
         $upcoming = Showtime::factory()->for($this->studio)->for($this->film)
             ->create(['show_date' => '2026-12-05', 'start_time' => '19:00:00']);
         $this->bookingFor($this->user, $upcoming);
@@ -144,7 +141,7 @@ class ReviewTest extends BookingTestCase
 
     public function test_film_yang_sedang_diputar_belum_bisa_diulas(): void
     {
-        // Hari ini 09:00–10:40, sekarang 10:00: film belum selesai.
+        // tayang 09:00-10:40, sekarang 10:00 belum selesai
         $running = Showtime::factory()->for($this->studio)->for($this->film)
             ->create(['show_date' => '2026-12-04', 'start_time' => '09:00:00']);
         $this->bookingFor($this->user, $running);
@@ -194,7 +191,7 @@ class ReviewTest extends BookingTestCase
         $this->assertSame(0, Review::count());
     }
 
-    // --- Validasi ---
+    // validasi
 
     public function test_rating_wajib_diisi_dan_antara_1_sampai_5(): void
     {
@@ -232,7 +229,7 @@ class ReviewTest extends BookingTestCase
         $this->assertDatabaseMissing('reviews', ['user_id' => $victim->id]);
     }
 
-    // --- Tampilan ---
+    // tampilan
 
     public function test_halaman_film_menampilkan_ringkasan_dan_daftar_ulasan(): void
     {
@@ -314,7 +311,7 @@ class ReviewTest extends BookingTestCase
             ->assertSee(route('films.show', $this->film).'#ulasan', false);
     }
 
-    // --- Admin ---
+    // admin
 
     public function test_admin_melihat_dan_menghapus_ulasan(): void
     {

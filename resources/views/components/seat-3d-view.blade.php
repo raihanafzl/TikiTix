@@ -1,8 +1,4 @@
-{{--
-    "Lihat dari Kursi (3D)": pratinjau sudut pandang ke layar dari kursi tertentu.
-    Dipakai di dalam x-data halaman kursi (membaca selected/occupied/max/isOccupied milik induk).
-    Konsep animasi diadaptasi dari prototipe tim frontend (Ilham); logika ada di resources/js/seat3d.js.
---}}
+{{-- lihat dari kursi 3d, logikanya di resources/js/seat3d.js --}}
 @props(['rows', 'film'])
 
 @php
@@ -50,7 +46,7 @@
                      :style="`perspective: ${perspective}px; perspective-origin: 50% 40%;`"
                      aria-hidden="true">
                     <div class="absolute left-1/2 top-1/2 h-0 w-0 [transform-origin:0_0_0] [transform-style:preserve-3d]" :style="worldStyle()">
-                        {{-- Layar dengan poster film --}}
+                        {{-- layar --}}
                         <div class="absolute left-0 top-0 overflow-hidden rounded-md bg-slate-200 shadow-[0_0_120px_30px_rgba(191,219,254,0.35)] [backface-visibility:hidden]" :style="screenStyle()">
                             @if ($film->poster_url)
                                 <img src="{{ $film->poster_url }}" alt="" class="absolute inset-0 h-full w-full scale-110 object-cover opacity-80 blur-[2px]">
@@ -59,7 +55,7 @@
                             <p class="absolute inset-x-0 bottom-[8%] text-center font-display text-5xl uppercase tracking-wide text-white drop-shadow-lg">{{ $film->title }}</p>
                         </div>
 
-                        {{-- Anak tangga tiap baris (lantai stadion) --}}
+                        {{-- tangga tiap baris --}}
                         <template x-for="(row, r) in rows" :key="'lantai-' + row.label">
                             <div class="absolute left-0 top-0 border-t border-navy-700/60 bg-navy-900/90 transition-opacity duration-500" :style="stepStyle(r)"></div>
                         </template>
@@ -69,7 +65,7 @@
                             <div class="absolute left-0 top-0 [transform-style:preserve-3d]">
                                 <template x-for="(seat, c) in row.seats" :key="seat.id">
                                     <div class="absolute left-0 top-0 h-[62px] w-[52px] transition-opacity duration-500" :style="seatStyle(r, c)" :data-seat-3d-seat="seat.code">
-                                        {{-- Kepala penonton lain di kursi yang terisi --}}
+                                        {{-- kepala penonton di kursi terisi --}}
                                         <div x-show="seatState(seat.id) === 'terisi'" class="absolute -top-7 left-1/2 h-8 w-8 -translate-x-1/2 rounded-full bg-ink-950 ring-2 ring-navy-950"></div>
                                         <div class="absolute inset-x-0 top-0 h-[44px] rounded-t-2xl border border-black/30"
                                              :class="{
@@ -85,7 +81,7 @@
                         </template>
                     </div>
 
-                    {{-- Label status kursi kamera --}}
+                    {{-- label status kursi --}}
                     <div class="pointer-events-none absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"
                          x-show="! overview"
                          :class="{

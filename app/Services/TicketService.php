@@ -10,16 +10,16 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class TicketService
 {
-    /** SVG QR Code yang isinya hanya kode booking. */
+    // qr code isinya kode booking
     public function qrSvg(Booking $booking, int $size = 220): string
     {
         $svg = (string) QrCode::format('svg')->size($size)->margin(1)->errorCorrection('M')->generate($booking->booking_code);
 
-        // Buang deklarasi XML agar bisa disisipkan langsung ke HTML.
+        // hapus header xml
         return trim(preg_replace('/^<\?xml[^>]*\?>\s*/', '', $svg));
     }
 
-    /** Normalisasi input petugas: huruf besar, tanpa spasi. */
+    // kode jadi huruf besar tanpa spasi
     public function normalizeCode(string $code): string
     {
         return strtoupper(preg_replace('/\s+/', '', $code));
@@ -39,10 +39,9 @@ class TicketService
     }
 
     /**
-     * Tandai tiket sudah masuk. Status dicek ulang di dalam transaksi
-     * dengan lock agar dua petugas tidak bisa check-in tiket yang sama.
+     * check-in tiket, pakai lock biar ga bisa dipakai 2x
      *
-     * @throws BusinessRuleException jika tiket tidak valid saat ini
+     * @throws BusinessRuleException
      */
     public function checkIn(Booking $booking): Booking
     {

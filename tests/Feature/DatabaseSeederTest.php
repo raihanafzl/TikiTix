@@ -75,7 +75,7 @@ class DatabaseSeederTest extends TestCase
         $this->assertSame('SU', $film->rating);
         $this->assertSame('2026-11-25', $film->release_date->toDateString());
 
-        // File poster berisi WebP walau bernama .jpg: disimpan dengan ekstensi sesuai isinya.
+        // poster webp walau namanya .jpg, ekstensinya ngikutin isi
         $this->assertSame('posters/hexed.webp', $film->poster);
 
         foreach (Film::all() as $film) {

@@ -12,10 +12,7 @@ use App\Models\Showtime;
 use App\Services\RecommendationService;
 use Tests\Feature\Booking\BookingTestCase;
 
-/**
- * Waktu dibekukan (BookingTestCase): Jumat 4 Des 2026 10:00.
- * Studio uji 3 baris x 4 kursi (A1–C4).
- */
+// waktu: jumat 4 des 2026 10:00, studio 3 baris x 4 kursi
 class RecommendationTest extends BookingTestCase
 {
     private RecommendationService $service;
@@ -29,7 +26,7 @@ class RecommendationTest extends BookingTestCase
         $this->service = app(RecommendationService::class);
     }
 
-    /** Film Sedang Tayang dengan satu jadwal mendatang (6 Des). */
+    // film now playing dgn 1 jadwal (6 des)
     private function playingFilm(string $title, array $attributes = []): Film
     {
         $film = Film::factory()->create($attributes + ['title' => $title, 'status' => FilmStatus::NowPlaying, 'duration_min' => 100]);
@@ -38,7 +35,7 @@ class RecommendationTest extends BookingTestCase
         return $film;
     }
 
-    /** Jual $tickets kursi untuk film lewat satu booking. */
+    // jual $tickets kursi
     private function sell(Film $film, int $tickets, BookingStatus $status = BookingStatus::Paid, ?string $paidAt = null): Booking
     {
         $showtime = Showtime::factory()->for($this->studio)->for($film)
@@ -64,7 +61,7 @@ class RecommendationTest extends BookingTestCase
         }
     }
 
-    // --- Paling Laris ---
+    // paling laris
 
     public function test_terlaris_diurutkan_dari_tiket_lunas_terbanyak(): void
     {
@@ -112,7 +109,7 @@ class RecommendationTest extends BookingTestCase
         $this->sell($segera, 9);
         $this->sell($tayang, 1);
 
-        // sell() membuat jadwal 7 Des untuk "Jadwal Habis"; jadikan jadwal lampau.
+        // jadwal 7 des dijadiin jadwal lampau
         $habis->showtimes()->update(['show_date' => '2026-12-01']);
 
         $this->assertSame(['Masih Tayang'], $this->service->bestSellers()->pluck('title')->all());
@@ -141,7 +138,7 @@ class RecommendationTest extends BookingTestCase
         $this->assertSame(['Film B', 'Film A'], $this->service->bestSellers()->pluck('title')->all());
     }
 
-    // --- Rating Tertinggi ---
+    // rating tertinggi
 
     public function test_rating_berbobot_mengutamakan_banyak_ulasan_bagus(): void
     {
@@ -154,7 +151,7 @@ class RecommendationTest extends BookingTestCase
 
         $result = $this->service->topRated();
 
-        // Rata-rata mentah "Satu Ulasan" (5,0) lebih tinggi, tapi bobotnya kecil.
+        // rata2 5,0 tapi ulasannya cuma 1
         $this->assertSame(['Banyak Ulasan', 'Satu Ulasan', 'Kurang Bagus'], $result->pluck('title')->all());
     }
 
@@ -162,7 +159,7 @@ class RecommendationTest extends BookingTestCase
     {
         // (2/(2+3))*5 + (3/(2+3))*3 = 2 + 1,8 = 3,8
         $this->assertEqualsWithDelta(3.8, $this->service->weightedRating(5.0, 2, 3.0), 0.0001);
-        // Tanpa ulasan sama dengan rata-rata global.
+        // tanpa ulasan = rata2 global
         $this->assertEqualsWithDelta(3.0, $this->service->weightedRating(0.0, 0, 3.0), 0.0001);
     }
 
@@ -192,7 +189,7 @@ class RecommendationTest extends BookingTestCase
         $this->assertSame(['Film A'], $this->service->topRated()->pluck('title')->all());
     }
 
-    // --- Beranda ---
+    // beranda
 
     public function test_beranda_menampilkan_dua_deret_rekomendasi(): void
     {

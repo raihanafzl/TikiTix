@@ -29,17 +29,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Nama hari/bulan mengikuti bahasa aplikasi (mis. "Sab, 5 Des").
+        // nama hari & bulan pakai bahasa indonesia
         Carbon::setLocale(config('app.locale'));
         CarbonImmutable::setLocale(config('app.locale'));
 
-        // Di hosting ber-SSL (APP_URL https), semua tautan dan aset dibuat https
-        // walau server/proxy meneruskan permintaan sebagai http.
+        // kalau APP_URL https, paksa semua link jadi https
         if (str_starts_with((string) config('app.url'), 'https://')) {
             URL::forceScheme('https');
         }
 
-        // Pilihan lokasi di header: bioskop dikelompokkan per kota.
+        // data lokasi bioskop per kota buat header
         View::composer('layouts.navigation', function ($view) {
             $view->with('headerCinemas', Cinema::orderBy('city')->orderBy('name')->get(['id', 'name', 'city'])->groupBy('city'));
         });

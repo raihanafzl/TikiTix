@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Tests\Feature\Booking\BookingTestCase;
 
-/** Nama situs adalah TikiTix; nama lama tidak boleh muncul lagi di halaman. */
+// nama web TikiTix, nama lama ga boleh muncul
 class BrandTest extends BookingTestCase
 {
     public function test_beranda_dan_login_memakai_nama_tikitix(): void

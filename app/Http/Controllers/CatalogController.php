@@ -28,7 +28,7 @@ class CatalogController extends Controller
         $filters = CatalogFilters::fromRequest($request);
         $films = $this->catalog->films($filters);
 
-        // Hero & rekomendasi hanya di halaman pertama "Sedang Tayang" tanpa pencarian/filter.
+        // hero sama rekomendasi cuma muncul di halaman pertama tanpa filter
         $isLanding = $filters->tab === FilmStatus::NowPlaying
             && ! $filters->search
             && ! $filters->hasScheduleFilters()
@@ -40,8 +40,7 @@ class CatalogController extends Controller
         return view('catalog.index', [
             'filters' => $filters,
             'films' => $films,
-            // Slider hero: film terlaris dulu, dilengkapi film di daftar (maks. 5).
-            // Slide pertama = terlaris #1; bila belum ada penjualan, film pertama di daftar.
+            // slider hero: film terlaris dulu, max 5
             'heroFilms' => $isLanding
                 ? $bestSellers->concat($films->getCollection())->unique('id')->take(5)->values()
                 : collect(),
@@ -64,7 +63,7 @@ class CatalogController extends Controller
         if ($film->status === FilmStatus::NowPlaying) {
             $dates = $this->catalog->availableDates($film, $filters);
 
-            // Tanggal terpilih harus punya jadwal; jika tidak, pakai tanggal terdekat.
+            // kalau tanggal yg dipilih ga ada jadwal, pakai tanggal terdekat
             $selectedDate = $dates->first(fn ($d) => $filters->date && $d->isSameDay($filters->date))
                 ?? $dates->first();
 

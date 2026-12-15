@@ -10,10 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
-/**
- * Webhook Midtrans (POST /midtrans/notification). Publik dan dikecualikan
- * dari CSRF; keasliannya dijamin lewat verifikasi signature_key.
- */
+// webhook midtrans, ga pakai csrf tapi dicek signature_key
 class MidtransNotificationController extends Controller
 {
     public function __invoke(Request $request, PaymentService $payments): JsonResponse

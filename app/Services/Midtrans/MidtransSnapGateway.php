@@ -29,7 +29,7 @@ class MidtransSnapGateway implements SnapGateway
         try {
             $response = Transaction::status($orderId);
         } catch (\Exception $e) {
-            // 404: transaksi belum dibuat di Midtrans (metode bayar belum dipilih).
+            // 404 = transaksi belum ada di midtrans
             if ((int) $e->getCode() === 404) {
                 return null;
             }

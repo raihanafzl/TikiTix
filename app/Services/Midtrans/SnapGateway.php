@@ -3,24 +3,23 @@
 namespace App\Services\Midtrans;
 
 /**
- * Pembatas ke API Midtrans Snap agar bisa diganti versi palsu di test.
+ * interface ke midtrans snap, biar di test bisa pakai versi palsu
  */
 interface SnapGateway
 {
     /**
-     * Buat transaksi Snap dan kembalikan snap_token.
+     * bikin transaksi snap, return snap_token
      *
-     * @throws \Throwable jika Midtrans menolak atau tidak bisa dihubungi
+     * @throws \Throwable
      */
     public function createToken(array $params): string;
 
     /**
-     * Ambil status transaksi langsung dari API Midtrans (GET /v2/{order_id}/status).
+     * cek status transaksi ke midtrans
      *
-     * @return array<string, mixed>|null null jika transaksi belum ada di Midtrans
-     *                                   (pembeli belum memilih/menyelesaikan pembayaran)
+     * @return array<string, mixed>|null null kalau transaksinya belum ada
      *
-     * @throws \Throwable jika Midtrans menolak atau tidak bisa dihubungi
+     * @throws \Throwable
      */
     public function transactionStatus(string $orderId): ?array;
 }

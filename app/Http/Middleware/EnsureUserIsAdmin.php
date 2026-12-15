@@ -9,8 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureUserIsAdmin
 {
     /**
-     * Hanya izinkan pengguna dengan users.role = admin.
-     * Dipasang setelah middleware 'auth'.
+     * cuma user dengan role admin yg boleh lewat
      */
     public function handle(Request $request, Closure $next): Response
     {

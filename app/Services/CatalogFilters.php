@@ -7,10 +7,7 @@ use App\Enums\StudioType;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 
-/**
- * Filter katalog dari query string. Nilai tidak valid diabaikan (jadi null)
- * karena ini halaman publik: tidak perlu error, cukup tidak memfilter.
- */
+// filter katalog dari query string, nilai aneh diabaikan aja
 final class CatalogFilters
 {
     public const DAYS_AHEAD = 7;
@@ -35,13 +32,13 @@ final class CatalogFilters
         );
     }
 
-    /** Ada filter jadwal (cabang/tanggal/tipe) yang aktif? */
+    // ada filter jadwal yg aktif atau ngga
     public function hasScheduleFilters(): bool
     {
         return $this->cinemaId !== null || $this->date !== null || $this->type !== null;
     }
 
-    /** Tanggal yang bisa dipilih: hari ini s.d. DAYS_AHEAD - 1 hari ke depan. */
+    // tanggal yg bisa dipilih mulai hari ini
     public static function selectableDates(): array
     {
         $today = CarbonImmutable::today();
@@ -49,7 +46,7 @@ final class CatalogFilters
         return array_map(fn ($i) => $today->addDays($i), range(0, self::DAYS_AHEAD - 1));
     }
 
-    /** Parameter query untuk link (nilai null dibuang). */
+    // query buat link, yg null dibuang
     public function query(array $overrides = []): array
     {
         return array_filter(array_merge([
@@ -91,7 +88,7 @@ final class CatalogFilters
 
         $today = CarbonImmutable::today();
 
-        // Hanya rentang yang bisa dipesan.
+        // cuma tanggal yg bisa dipesan
         if ($date->lt($today) || $date->gt($today->addDays(self::DAYS_AHEAD - 1))) {
             return null;
         }

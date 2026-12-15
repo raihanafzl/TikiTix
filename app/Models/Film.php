@@ -26,7 +26,7 @@ class Film extends Model
         ];
     }
 
-    /** URL poster di disk public, atau null bila belum ada. */
+    // url poster, null kalau belum ada
     public function getPosterUrlAttribute(): ?string
     {
         return $this->poster ? Storage::disk(FilmService::POSTER_DISK)->url($this->poster) : null;

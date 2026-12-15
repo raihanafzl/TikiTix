@@ -15,7 +15,7 @@ class TicketValidationController extends Controller
     {
     }
 
-    /** Form kode; jika ?kode= ada, tampilkan hasil validasi. */
+    // halaman cek tiket, kalau ada ?kode= langsung divalidasi
     public function index(Request $request): View
     {
         $result = null;
@@ -36,7 +36,7 @@ class TicketValidationController extends Controller
 
     public function checkIn(Booking $booking): RedirectResponse
     {
-        // BusinessRuleException (tiket tidak valid / sudah dipakai) → kembali dengan pesan error.
+        // tiket ga valid / udah dipakai -> balik dgn pesan error
         $this->tickets->checkIn($booking);
 
         return redirect()

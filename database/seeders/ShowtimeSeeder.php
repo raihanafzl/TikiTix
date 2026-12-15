@@ -15,7 +15,7 @@ class ShowtimeSeeder extends Seeder
 
     public const SLOTS = ['12:00:00', '15:30:00', '19:00:00'];
 
-    /** Harga [weekday, weekend] per tipe studio, dalam rupiah. */
+    // harga [weekday, weekend]
     public const PRICES = [
         'regular' => [40000, 50000],
         'premiere' => [100000, 125000],
@@ -23,8 +23,7 @@ class ShowtimeSeeder extends Seeder
     ];
 
     /**
-     * Jadwal hari ini s.d. 6 hari ke depan, 3 slot per studio per hari,
-     * diisi bergiliran oleh film yang sedang tayang.
+     * jadwal 7 hari, 3 slot per studio
      */
     public function run(): void
     {

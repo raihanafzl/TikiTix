@@ -17,7 +17,7 @@ class ShowtimeRequest extends FormRequest
 
     public function rules(): array
     {
-        // Saat menambah, tanggal tidak boleh lewat. Saat mengubah, tanggal lama tetap boleh.
+        // tambah jadwal ga boleh tanggal lewat, kalau edit boleh
         $dateRule = $this->isMethod('post') ? 'after_or_equal:today' : 'date';
 
         return [
@@ -37,7 +37,7 @@ class ShowtimeRequest extends FormRequest
         ];
     }
 
-    /** Validasi bentrok jadwal di studio yang sama. */
+    // cek bentrok jadwal di studio yg sama
     public function after(): array
     {
         return [
@@ -65,7 +65,7 @@ class ShowtimeRequest extends FormRequest
         ];
     }
 
-    /** Data tervalidasi dengan jam dinormalisasi ke H:i:s. */
+    // format jam jadi H:i:s
     public function showtimeData(): array
     {
         $data = $this->validated();

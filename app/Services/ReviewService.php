@@ -11,11 +11,8 @@ use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 /**
- * Rating dan ulasan film.
- *
- * Hanya penonton yang boleh mengulas: punya booking lunas untuk film itu
- * dan jadwalnya sudah selesai diputar (aturan yang sama dengan kartu Watched).
- * Satu ulasan per pengguna per film; menulis lagi berarti memperbarui.
+ * ulasan film. cuma yg udah nonton (lunas + filmnya udah selesai) yg bisa ngulas,
+ * 1 user 1 ulasan per film
  */
 class ReviewService
 {
@@ -55,7 +52,7 @@ class ReviewService
         return $review;
     }
 
-    /** Hapus ulasan milik pengguna sendiri. Mengembalikan false bila tidak ada. */
+    // hapus ulasan sendiri
     public function deleteOwn(User $user, Film $film): bool
     {
         return Review::where('user_id', $user->id)->where('film_id', $film->id)->delete() > 0;
@@ -67,7 +64,7 @@ class ReviewService
     }
 
     /**
-     * Ringkasan rating sebuah film.
+     * rata-rata rating + jumlah per bintang
      *
      * @return array{average: float|null, count: int, distribution: array<int, int>}
      */
@@ -93,7 +90,7 @@ class ReviewService
         ];
     }
 
-    /** Ulasan terbaru sebuah film (dipaginasi dengan parameter ?ulasan=). */
+    // ulasan terbaru, pakai ?ulasan= buat halaman
     public function latest(Film $film): LengthAwarePaginator
     {
         return $film->reviews()

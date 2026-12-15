@@ -123,7 +123,7 @@ class StudioCrudTest extends TestCase
             ->post('/admin/studios', $this->payload($studio->cinema, ['name' => 'Studio 1']))
             ->assertSessionHasErrors(['name' => 'Nama studio sudah dipakai di bioskop ini.']);
 
-        // Nama sama di bioskop lain diperbolehkan.
+        // nama sama di bioskop lain boleh
         $this->actingAs($this->admin)
             ->post('/admin/studios', $this->payload(Cinema::factory()->create(), ['name' => 'Studio 1']))
             ->assertSessionHasNoErrors();

@@ -35,10 +35,7 @@ class ConcurrentBookingTest extends BookingTestCase
     }
 
     /**
-     * Simulasi race sungguhan: kedua request membaca status kursi sebelum
-     * yang lain menulis (pengecekan aplikasi melihat kursi masih kosong).
-     * Constraint UNIQUE (showtime_id, seat_id) harus menolak yang kedua,
-     * dan transaksinya di-rollback tanpa meninggalkan booking.
+     * simulasi 2 request barengan, unique constraint harus nolak yg kedua
      */
     public function test_constraint_unik_menolak_kursi_ganda_walau_pengecekan_aplikasi_terlewati(): void
     {
@@ -46,7 +43,7 @@ class ConcurrentBookingTest extends BookingTestCase
         {
             protected function occupiedSeatIds(Showtime $showtime): array
             {
-                return []; // seolah membaca data sebelum transaksi lain commit
+                return []; // pura2 baca data sebelum transaksi lain commit
             }
         };
         $this->app->instance(BookingService::class, $staleReadService);
@@ -87,7 +84,7 @@ class ConcurrentBookingTest extends BookingTestCase
         $this->book($budi, $this->seatIds('A2', 'A3'))
             ->assertSessionHas('error', 'Kursi A2 sudah dipesan orang lain. Silakan pilih kursi lain.');
 
-        // A3 tidak tersimpan sebagian untuk Budi.
+        // A3 ga kesimpen buat budi
         $this->assertSame(0, $budi->bookings()->count());
         $this->assertFalse(BookingSeat::where('seat_id', $this->seat('A3')->id)->exists());
         $this->assertSame(2, BookingSeat::count());

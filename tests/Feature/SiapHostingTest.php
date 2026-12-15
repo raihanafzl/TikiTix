@@ -12,11 +12,7 @@ use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 use Tests\TestCase;
 
-/**
- * Kesiapan hosting: seeder tanpa Faker (composer --no-dev), password seed dari .env,
- * https otomatis, halaman error berbahasa Indonesia tanpa detail teknis,
- * dan contoh .env produksi yang aman.
- */
+// cek siap hosting: seeder tanpa faker, password dari .env, https, halaman error, contoh .env
 class SiapHostingTest extends TestCase
 {
     use RefreshDatabase;
@@ -103,7 +99,7 @@ class SiapHostingTest extends TestCase
         $this->assertMatchesRegularExpression('/^APP_URL=https:\/\//m', $env);
         $this->assertMatchesRegularExpression('/^APP_KEY=$/m', $env);
 
-        // Kunci rahasia hanya berisi penanda <...>, tidak ada nilai asli.
+        // key rahasia cuma <...>, ga ada isi asli
         foreach (['MIDTRANS_SERVER_KEY', 'MIDTRANS_CLIENT_KEY', 'GOOGLE_CLIENT_SECRET', 'GEMINI_API_KEY', 'DB_PASSWORD', 'MAIL_PASSWORD', 'SEED_PASSWORD'] as $key) {
             $this->assertMatchesRegularExpression('/^'.$key.'=<[^>]+>$/m', $env, $key.' harus berupa penanda, bukan nilai asli.');
         }

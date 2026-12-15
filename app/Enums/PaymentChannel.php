@@ -2,10 +2,7 @@
 
 namespace App\Enums;
 
-/**
- * Kelompok metode pembayaran yang dipilih user di checkout.
- * enabledPayments() dikirim ke Snap agar popup hanya menampilkan metode tersebut.
- */
+// pilihan metode bayar di checkout, dikirim ke snap biar popup cuma nampilin metode itu
 enum PaymentChannel: string
 {
     case Ewallet = 'ewallet';

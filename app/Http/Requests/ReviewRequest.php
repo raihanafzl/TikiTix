@@ -20,7 +20,7 @@ class ReviewRequest extends FormRequest
         ];
     }
 
-    /** Bila validasi gagal, kembali ke bagian ulasan di halaman film. */
+    // kalau gagal validasi balik ke bagian ulasan
     protected function getRedirectUrl(): string
     {
         return route('films.show', $this->route('film')).'#ulasan';

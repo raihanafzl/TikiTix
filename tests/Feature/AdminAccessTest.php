@@ -31,7 +31,7 @@ class AdminAccessTest extends TestCase
 
     public function test_user_dengan_email_berdomain_admin_tetap_ditolak_jika_role_user(): void
     {
-        // Role ditentukan kolom users.role, bukan domain email.
+        // role dari kolom users.role
         $user = User::factory()->create(['email' => 'palsu@admin.com']);
 
         $this->actingAs($user)

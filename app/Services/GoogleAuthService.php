@@ -31,7 +31,7 @@ class GoogleAuthService
             return $existing;
         }
 
-        // Role tidak diisi agar selalu mengikuti default kolom ('user').
+        // role ikut default 'user'
         $user = new User([
             'name' => $google->getName() ?: Str::before($google->getEmail(), '@'),
             'email' => $google->getEmail(),

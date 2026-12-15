@@ -30,8 +30,7 @@ class SeatSelectionController extends Controller
     }
 
     /**
-     * Status kursi terkini untuk polling di halaman pilih kursi.
-     * Hanya tampilan: penentu akhir tetap unique (showtime_id, seat_id) + lockForUpdate saat hold().
+     * status kursi buat polling tiap 5 detik di halaman pilih kursi
      */
     public function status(Showtime $showtime): JsonResponse
     {

@@ -17,7 +17,7 @@
     </head>
     <body class="font-sans antialiased" data-theme="bioskop-terang">
         <div class="relative flex min-h-screen overflow-hidden">
-            {{-- Sisi kiri (desktop): suasana bioskop --}}
+            {{-- kiri --}}
             <aside class="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-navy-900 p-12 lg:flex" aria-hidden="true">
                 <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(245,179,1,0.18),transparent_55%)]"></div>
                 <div class="absolute inset-x-0 bottom-0 h-1/2 bg-[repeating-linear-gradient(90deg,rgba(190,18,60,0.35)_0_28px,rgba(120,10,40,0.35)_28px_56px)] [mask-image:linear-gradient(to_top,black,transparent)]"></div>
@@ -32,7 +32,7 @@
                 <p class="relative text-xs text-slate-400">&copy; {{ now()->year }} TikiTix</p>
             </aside>
 
-            {{-- Sisi kanan: formulir --}}
+            {{-- kanan --}}
             <div class="relative flex w-full flex-col items-center justify-center px-6 py-10 lg:w-1/2">
                                 <a href="{{ route('home') }}" class="relative mb-8 lg:hidden">
                     <x-application-logo />

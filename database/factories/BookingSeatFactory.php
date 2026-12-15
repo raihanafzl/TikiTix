@@ -8,8 +8,7 @@ use App\Models\Seat;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * Butuh booking_id dan seat_id yang konsisten (seat dari studio showtime yang sama),
- * jadi gunakan helper forBookingSeat() alih-alih nilai default acak.
+ * pakai forBookingSeat() biar seat sama booking-nya cocok
  *
  * @extends Factory<BookingSeat>
  */

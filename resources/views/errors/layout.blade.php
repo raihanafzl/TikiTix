@@ -1,7 +1,4 @@
-{{--
-    Halaman error mandiri: tanpa database, tanpa Vite, tanpa layout utama,
-    agar tetap tampil walau database atau aset bermasalah (APP_DEBUG=false di hosting).
---}}
+{{-- halaman error tanpa db & vite biar tetep bisa tampil --}}
 <!DOCTYPE html>
 <html lang="id">
 <head>

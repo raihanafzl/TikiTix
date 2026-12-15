@@ -1,4 +1,4 @@
-{{-- Bagian rating & ulasan di halaman detail film. --}}
+{{-- rating & ulasan --}}
 @php
     $average = $reviewSummary['average'];
     $count = $reviewSummary['count'];

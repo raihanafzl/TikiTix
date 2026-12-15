@@ -19,7 +19,7 @@ class Studio extends Model
 
     protected static function booted(): void
     {
-        // Kursi dibuat otomatis dari rows x seats_per_row saat studio dibuat.
+        // kursi otomatis dibuat waktu studio dibuat
         static::created(function (Studio $studio) {
             app(SeatGenerator::class)->generate($studio);
         });

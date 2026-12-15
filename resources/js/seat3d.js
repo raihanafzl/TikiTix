@@ -1,12 +1,6 @@
 /**
- * "Lihat dari Kursi (3D)": pratinjau sudut pandang ke layar dari kursi tertentu.
- * Murni tampilan (CSS 3D transform), tidak mengubah aturan pemesanan di server.
- *
- * Dipakai di dalam x-data halaman kursi (seats/show), sehingga bisa membaca
- * `selected`, `occupied`, `max`, dan `isOccupied()` milik induknya.
- *
- * Koordinat dunia (px): x ke kanan, y ke bawah, z ke arah penonton.
- * Layar di z = 0; baris A paling dekat layar; baris belakang makin tinggi (stadion).
+ * preview 3d "lihat dari kursi", cuma tampilan pakai css 3d transform.
+ * x ke kanan, y ke bawah, z ke arah penonton. layar di z = 0
  */
 const COL_GAP = 64;
 const ROW_GAP = 96;
@@ -57,7 +51,7 @@ export default (layout) => ({
         };
     },
 
-    /** Transform dunia agar kamera berada di (cx, cy, cz) dan menghadap target. */
+    // posisiin kamera ke (cx, cy, cz)
     cameraTransform(cx, cy, cz, target, lookFactor = 1) {
         const dx = target.x - cx;
         const dy = target.y - cy;
@@ -71,18 +65,18 @@ export default (layout) => ({
     },
 
     worldStyle() {
-        // Titik tatap sedikit di bawah tengah layar, agar sandaran baris depan ikut terlihat.
+        // lihat agak ke bawah tengah layar
         const screen = { x: 0, y: this.screenCenterY * 0.45, z: 0 };
         let transform;
 
         if (this.overview || ! this.camSeat) {
-            // Kamera tinggi di belakang tengah studio, melihat seluruh kursi dan layar.
+            // kamera di belakang atas studio
             const back = SCREEN_DIST + (this.rowCount + 1.5) * ROW_GAP;
             const target = { x: 0, y: this.screenCenterY * 0.4, z: SCREEN_DIST * 0.5 };
             transform = this.cameraTransform(0, -this.rowCount * ROW_RISE - 300, back, target);
         } else {
             const s = this.seatPos(this.camRow, this.camCol);
-            // Mata sedikit di depan sandaran kursi sendiri; sedikit menoleh ke tengah layar.
+            // posisi mata dari kursi yg dipilih
             transform = this.cameraTransform(s.x, s.y - EYE_HEIGHT, s.z - 6, screen, 0.85);
         }
 
@@ -93,7 +87,7 @@ export default (layout) => ({
 
     seatStyle(r, c) {
         const { x, y, z } = this.seatPos(r, c);
-        // Kursi di baris kamera atau di belakangnya disembunyikan (tidak terlihat dari kursi ini).
+        // kursi di belakang kamera disembunyiin
         const hidden = ! this.overview && r >= this.camRow;
 
         return `transform: translate3d(${x - 26}px, ${y - 62}px, ${z}px); opacity: ${hidden ? 0 : 1};`;
@@ -105,7 +99,7 @@ export default (layout) => ({
         const { y, z } = this.seatPos(r, 0);
         const hidden = ! this.overview && r > this.camRow;
 
-        // rotateX(90deg) memutar bidang di titik tengahnya, jadi geser setengah tinggi agar rata dengan lantai.
+        // geser setengah tinggi biar pas di lantai
         return `width: ${width}px; height: ${ROW_GAP}px; transform: translate3d(${-width / 2}px, ${y - ROW_GAP / 2}px, ${z}px) rotateX(90deg); opacity: ${hidden ? 0 : 1};`;
     },
 
@@ -120,7 +114,7 @@ export default (layout) => ({
         return 'tersedia';
     },
 
-    /** Kalimat ringkas untuk pembaca layar dan keterangan di atas tampilan. */
+    // teks buat screen reader
     get description() {
         if (! this.camSeat) return '';
         const rowPart = this.camRow < this.rowCount / 3 ? 'depan' : this.camRow < (this.rowCount * 2) / 3 ? 'tengah' : 'belakang';
@@ -153,7 +147,7 @@ export default (layout) => ({
         return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     },
 
-    /** Buka pratinjau: kursi terakhir yang dipilih, atau kursi tengah baris tengah. */
+    // buka preview dari kursi terakhir dipilih, atau kursi tengah
     show3d() {
         const lastPicked = this.selected[this.selected.length - 1];
         const found = lastPicked ? this.locate(lastPicked) : null;
@@ -172,7 +166,7 @@ export default (layout) => ({
             if (stage) this.perspective = Math.round(Math.max(420, Math.min(stage.clientWidth * 0.75, 760)));
             this.$refs.dialog?.focus();
 
-            // Dua frame: posisi awal (atas) tergambar dulu, lalu kamera "turun" ke kursi.
+            // 2 frame biar animasinya jalan
             requestAnimationFrame(() => requestAnimationFrame(() => {
                 this.animate = ! this.reducedMotion();
                 this.overview = false;
@@ -196,7 +190,7 @@ export default (layout) => ({
     },
 
     stepRow(dir) {
-        // Pertahankan posisi relatif kolom saat pindah ke baris dengan jumlah kursi berbeda.
+        // jaga posisi kolom pas pindah baris
         const r = Math.max(0, Math.min(this.camRow + dir, this.rowCount - 1));
         const ratio = this.camCol / Math.max(this.rows[this.camRow].seats.length - 1, 1);
         this.moveTo(r, Math.round(ratio * (this.rows[r].seats.length - 1)));

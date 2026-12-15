@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 class CinemaSeeder extends Seeder
 {
     /**
-     * 2 bioskop, 4 studio. Kursi dibuat otomatis oleh Studio::created.
+     * 2 bioskop 4 studio
      */
     public function run(): void
     {

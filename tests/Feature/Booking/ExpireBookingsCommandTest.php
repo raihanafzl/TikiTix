@@ -15,28 +15,28 @@ class ExpireBookingsCommandTest extends BookingTestCase
         $alice = User::factory()->create();
         $budi = User::factory()->create();
 
-        // 1. Alice menahan A1 pukul 10:00 (berlaku s.d. 10:10).
+        // 1. alice tahan A1 jam 10:00 (sampai 10:10)
         $this->book($alice, $this->seatIds('A1'))->assertSessionMissing('error');
         $held = Booking::sole();
 
-        // Selama masih ditahan, Budi tidak bisa memesan A1.
+        // budi belum bisa pesan A1
         $this->book($budi, $this->seatIds('A1'))->assertSessionHas('error');
 
-        // 2. Waktu lewat batas, scheduler menjalankan command.
+        // 2. waktu lewat, command dijalanin
         Carbon::setTestNow('2026-12-04 10:11:00');
         $this->artisan('bookings:expire')->expectsOutput('1 pemesanan kedaluwarsa dilepas.')->assertSuccessful();
 
-        // 3. Booking Alice expired, baris kursinya terhapus, riwayat tetap ada.
+        // 3. booking alice expired, kursinya lepas
         $held->refresh();
         $this->assertSame(BookingStatus::Expired, $held->status);
         $this->assertSame(0, $held->bookingSeats()->count());
         $this->assertSame(0, BookingSeat::count());
 
-        // 4. Denah menampilkan A1 tersedia lagi.
+        // 4. A1 kosong lagi
         $html = $this->actingAs($budi)->get(route('seats.show', $this->showtime))->assertOk()->getContent();
         $this->assertMatchesRegularExpression('/data-seat="A1"\s+data-status="tersedia"/', $html);
 
-        // 5. Budi berhasil memesan A1.
+        // 5. budi bisa pesan A1
         $this->book($budi, $this->seatIds('A1'))->assertSessionMissing('error');
 
         $this->assertSame(1, $budi->bookings()->where('status', BookingStatus::Pending)->count());

@@ -1,16 +1,13 @@
-{{--
-    Header model bioskop: bar biru tua (logo, cari film, lokasi, akun) + bar menu putih.
-    $headerCinemas diisi View::composer di AppServiceProvider (bioskop per kota).
---}}
+{{-- header: bar atas (logo, cari, lokasi, akun) + bar menu --}}
 @php
     $cityOptions = $headerCinemas ?? collect();
-    // Nilai query bisa berupa array (mis. ?q[]=x); hanya string yang dipakai.
+    // ambil q kalau string aja
     $headerQuery = is_string(request('q')) && request()->routeIs('home') ? request('q') : '';
     $currentCinema = is_numeric(request('cabang')) ? $cityOptions->flatten()->firstWhere('id', (int) request('cabang')) : null;
 @endphp
 
 <header x-data="{ open: false }" class="sticky top-0 z-40 shadow-sm" data-header>
-    {{-- Bar atas biru tua --}}
+    {{-- bar atas --}}
     <div class="bg-navy-900 text-white">
         <div class="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
             <a href="{{ route('home') }}" aria-label="TikiTix – Beranda" class="shrink-0">
@@ -29,7 +26,7 @@
                 </div>
             </form>
 
-            {{-- Lokasi: memilih bioskop untuk menyaring film & jadwal --}}
+            {{-- pilih lokasi --}}
             <div class="relative hidden md:block" x-data="{ lokasi: false }" @click.outside="lokasi = false" data-location>
                 <button type="button" @click="lokasi = ! lokasi" :aria-expanded="lokasi"
                         class="flex items-center gap-1.5 border-s border-navy-700 ps-4 text-sm font-semibold text-white hover:text-gold-300">
@@ -98,7 +95,7 @@
         </div>
     </div>
 
-    {{-- Bar menu putih --}}
+    {{-- bar menu --}}
     <nav class="hidden border-b border-slate-200 bg-white md:block" aria-label="Menu utama">
         <div class="mx-auto flex h-11 max-w-7xl items-stretch gap-6 px-4 sm:px-6 lg:px-8">
             <x-nav-link :href="route('home')" :active="request()->routeIs('home', 'films.*') && request('tab') !== 'upcoming'">Sedang Tayang</x-nav-link>

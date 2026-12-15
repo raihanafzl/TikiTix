@@ -1,4 +1,4 @@
-{{-- Bintang statis (hanya tampilan). value: 0–5, boleh desimal (dibulatkan ke setengah bintang). --}}
+{{-- bintang rating 0-5 --}}
 @props(['value' => 0, 'size' => 'h-4 w-4'])
 
 @php

@@ -1,4 +1,4 @@
-{{-- Poster film. Bila belum ada gambar, tampil poster pengganti bergradien (warna stabil per film). --}}
+{{-- poster, kalau kosong pakai gradien --}}
 @props(['film', 'size' => 'md'])
 
 @php
