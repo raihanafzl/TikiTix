@@ -115,8 +115,6 @@ Password kedua akun diambil dari nilai `SEED_PASSWORD` di `.env`.
 php artisan test
 ```
 
-Panduan deploy ke hosting (cPanel) ada di [DEPLOY.md](DEPLOY.md).
-
 ---
 
 ## Screenshot
