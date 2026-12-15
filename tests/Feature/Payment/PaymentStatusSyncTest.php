@@ -6,10 +6,7 @@ use App\Enums\BookingStatus;
 use App\Models\BookingSeat;
 use App\Models\User;
 
-/**
- * Cek status pembayaran langsung ke Midtrans (POST /pesanan/{booking}/cek-status),
- * agar status ter-update walau webhook tidak bisa menjangkau server (localhost).
- */
+// cek status bayar langsung ke midtrans (buat localhost)
 class PaymentStatusSyncTest extends PaymentTestCase
 {
     private function sync($booking)

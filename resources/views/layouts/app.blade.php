@@ -64,7 +64,7 @@
             </footer>
         </div>
 
-        {{-- Di halaman pilih kursi, tombol chatbot menutupi tombol "Lanjut" di layar HP. --}}
+        {{-- di halaman kursi tombol chatbot disembunyiin di hp biar ga nutupin tombol lanjut --}}
         @unless (request()->routeIs('seats.show'))
             <x-chatbot />
         @endunless

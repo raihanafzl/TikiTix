@@ -1,4 +1,4 @@
-{{-- Satu deret rekomendasi (geser horizontal). $kind: 'terlaris' | 'rating' --}}
+{{-- 1 baris rekomendasi, $kind: terlaris / rating --}}
 @php $isSales = $kind === 'terlaris'; @endphp
 
 <section class="space-y-4" aria-labelledby="judul-{{ $kind }}" data-recommendation="{{ $kind }}">

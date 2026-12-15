@@ -1,4 +1,4 @@
-{{-- Wordmark TikiTix: ikon sobekan tiket + tulisan. Atribut tambahan diteruskan ke pembungkus. --}}
+{{-- logo tikitix --}}
 @props(['compact' => false, 'light' => false])
 
 <span {{ $attributes->merge(['class' => 'inline-flex items-center gap-2 select-none']) }} data-brand="tikitix">

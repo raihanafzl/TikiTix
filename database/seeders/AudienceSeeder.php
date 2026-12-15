@@ -17,16 +17,12 @@ use Illuminate\Support\Str;
 use RuntimeException;
 
 /**
- * Aktivitas penonton agar aplikasi tidak kosong saat demo:
- * - penonton contoh yang sudah menonton (booking lunas di jadwal lampau) lalu
- *   memberi ulasan dari data/reviews.csv, sehingga ulasan sah menurut aturan
- *   "hanya yang sudah menonton";
- * - tiket lunas di jadwal mendatang (denah kursi, Paling Laris, rekap admin);
- * - Budi sudah menonton satu film tapi belum mengulas (untuk demo "Beri ulasan").
+ * data penonton buat demo: yg udah nonton + ulasan dari csv, tiket lunas di jadwal
+ * mendatang, dan budi udah nonton 1 film tapi belum ngulas
  */
 class AudienceSeeder extends Seeder
 {
-    /** Penonton contoh. Semua akun memakai password "password". */
+    // akun penonton contoh
     public const VIEWERS = [
         ['Andi Pratama', 'andi@example.com'],
         ['Dewi Lestari', 'dewi@example.com'],
@@ -38,7 +34,7 @@ class AudienceSeeder extends Seeder
         ['Intan Permata', 'intan@example.com'],
     ];
 
-    /** Film yang sudah ditonton Budi tanpa ulasan. */
+    // film yg udah ditonton budi
     public const BUDI_WATCHED = 'Desember Jani';
 
     public const PAST_START = '19:00:00';
@@ -71,7 +67,7 @@ class AudienceSeeder extends Seeder
                 $this->sell(User::where('email', 'budi@example.com')->firstOrFail(), $past, 2, $past->startsAt()->subDay());
             }
 
-            // Penjualan di jadwal mendatang: jumlah berbeda per film agar peringkat Paling Laris bervariasi.
+            // jumlah tiket dibedain per film biar paling laris ada urutannya
             $upcoming = $film->showtimes()->where('show_date', '>=', now()->toDateString())
                 ->orderBy('show_date')->orderBy('start_time')->get()
                 ->filter(fn (Showtime $s) => $s->startsAt()->isFuture())->take(2);
@@ -85,7 +81,7 @@ class AudienceSeeder extends Seeder
         }
     }
 
-    /** Jadwal yang sudah lewat (1–3 hari lalu, tidak sebelum tanggal rilis). */
+    // jadwal yg udah lewat (1-3 hari lalu)
     private function pastShowtime(Film $film, Studio $studio, int $daysAgo): Showtime
     {
         $date = now()->subDays($daysAgo)->startOfDay();
@@ -107,7 +103,7 @@ class AudienceSeeder extends Seeder
         ])->setRelation('film', $film);
     }
 
-    /** Booking lunas beserta kursi dan catatan pembayaran (sandbox). */
+    // bikin booking lunas + kursi + payment
     private function sell(User $user, Showtime $showtime, int $seats, \DateTimeInterface $paidAt): Booking
     {
         $studioSeats = $showtime->studio->seats->sortBy([['row_label', 'asc'], ['number', 'asc']])->values();

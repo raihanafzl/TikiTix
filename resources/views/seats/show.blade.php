@@ -7,7 +7,7 @@
 <x-app-layout>
 
     <div class="py-8"
-         {{-- Status kursi diperbarui berkala lewat seats.status (hanya tampilan; server tetap penentu saat Lanjut). --}}
+         {{-- status kursi di-update tiap beberapa detik --}}
          x-data="{
             selected: @js($oldSelected),
             occupied: @js($occupiedIds),
@@ -81,7 +81,7 @@
 
             <a href="{{ route('films.show', $showtime->film) }}" class="inline-block text-sm text-slate-500 hover:text-gold-700">&larr; Kembali ke jadwal film</a>
 
-            {{-- Ringkasan jadwal --}}
+            {{-- info jadwal --}}
             <section class="panel flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
                 <x-poster :film="$showtime->film" size="xs" class="hidden aspect-[2/3] w-20 shrink-0 rounded-lg ring-1 ring-slate-200 sm:block" />
                 <div class="min-w-0 flex-1">
@@ -103,7 +103,7 @@
                   x-on:submit="submitting = true; stop()">
                 @csrf
 
-                {{-- Pemberitahuan perubahan kursi --}}
+                {{-- notif kursi diambil orang --}}
                 <div x-show="notice" x-cloak role="alert"
                      class="flex items-start justify-between gap-3 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-800">
                     <p x-text="notice"></p>
@@ -114,13 +114,13 @@
                 <section class="panel overflow-hidden px-4 pb-6 pt-8 sm:px-8" aria-labelledby="judul-denah">
                     <h2 id="judul-denah" class="sr-only">Denah kursi</h2>
 
-                    {{-- Inovasi: pratinjau sudut pandang 3D dari kursi --}}
+                    {{-- preview 3d --}}
                     <div class="-mt-2 mb-6 flex flex-col items-center gap-1 text-center">
                         <x-seat-3d-view :rows="$rows" :film="$showtime->film" />
                         <p class="text-xs text-slate-500">Lihat dulu pandangan ke layar sebelum memilih kursi.</p>
                     </div>
 
-                    {{-- Layar melengkung yang menyala --}}
+                    {{-- layar --}}
                     <div class="relative mx-auto mb-12 max-w-xl" aria-hidden="false">
                         <div class="h-3 rounded-[50%/100%_100%_0_0] border-t-4 border-navy-700 shadow-screen"></div>
                         <div class="pointer-events-none absolute inset-x-6 top-2 h-16 bg-gradient-to-b from-navy-100 to-transparent [clip-path:polygon(0_0,100%_0,90%_100%,10%_100%)]"></div>
@@ -135,7 +135,7 @@
                                     <div class="flex gap-1.5">
                                         @foreach ($seats as $item)
                                             @php $seat = $item['seat']; @endphp
-                                            {{-- Warna kursi diatur Alpine (seatClass) agar bisa berubah saat status diperbarui. --}}
+                                            {{-- warna kursi dari seatClass --}}
                                             <label class="relative flex h-9 w-9 items-center justify-center rounded-t-xl rounded-b-md text-[11px] font-medium transition duration-150 select-none"
                                                    :class="seatClass({{ $seat->id }})"
                                                    title="{{ $seat->code }} – {{ $item['occupied'] ? 'Terisi' : 'Tersedia' }}"
@@ -177,7 +177,7 @@
                     <x-input-error :messages="array_merge($errors->get('seats'), $errors->get('seats.*') ? array_merge(...array_values($errors->get('seats.*'))) : [])" class="mt-4 text-center" />
                 </section>
 
-                {{-- Ringkasan & tombol --}}
+                {{-- total & tombol --}}
                 <section class="sticky bottom-3 z-10 flex flex-col gap-3 rounded-2xl border border-gold-400/20 bg-white/95 p-4 shadow-2xl shadow-slate-900/10 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
                     <div class="text-sm">
                         <p class="text-slate-600">

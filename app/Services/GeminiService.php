@@ -55,7 +55,7 @@ class GeminiService
                     ],
                 ]);
         } catch (Throwable $e) {
-            // Jangan sertakan API key di log.
+            // api key jangan masuk log
             report(new RuntimeException('Permintaan ke Gemini gagal: '.$e::class));
             throw new BusinessRuleException(self::BUSY_MESSAGE);
         }
@@ -75,12 +75,12 @@ class GeminiService
     }
 
     /**
-     * Buang sisa format Markdown agar teks tampil rapi di chat (ditampilkan apa adanya lewat x-text).
+     * hapus format markdown dari jawaban gemini
      */
     public static function plainText(string $text): string
     {
-        $text = preg_replace('/(\*\*|__)(.+?)\1/su', '$2', $text);       // **tebal** / __tebal__
-        $text = preg_replace('/(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?!\w)/u', '$1', $text); // *miring*
+        $text = preg_replace('/(\*\*|__)(.+?)\1/su', '$2', $text);       // tebal
+        $text = preg_replace('/(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?!\w)/u', '$1', $text); // miring
         $text = preg_replace('/^[ \t]*[*\-+][ \t]+/mu', '• ', $text);    // butir daftar
         $text = preg_replace('/^[ \t]*#{1,6}[ \t]+/mu', '', $text);      // judul
         $text = str_replace('`', '', $text);

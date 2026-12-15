@@ -37,7 +37,7 @@ class UserFactory extends Factory
     }
 
     /**
-     * Pengguna dengan role admin.
+     * user admin
      */
     public function admin(): static
     {

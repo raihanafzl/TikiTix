@@ -13,13 +13,12 @@ use Illuminate\Support\Carbon;
 use Tests\Feature\Booking\BookingTestCase;
 
 /**
- * Waktu dibekukan Jumat 4 Des 2026 10:00 → periode default 5 Nov – 4 Des 2026.
+ * waktu: jumat 4 des 2026 10:00, periode default 5 nov - 4 des
  *
- * Data uji (lihat seedTransactions):
- *   Bioskop Satu: A lunas (2 kursi, 100rb, hari ini), B lunas (1 kursi, 50rb, 1 Des),
- *                 C pending aktif (hari ini), D pending lewat batas (hari ini),
- *                 E dibatalkan (2 Des), F kedaluwarsa (3 Des), G lunas di luar periode (1 Okt)
- *   Bioskop Dua:  H lunas (1 kursi, 40rb, 3 Des)
+ * Bioskop Satu: A lunas (2 kursi, 100rb, hari ini), B lunas (1 kursi, 50rb, 1 Des),
+ *               C pending aktif, D pending lewat batas, E batal (2 Des),
+ *               F expired (3 Des), G lunas di luar periode (1 Okt)
+ * Bioskop Dua:  H lunas (1 kursi, 40rb, 3 Des)
  */
 class TransactionReportTest extends BookingTestCase
 {
@@ -126,13 +125,13 @@ class TransactionReportTest extends BookingTestCase
             ->assertSee('Periode 5 November 2026 – 4 Desember 2026')
             ->getContent();
 
-        $this->assertStat($html, 'pendapatan', 'Rp190.000'); // A + B + H; G di luar periode
+        $this->assertStat($html, 'pendapatan', 'Rp190.000'); // A + B + H
         $this->assertStat($html, 'lunas', '3');
         $this->assertStat($html, 'tiket', '4');
         $this->assertStat($html, 'menunggu', '1');           // C
-        $this->assertStat($html, 'batal', '3');              // D (lewat batas), E, F
+        $this->assertStat($html, 'batal', '3');              // D, E, F
 
-        // Terbaru dulu; G tidak tampil.
+        // terbaru dulu, G ga tampil
         $this->assertSame($this->codes('C', 'D', 'A', 'H', 'F', 'E', 'B'), $this->listedCodes($html));
     }
 
@@ -150,7 +149,7 @@ class TransactionReportTest extends BookingTestCase
             '/Bioskop Dua<\/td>\s*<td[^>]*>1<\/td>\s*<td[^>]*>1<\/td>\s*<td[^>]*>Rp40\.000<\/td>/',
             $html,
         );
-        // Pendapatan terbesar di atas.
+        // pendapatan terbesar di atas
         $this->assertLessThan(strpos($html, 'Bioskop Dua</td>'), strpos($html, 'Bioskop Satu</td>'));
     }
 
@@ -164,7 +163,7 @@ class TransactionReportTest extends BookingTestCase
         $this->assertStat($html, 'pendapatan', 'Rp140.000');
         $this->assertStat($html, 'lunas', '2');
 
-        // Rentang lama juga bisa dipilih.
+        // rentang lama juga bisa
         $this->assertSame($this->codes('G'), $this->listedCodes(
             $this->report(['dari' => '2026-10-01', 'sampai' => '2026-10-01'])->getContent(),
         ));
@@ -227,7 +226,7 @@ class TransactionReportTest extends BookingTestCase
         ));
         $this->assertSame($this->codes('H'), $this->listedCodes($this->report(['cari' => 'siti'])->getContent()));
         $this->assertSame($this->codes('A'), $this->listedCodes($this->report(['cari' => 'budi@example'])->getContent()));
-        // Karakter wildcard dicari apa adanya.
+        // wildcard dicari apa adanya
         $this->assertSame([], $this->listedCodes($this->report(['cari' => '%'])->getContent()));
     }
 

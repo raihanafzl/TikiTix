@@ -11,13 +11,10 @@ use App\Services\PaymentService;
 use Illuminate\Support\Carbon;
 use Tests\Feature\Booking\BookingTestCase;
 
-/**
- * Aplikasi memakai WIB (Asia/Jakarta). Jadwal "19:00" berarti 19:00 WIB = 12:00 UTC.
- * Jadwal uji: Sabtu 5 Des 2026 19:00, film 100 menit.
- */
+// timezone WIB, 19:00 WIB = 12:00 UTC
 class TimezoneTest extends BookingTestCase
 {
-    /** Bekukan waktu pada jam UTC tertentu, lepas dari zona waktu aplikasi. */
+    // set waktu pakai jam UTC
     private function atUtc(string $utc): void
     {
         Carbon::setTestNow(Carbon::parse($utc, 'UTC'));
@@ -32,7 +29,7 @@ class TimezoneTest extends BookingTestCase
 
     public function test_jadwal_19_wib_tidak_bisa_dipesan_pukul_19_10_wib(): void
     {
-        // 12:10 UTC = 19:10 WIB: film sudah mulai. Dengan zona UTC, jadwal ini keliru masih bisa dipesan.
+        // 12:10 UTC = 19:10 WIB, film udah mulai
         $this->atUtc('2026-12-05 12:10:00');
 
         $this->book(User::factory()->create(), $this->seatIds('A1'))
@@ -52,7 +49,7 @@ class TimezoneTest extends BookingTestCase
 
     public function test_batas_bayar_di_checkout_ditampilkan_dalam_wib(): void
     {
-        // 03:00 UTC = 10:00 WIB; hold 10 menit berakhir 10:10 WIB.
+        // 03:00 UTC = 10:00 WIB, hold sampai 10:10
         $this->atUtc('2026-12-04 03:00:00');
         $user = User::factory()->create();
         $this->book($user, $this->seatIds('A1'));
@@ -68,7 +65,7 @@ class TimezoneTest extends BookingTestCase
         $booking = $this->existingBooking(BookingStatus::Paid, ['A1'])->load('showtime.film');
         $history = app(BookingHistoryService::class);
 
-        // Film selesai 20:40 WIB = 13:40 UTC.
+        // selesai 20:40 WIB = 13:40 UTC
         $this->atUtc('2026-12-05 13:39:00');
         $this->assertFalse($history->isWatched($booking));
 

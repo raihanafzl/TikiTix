@@ -8,13 +8,7 @@ use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Tests\Feature\Booking\BookingTestCase;
 
-/**
- * Perapian tampilan sebelum presentasi:
- * - memilih hari/filter tidak melompat ke atas halaman,
- * - tombol chatbot tidak menutupi tombol "Lanjut" di halaman pilih kursi,
- * - jawaban chatbot tanpa tanda Markdown.
- * Jadwal uji: Sabtu 5 Des 2026 19:00 (waktu dibekukan Jumat 4 Des 10:00).
- */
+// cek tampilan: ga loncat ke atas, chatbot ga nutup tombol lanjut, jawaban tanpa markdown
 class TampilanRapiTest extends BookingTestCase
 {
     public function test_pilih_hari_dan_filter_di_detail_film_langsung_ke_jadwal(): void
@@ -34,11 +28,11 @@ class TampilanRapiTest extends BookingTestCase
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('id="daftar-film"', false)
-            // Kotak cari di header langsung menuju daftar film.
+            // cari di header langsung ke daftar film
             ->assertSee('action="'.route('home').'#daftar-film"', false)
             ->assertSee('href="'.route('home', ['tab' => 'upcoming']).'#daftar-film"', false);
 
-        // Tombol "Hapus filter" (muncul saat ada pencarian) juga kembali ke daftar film.
+        // hapus filter juga balik ke daftar film
         $this->get(route('home', ['q' => 'Uji']))
             ->assertSee('data-clear-filters', false)
             ->assertSee('href="'.route('home').'#daftar-film"', false);

@@ -13,7 +13,7 @@
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <x-flash />
 
-            {{-- Countdown: hanya tampilan. Batas waktu ditegakkan server lewat bookings.expires_at. --}}
+            {{-- countdown, cuma tampilan --}}
             <div x-data="{
                     deadline: {{ $booking->expires_at->getTimestampMs() }},
                     left: {{ $secondsLeft }},
@@ -161,7 +161,7 @@
                 </div>
                 <p x-show="error" x-text="error" x-cloak class="text-sm text-rose-700" role="alert"></p>
 
-                {{-- Dikirim otomatis setelah popup Snap selesai: cek status langsung ke Midtrans. --}}
+                {{-- cek status otomatis abis popup snap --}}
                 <form x-ref="syncForm" method="POST" action="{{ route('payments.sync', $booking) }}" class="hidden" data-sync-form>
                     @csrf
                 </form>

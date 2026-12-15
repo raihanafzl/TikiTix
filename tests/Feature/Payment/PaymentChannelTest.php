@@ -7,7 +7,7 @@ use App\Enums\PaymentChannel;
 use App\Models\Booking;
 use App\Models\Payment;
 
-/** Pemilihan metode pembayaran (E-Wallet / Transfer Bank) di checkout. */
+// pilih metode bayar di checkout
 class PaymentChannelTest extends PaymentTestCase
 {
     private function requestToken(Booking $booking, ?string $channel)
@@ -72,7 +72,7 @@ class PaymentChannelTest extends PaymentTestCase
         $this->requestToken($booking, 'ewallet')->assertJson(['token' => 'snap-token-1']);
         $this->requestToken($booking, 'bank_transfer')->assertJson(['token' => 'snap-token-2']);
         $this->requestToken($booking, 'ewallet')->assertJson(['token' => 'snap-token-3']);
-        // Metode sama dengan yang terakhir: token dipakai ulang.
+        // metode sama, token dipakai lagi
         $this->requestToken($booking, 'ewallet')->assertJson(['token' => 'snap-token-3']);
 
         $this->assertSame(
@@ -90,7 +90,7 @@ class PaymentChannelTest extends PaymentTestCase
     {
         $booking = $this->heldBooking();
         $this->requestToken($booking, 'ewallet');
-        $this->requestToken($booking, 'bank_transfer'); // order aktif: {code}-2
+        $this->requestToken($booking, 'bank_transfer'); // order aktif {code}-2
 
         $this->postJson('/midtrans/notification', $this->notification($booking, 'expire'))
             ->assertOk();
@@ -131,7 +131,7 @@ class PaymentChannelTest extends PaymentTestCase
 
     public function test_order_lama_yang_ternyata_dibayar_tetap_membuat_booking_lunas(): void
     {
-        // User sempat membayar lewat popup pertama setelah mengganti metode.
+        // user bayar di popup pertama abis ganti metode
         $booking = $this->heldBooking();
         $this->requestToken($booking, 'ewallet');
         $this->requestToken($booking, 'bank_transfer');

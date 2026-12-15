@@ -7,8 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Kelompok metode pembayaran pilihan user (ewallet / bank_transfer).
-     * Kolom method tetap berisi payment_type akhir dari notifikasi Midtrans.
+     * metode bayar yg dipilih (ewallet / bank_transfer)
      */
     public function up(): void
     {

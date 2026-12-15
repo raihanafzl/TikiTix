@@ -20,8 +20,7 @@ class PaymentController extends Controller
     }
 
     /**
-     * Kembalikan snap_token untuk popup Snap. BusinessRuleException
-     * (booking tidak bisa dibayar) dirender 422 JSON di bootstrap/app.php.
+     * minta snap_token buat popup pembayaran
      */
     public function token(Request $request, Booking $booking): JsonResponse
     {
@@ -48,8 +47,7 @@ class PaymentController extends Controller
     }
 
     /**
-     * Cek status pembayaran langsung ke Midtrans (dipanggil otomatis setelah popup
-     * Snap selesai, atau lewat tombol "Cek status pembayaran").
+     * cek status bayar langsung ke midtrans (abis popup ditutup / tombol cek status)
      */
     public function sync(Request $request, Booking $booking): RedirectResponse
     {

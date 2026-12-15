@@ -2,9 +2,7 @@
 
 namespace App\Exceptions;
 
-/**
- * Kursi yang dipilih sudah terisi (dipesan orang lain atau sedang ditahan).
- */
+// kursi udah diambil orang
 class SeatUnavailableException extends BusinessRuleException
 {
     /** @param array<int, string> $seatCodes */

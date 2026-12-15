@@ -38,7 +38,7 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        // Role tidak diambil dari request: pendaftar baru selalu 'user' (default kolom).
+        // role ga diambil dari form, otomatis 'user'
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,

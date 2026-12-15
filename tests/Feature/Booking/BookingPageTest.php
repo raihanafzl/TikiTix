@@ -22,7 +22,7 @@ class BookingPageTest extends BookingTestCase
             ->assertSee('A2, B1')
             ->assertSee('Rp100.000')
             ->assertSee('10:10')
-            ->assertSee('10:00'); // sisa waktu mm:ss saat halaman dibuka
+            ->assertSee('10:00'); // sisa waktu
     }
 
     public function test_user_lain_tidak_bisa_melihat_pemesanan(): void

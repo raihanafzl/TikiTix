@@ -13,15 +13,14 @@ class StudioService
     {
     }
 
-    /** Kursi dibuat otomatis oleh event Studio::created. */
+    // kursi dibuat otomatis
     public function create(array $data): Studio
     {
         return DB::transaction(fn () => Studio::create($data));
     }
 
     /**
-     * Jika kapasitas berubah, kursi dibuat ulang. Ditolak bila ada kursi
-     * studio ini yang pernah dipesan.
+     * kalau kapasitas diubah kursinya dibuat ulang, kecuali udah pernah dipesan
      */
     public function update(Studio $studio, array $data): Studio
     {
@@ -50,7 +49,7 @@ class StudioService
             throw new BusinessRuleException("Studio \"{$studio->name}\" masih memiliki jadwal tayang. Hapus jadwalnya terlebih dahulu.");
         }
 
-        // Kursi ikut terhapus (cascade).
+        // kursi ikut kehapus
         $studio->delete();
     }
 

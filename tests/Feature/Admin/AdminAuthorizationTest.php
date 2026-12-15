@@ -53,7 +53,7 @@ class AdminAuthorizationTest extends TestCase
             $this->actingAs($user)->call($method, $uri)->assertForbidden();
         }
 
-        // Tidak ada data yang berubah.
+        // data ga berubah
         $this->assertSame(1, Film::count());
         $this->assertSame(1, Cinema::count());
         $this->assertSame(1, Studio::count());

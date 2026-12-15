@@ -9,9 +9,7 @@ use App\Models\User;
 use App\Services\Midtrans\SnapGateway;
 use Tests\Feature\Booking\BookingTestCase;
 
-/**
- * Waktu dibekukan: Jumat 4 Des 2026 10:00. Kunci Midtrans palsu diset lewat config().
- */
+// waktu: jumat 4 des 2026 10:00, key midtrans palsu
 abstract class PaymentTestCase extends BookingTestCase
 {
     protected const SERVER_KEY = 'SB-Mid-server-UJI-BUKAN-KUNCI-ASLI';
@@ -33,7 +31,7 @@ abstract class PaymentTestCase extends BookingTestCase
         $this->app->instance(SnapGateway::class, $this->gateway);
     }
 
-    /** Booking pending milik user baru, 2 kursi × Rp50.000 (Sabtu). */
+    // booking pending 2 kursi x 50.000
     protected function heldBooking(?User $user = null): Booking
     {
         $user ??= User::factory()->create();
@@ -42,7 +40,7 @@ abstract class PaymentTestCase extends BookingTestCase
         return Booking::where('user_id', $user->id)->sole();
     }
 
-    /** Booking pending yang sudah punya transaksi Snap (payments row). */
+    // booking pending yg udah ada transaksi snap
     protected function bookingWithPayment(): Booking
     {
         $booking = $this->heldBooking();
@@ -57,7 +55,7 @@ abstract class PaymentTestCase extends BookingTestCase
         return $booking->refresh();
     }
 
-    /** Payload notifikasi Midtrans dengan signature yang benar (bisa ditimpa). */
+    // payload webhook dgn signature bener
     protected function notification(Booking $booking, string $status, array $overrides = [], ?string $serverKey = null): array
     {
         $payload = array_merge([

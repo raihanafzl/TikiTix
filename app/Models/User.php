@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-// 'role' dan 'google_id' sengaja tidak fillable agar tidak bisa di-mass-assign dari form.
+// role & google_id sengaja ga fillable biar ga bisa diisi lewat form
 #[Fillable(['name', 'email', 'phone', 'password'])]
 #[Hidden(['password', 'remember_token', 'google_id'])]
 class User extends Authenticatable implements MustVerifyEmail
@@ -44,13 +44,13 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Review::class);
     }
 
-    /** Role dicek dari kolom users.role, bukan dari domain email. */
+    // cek role dari kolom users.role
     public function isAdmin(): bool
     {
         return $this->role === UserRole::Admin;
     }
 
-    /** Tujuan setelah login: admin ke /admin, user biasa ke beranda. */
+    // abis login: admin ke /admin, user ke beranda
     public function homeRoute(): string
     {
         return $this->isAdmin()

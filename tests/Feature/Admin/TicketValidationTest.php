@@ -8,7 +8,7 @@ use App\Models\User;
 use App\Services\TicketValidation;
 use Tests\Feature\Booking\BookingTestCase;
 
-/** Waktu dibekukan Jumat 4 Des 2026 10:00 (lihat BookingTestCase). */
+// waktu: jumat 4 des 2026 10:00
 class TicketValidationTest extends BookingTestCase
 {
     private User $admin;
@@ -20,7 +20,7 @@ class TicketValidationTest extends BookingTestCase
         $this->admin = User::factory()->admin()->create();
     }
 
-    /** Jadwal default dipindah ke hari ini 19:00 supaya tiketnya sah. */
+    // jadwal dipindah ke hari ini 19:00
     private function paidToday(array $seats = ['A1']): Booking
     {
         $this->showtime->update(['show_date' => '2026-12-04']);
@@ -98,7 +98,7 @@ class TicketValidationTest extends BookingTestCase
 
     public function test_tiket_untuk_hari_lain_ditolak(): void
     {
-        // Jadwal default: Sabtu 5 Des (besok).
+        // jadwal default sabtu 5 des
         $booking = $this->existingBooking(BookingStatus::Paid, ['A1']);
 
         $this->check($booking->booking_code)
@@ -109,7 +109,7 @@ class TicketValidationTest extends BookingTestCase
 
     public function test_jadwal_yang_sudah_selesai_ditolak(): void
     {
-        // Hari ini 08:00 + 100 menit = selesai 09:40, sekarang 10:00.
+        // 08:00 + 100 menit = 09:40, sekarang 10:00
         $this->showtime->update(['show_date' => '2026-12-04', 'start_time' => '08:00:00']);
         $booking = $this->existingBooking(BookingStatus::Paid, ['A1']);
 

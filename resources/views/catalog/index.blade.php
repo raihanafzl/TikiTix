@@ -5,7 +5,7 @@
 
 <x-app-layout>
     @if ($heroFilms->isNotEmpty())
-        {{-- Slider hero (model bioskop): film terlaris dulu, berganti otomatis --}}
+        {{-- slider hero --}}
         <section class="relative isolate overflow-hidden bg-navy-950 text-white" data-hero
                  x-data="{ aktif: 0, jumlah: {{ $heroFilms->count() }}, timer: null,
                            ke(i) { this.aktif = (i + this.jumlah) % this.jumlah },
@@ -90,7 +90,7 @@
                 </nav>
             </div>
 
-            {{-- Pencarian & lokasi dipilih lewat header; di sini cukup info filter aktif + tombol hapus. --}}
+            {{-- info filter aktif + tombol hapus --}}
             @if ($filters->search || $filters->hasScheduleFilters())
                 @php $activeCinema = $filters->cinemaId ? $cinemas->firstWhere('id', $filters->cinemaId) : null; @endphp
                 <div class="flex flex-wrap items-center justify-center gap-2 text-sm text-slate-600" data-active-filters>

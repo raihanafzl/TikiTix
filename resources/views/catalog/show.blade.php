@@ -5,7 +5,7 @@
 @endphp
 
 <x-app-layout>
-    {{-- Info film: latar poster diburamkan, teks putih --}}
+    {{-- info film --}}
     <section class="relative isolate overflow-hidden bg-navy-950 text-white" data-film-hero>
         <div class="absolute inset-0 -z-10" aria-hidden="true">
             <x-poster :film="$film" size="lg" class="h-full w-full scale-110 opacity-45 blur-2xl" />
@@ -56,7 +56,7 @@
                 @if ($film->status === FilmStatus::Upcoming)
                     <p class="panel p-6 text-slate-600">Segera tayang mulai {{ $film->release_date->translatedFormat('j F Y') }}. Jadwal akan diumumkan kemudian.</p>
                 @else
-                    {{-- Bar pilihan: bioskop, tipe studio, tanggal --}}
+                    {{-- pilih bioskop, tipe, tanggal --}}
                     <div class="panel flex flex-col gap-3 p-3 shadow-lg lg:flex-row lg:items-stretch" data-schedule-bar>
                         <form method="GET" action="{{ route('films.show', $film) }}#jadwal" class="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center">
                             @if ($selectedDate)
@@ -103,7 +103,7 @@
                     @if ($dates->isEmpty())
                         <p class="panel p-6 text-slate-600">Tidak ada jadwal yang sesuai dalam 7 hari ke depan.</p>
                     @else
-                        {{-- Jadwal per bioskop, dikelompokkan per studio --}}
+                        {{-- jadwal per bioskop --}}
                         <div class="space-y-4">
                             @foreach ($schedule as $group)
                                 <div class="panel overflow-hidden" data-cabang="{{ $group['cinema']->id }}" x-data="{ buka: true }">

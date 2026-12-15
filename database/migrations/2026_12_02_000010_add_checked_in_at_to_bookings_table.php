@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Waktu tiket divalidasi admin di pintu masuk, agar tiket tidak dipakai ulang.
+     * waktu tiket di-scan admin
      */
     public function up(): void
     {

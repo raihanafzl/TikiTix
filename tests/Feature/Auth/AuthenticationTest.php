@@ -47,7 +47,7 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        // Tamu membuka /admin, lalu login sebagai user biasa.
+        // tamu buka /admin terus login sebagai user biasa
         $this->get('/admin')->assertRedirect('/login');
 
         $this->post('/login', [

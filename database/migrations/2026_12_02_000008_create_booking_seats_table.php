@@ -16,7 +16,7 @@ return new class extends Migration
             $table->unsignedInteger('price');
             $table->timestamps();
 
-            // Mencegah double booking di level database.
+            // cegah double booking
             $table->unique(['showtime_id', 'seat_id']);
         });
     }

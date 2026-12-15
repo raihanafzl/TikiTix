@@ -5,7 +5,7 @@ namespace Tests\Feature\Payment;
 use App\Services\Midtrans\SnapGateway;
 use RuntimeException;
 
-/** Pengganti Midtrans di test: mencatat parameter, tidak memanggil jaringan. */
+// midtrans palsu buat test
 class FakeSnapGateway implements SnapGateway
 {
     /** @var array<int, array> */
@@ -13,7 +13,7 @@ class FakeSnapGateway implements SnapGateway
 
     public bool $fail = false;
 
-    /** Respons GET status; null = transaksi belum ada (404). */
+    // null = transaksi belum ada (404)
     public ?array $status = null;
 
     public bool $failStatus = false;

@@ -28,7 +28,7 @@ class SeatStatusTest extends BookingTestCase
 
     public function test_kursi_kedaluwarsa_batal_dan_jadwal_lain_tidak_dihitung(): void
     {
-        $this->existingBooking(BookingStatus::Pending, ['A1'], now()->subMinute()); // tahanan habis
+        $this->existingBooking(BookingStatus::Pending, ['A1'], now()->subMinute()); // hold habis
         $this->existingBooking(BookingStatus::Cancelled, ['A2'], now()->addMinutes(5));
         $this->existingBooking(BookingStatus::Expired, ['A3'], now()->subMinutes(5));
 
@@ -114,7 +114,7 @@ class SeatStatusTest extends BookingTestCase
         $user = User::factory()->create();
         $this->existingBooking(BookingStatus::Paid, ['A1'], now()->subHour());
 
-        // Kirim A1 (terisi) + A2: ditolak, kembali ke halaman dengan old('seats').
+        // kirim A1 (terisi) + A2, harus ditolak
         $this->book($user, $this->seatIds('A1', 'A2'))->assertRedirect(route('seats.show', $this->showtime));
 
         $html = $this->actingAs($user)->get(route('seats.show', $this->showtime))->getContent();

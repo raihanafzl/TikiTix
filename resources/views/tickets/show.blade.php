@@ -27,7 +27,7 @@
 
                 {{-- QR --}}
                 <div class="flex flex-col items-center px-6 pt-6">
-                    {{-- QR selalu di latar putih agar mudah dipindai --}}
+                    {{-- qr latar putih biar gampang discan --}}
                     <div class="rounded-2xl bg-white p-3 shadow-lg [&>svg]:h-auto [&>svg]:w-48" data-qr>
                         {!! $qrSvg !!}
                     </div>

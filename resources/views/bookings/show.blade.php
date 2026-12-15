@@ -51,7 +51,7 @@
                 </dl>
 
                 @if ($isActiveHold)
-                    {{-- Hitung mundur hanya tampilan; batas waktu ditegakkan server lewat expires_at. --}}
+                    {{-- timer cuma tampilan, batasnya di server --}}
                     <div class="rounded-xl bg-amber-400/10 border border-amber-400/30 p-4 text-sm text-amber-800"
                          x-data="{
                             deadline: {{ $booking->expires_at->getTimestampMs() }},

@@ -17,7 +17,7 @@ class MidtransWebhookTest extends PaymentTestCase
         return $this->postJson('/midtrans/notification', $payload);
     }
 
-    // ---- Jalur utama ----
+    // jalur utama
 
     public function test_settlement_mengubah_booking_menjadi_paid(): void
     {
@@ -84,12 +84,12 @@ class MidtransWebhookTest extends PaymentTestCase
             $this->assertSame(0, $booking->bookingSeats()->count(), $status);
             $this->assertSame($status, $booking->payment->status);
 
-            // Kursi bebas lagi untuk pengujian status berikutnya.
+            // kosongin kursi lagi
             $this->assertSame(0, BookingSeat::count());
         }
     }
 
-    // ---- Signature ----
+    // signature
 
     public function test_signature_salah_ditolak_403_tanpa_perubahan(): void
     {
@@ -161,7 +161,7 @@ class MidtransWebhookTest extends PaymentTestCase
         $this->assertBookingStatus($booking, BookingStatus::Pending);
     }
 
-    // ---- Data tidak cocok ----
+    // data ga cocok
 
     public function test_order_id_tidak_dikenal_404(): void
     {
@@ -177,7 +177,7 @@ class MidtransWebhookTest extends PaymentTestCase
     {
         $booking = $this->bookingWithPayment();
 
-        // Signature valid, tapi nominalnya bukan total booking (Rp100.000).
+        // signature bener tapi nominal beda
         $this->notify($this->notification($booking, 'settlement', ['gross_amount' => '1000.00']))
             ->assertUnprocessable();
 
@@ -185,7 +185,7 @@ class MidtransWebhookTest extends PaymentTestCase
         $this->assertSame('pending', $booking->payment->fresh()->status);
     }
 
-    // ---- Idempotensi & urutan ----
+    // idempotensi & urutan
 
     public function test_notifikasi_ganda_aman_dan_booking_paid_tidak_diturunkan(): void
     {
@@ -223,11 +223,11 @@ class MidtransWebhookTest extends PaymentTestCase
         Log::shouldHaveReceived('warning')->withArgs(fn ($msg) => Str::contains($msg, 'refund manual'))->once();
     }
 
-    // ---- CSRF ----
+    // csrf
 
     public function test_webhook_dikecualikan_dari_csrf_tapi_route_lain_tidak(): void
     {
-        // Middleware CSRF sungguhan (test biasa melewatinya otomatis).
+        // pakai middleware csrf beneran
         $middleware = new class($this->app, $this->app['encrypter']) extends ValidateCsrfToken
         {
             protected function runningUnitTests(): bool

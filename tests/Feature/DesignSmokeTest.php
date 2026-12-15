@@ -7,10 +7,7 @@ use App\Models\Booking;
 use App\Models\User;
 use Tests\Feature\Booking\BookingTestCase;
 
-/**
- * Uji asap desain: setiap halaman terbuka normal dan memakai tema "bioskop terang"
- * (layout bertanda data-theme) serta wordmark TikiTix. Hak akses tidak berubah.
- */
+// cek semua halaman kebuka normal pakai tema & logo tikitix
 class DesignSmokeTest extends BookingTestCase
 {
     private const THEME = 'data-theme="bioskop-terang"';
@@ -24,7 +21,7 @@ class DesignSmokeTest extends BookingTestCase
             ->assertSee(self::BRAND, false);
     }
 
-    /** Booking milik $user di jadwal default. */
+    // booking $user di jadwal default
     private function ownBooking(User $user, BookingStatus $status, string $seat): Booking
     {
         $booking = $this->existingBooking($status, [$seat], now()->addMinutes(8));
@@ -55,7 +52,7 @@ class DesignSmokeTest extends BookingTestCase
             ->assertSee('data-hero', false)
             ->assertSee('Pesan Sekarang');
 
-        // Saat mencari, hero disembunyikan agar hasil langsung terlihat.
+        // hero disembunyiin pas lagi cari
         $this->get(route('home', ['q' => 'Film']))->assertDontSee('data-hero', false);
     }
 
@@ -114,7 +111,7 @@ class DesignSmokeTest extends BookingTestCase
             $this->assertThemed($this->actingAs($admin)->get($url));
         }
 
-        // Menu admin menandai halaman aktif.
+        // menu admin nandain halaman aktif
         $this->actingAs($admin)->get(route('admin.films.index'))
             ->assertSee('aria-label="Menu admin"', false)
             ->assertSee('aria-current="page"', false);

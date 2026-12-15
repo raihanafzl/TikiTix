@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
-// user_id dan film_id sengaja tidak fillable: diisi oleh ReviewService, bukan dari form.
+// user_id & film_id diisi dari service, bukan dari form
 #[Fillable(['rating', 'comment'])]
 class Review extends Model
 {
@@ -21,7 +21,7 @@ class Review extends Model
 
     protected static function booted(): void
     {
-        // Rekomendasi "Rating Tertinggi" dihitung ulang setelah ada perubahan ulasan.
+        // reset cache rating tertinggi tiap ulasan berubah
         static::saved(fn () => RecommendationService::forgetRatings());
         static::deleted(fn () => RecommendationService::forgetRatings());
     }
@@ -43,7 +43,7 @@ class Review extends Model
         return $this->belongsTo(Film::class);
     }
 
-    /** Nama yang ditampilkan publik: nama depan + inisial nama belakang ("Budi S."). */
+    // nama yg tampil di ulasan, contoh "Budi S."
     public function reviewerName(): string
     {
         $parts = preg_split('/\s+/', trim((string) $this->user?->name)) ?: [];

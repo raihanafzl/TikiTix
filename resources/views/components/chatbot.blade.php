@@ -85,7 +85,7 @@
         </form>
     </section>
 
-    {{-- Tombol pemicu bulat emas --}}
+    {{-- tombol chatbot --}}
     <div class="flex justify-end">
         <button
             type="button"

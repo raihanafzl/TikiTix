@@ -18,14 +18,14 @@ use Illuminate\Support\Str;
 
 class BookingService
 {
-    /** Lama kursi ditahan sebelum dibayar, dalam menit. */
+    // lama kursi ditahan (menit)
     public const HOLD_MINUTES = 10;
 
-    /** Maksimal kursi per booking. */
+    // max kursi sekali pesan
     public const MAX_SEATS = 8;
 
     /**
-     * Denah kursi studio, dikelompokkan per baris, beserta status terisi.
+     * denah kursi per baris + status terisi
      *
      * @return Collection<string, Collection<int, array{seat: Seat, occupied: bool}>>
      */
@@ -43,9 +43,7 @@ class BookingService
     }
 
     /**
-     * Tahan kursi untuk user: buat booking pending yang kedaluwarsa dalam
-     * HOLD_MINUTES menit. Double booking dicegah oleh lock baris showtime
-     * dan, sebagai pertahanan terakhir, oleh UNIQUE (showtime_id, seat_id).
+     * tahan kursi selama HOLD_MINUTES, lock showtime + unique di db biar ga double booking
      *
      * @param  array<int, int>  $seatIds
      *
@@ -66,7 +64,7 @@ class BookingService
 
         try {
             return DB::transaction(function () use ($user, $showtime, $seatIds) {
-                // Serialisasi semua pemesanan untuk jadwal ini.
+                // lock jadwal biar antri satu-satu
                 $showtime = Showtime::with('studio')->lockForUpdate()->findOrFail($showtime->id);
 
                 if ($showtime->startsAt()->lte(now())) {
@@ -101,7 +99,7 @@ class BookingService
                 ]);
 
                 foreach ($seats as $seat) {
-                    // Jika dua transaksi lolos pengecekan bersamaan, constraint unik menolak yang kedua.
+                    // kalau tetep lolos barengan, unique constraint nolak yg kedua
                     BookingSeat::create([
                         'booking_id' => $booking->id,
                         'showtime_id' => $showtime->id,
@@ -113,15 +111,13 @@ class BookingService
                 return $booking;
             });
         } catch (UniqueConstraintViolationException) {
-            // Transaksi sudah di-rollback: tidak ada booking yang tersisa setengah jadi.
+            // udah di-rollback, ga ada booking setengah jadi
             throw SeatUnavailableException::forSeats([]);
         }
     }
 
     /**
-     * Tandai booking pending yang lewat batas waktu sebagai expired dan
-     * hapus baris booking_seats-nya agar kursi bebas kembali.
-     * Dipanggil di dalam transaksi.
+     * pending yg lewat batas -> expired, kursinya dihapus biar kosong lagi
      */
     public function releaseExpired(?Showtime $showtime = null): int
     {
@@ -143,8 +139,7 @@ class BookingService
     }
 
     /**
-     * Jika booking pending sudah lewat expires_at, langsung tandai expired
-     * dan bebaskan kursinya (tanpa menunggu scheduler).
+     * kalau udah lewat expires_at langsung expired, ga nunggu scheduler
      */
     public function ensureFresh(Booking $booking): Booking
     {
@@ -165,13 +160,12 @@ class BookingService
     }
 
     /**
-     * ID kursi yang terisi: milik booking paid, atau pending yang belum kedaluwarsa.
+     * id kursi yg terisi (paid / pending yg masih aktif)
      *
      * @return array<int, int>
      */
     /**
-     * ID kursi yang sedang terisi (lunas atau ditahan dan belum kedaluwarsa),
-     * terurut. Dipakai endpoint status kursi untuk pembaruan denah berkala.
+     * id kursi terisi buat endpoint status kursi
      *
      * @return list<int>
      */

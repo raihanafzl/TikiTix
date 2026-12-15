@@ -8,9 +8,7 @@ use App\Models\Studio;
 use App\Models\User;
 
 /**
- * Inovasi "Lihat dari kursi (3D)" di halaman pilih kursi.
- * Pratinjau murni tampilan: data denah diambil dari studio asli,
- * aturan pemesanan tetap di server.
+ * test preview 3d di halaman pilih kursi
  */
 class SeatPreview3DTest extends BookingTestCase
 {
@@ -54,7 +52,7 @@ class SeatPreview3DTest extends BookingTestCase
             ->get(route('seats.show', $this->showtime))
             ->assertOk();
 
-        // Pratinjau 3D membaca daftar "occupied" milik halaman kursi.
+        // preview 3d pakai data occupied dari halaman kursi
         $this->assertStringContainsString(
             "occupied: JSON.parse('[".$this->seat('B2')->id."]')",
             $response->getContent(),

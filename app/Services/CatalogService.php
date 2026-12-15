@@ -15,9 +15,7 @@ class CatalogService
     public const PER_PAGE = 12;
 
     /**
-     * Daftar film untuk tab aktif. Pada tab Now Playing, film hanya tampil
-     * jika punya minimal satu jadwal mendatang yang memenuhi SEMUA filter
-     * jadwal sekaligus (cabang, tanggal, tipe pada jadwal yang sama).
+     * daftar film per tab. now playing cuma tampil kalau ada jadwal yg cocok sama filter
      */
     public function films(CatalogFilters $filters): LengthAwarePaginator
     {
@@ -25,7 +23,7 @@ class CatalogService
             ->withAvg('reviews', 'rating')
             ->withCount('reviews')
             ->where('status', $filters->tab)
-            // Karakter % / _ dari pengguna dibiarkan: hanya memperluas hasil, tidak berbahaya.
+            // karakter % _ dibiarin aja, cuma bikin hasil lebih luas
             ->when($filters->search, fn (Builder $q, string $s) => $q->where('title', 'like', '%'.$s.'%'));
 
         if ($filters->tab === FilmStatus::NowPlaying) {
@@ -39,8 +37,7 @@ class CatalogService
     }
 
     /**
-     * Tanggal (dalam rentang yang bisa dipilih) di mana film punya jadwal
-     * mendatang sesuai filter cabang/tipe.
+     * tanggal yg ada jadwal film ini
      *
      * @return Collection<int, CarbonImmutable>
      */
@@ -58,7 +55,7 @@ class CatalogService
     }
 
     /**
-     * Jadwal film pada satu tanggal, dikelompokkan per cabang (bioskop).
+     * jadwal film di satu tanggal, dikelompokin per bioskop
      *
      * @return Collection<int, array{cinema: \App\Models\Cinema, showtimes: Collection<int, Showtime>}>
      */

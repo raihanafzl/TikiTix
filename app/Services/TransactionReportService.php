@@ -10,13 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
 /**
- * Rekap transaksi untuk admin. Tanggal transaksi = bookings.created_at.
- *
- * Filter yang dipakai (semua opsional kecuali from/to):
- *   from, to   CarbonImmutable  rentang tanggal transaksi (inklusif, per hari)
- *   cinema_id  ?int
- *   status     ?BookingStatus   status efektif: pending yang lewat expires_at = expired
- *   search     ?string          kode booking, nama, atau email pemesan
+ * rekap transaksi admin, filter: from, to, cinema_id, status, search
  */
 class TransactionReportService
 {
@@ -24,7 +18,7 @@ class TransactionReportService
 
     public const DEFAULT_DAYS = 30;
 
-    /** Subquery jumlah kursi per booking, dipakai di agregat. */
+    // jumlah kursi per booking
     private const SEAT_COUNT_SQL = '(select count(*) from booking_seats where booking_seats.booking_id = bookings.id)';
 
     /** @return array{from: CarbonImmutable, to: CarbonImmutable, cinema_id: ?int, status: ?BookingStatus, search: ?string} */
@@ -41,7 +35,7 @@ class TransactionReportService
         ];
     }
 
-    /** Filter untuk hari ini saja (dipakai dashboard). */
+    // filter hari ini (buat dashboard)
     public function todayFilters(): array
     {
         $today = CarbonImmutable::now()->toDateString();
@@ -75,7 +69,7 @@ class TransactionReportService
     }
 
     /**
-     * Transaksi lunas per bioskop.
+     * transaksi lunas per bioskop
      *
      * @return Collection<int, object{cinema_id: int, cinema_name: string, paid: int, tickets: int, revenue: int}>
      */
@@ -115,7 +109,7 @@ class TransactionReportService
             ->withQueryString();
     }
 
-    /** Query dasar booking sesuai filter. */
+    // query dasar sesuai filter
     public function query(array $filters): Builder
     {
         $now = $this->now();
@@ -149,7 +143,7 @@ class TransactionReportService
             });
     }
 
-    /** Format yang sama dengan kolom timestamp, aman untuk MySQL dan SQLite. */
+    // format tanggal biar sama di mysql & sqlite
     private function now(): string
     {
         return now()->format('Y-m-d H:i:s');

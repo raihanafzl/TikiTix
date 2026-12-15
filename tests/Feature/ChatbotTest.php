@@ -255,7 +255,7 @@ class ChatbotTest extends TestCase
 
         $this->postJson('/asisten', ['message' => 'Jadwal minggu ini?'])->assertOk();
 
-        // Film baru setelah cache terbentuk belum masuk selama cache 5 menit aktif.
+        // film baru belum masuk selama cache masih aktif
         Film::factory()->create(['title' => 'Film Baru Setelah Cache', 'status' => FilmStatus::Upcoming]);
 
         $this->postJson('/asisten', ['message' => 'Ada film baru?'])->assertOk();

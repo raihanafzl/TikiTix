@@ -26,7 +26,7 @@ class Showtime extends Model
         ];
     }
 
-    /** Jadwal yang belum mulai: tanggal setelah hari ini, atau hari ini dengan jam belum lewat. */
+    // jadwal yg belum mulai
     public function scopeUpcoming(Builder $query): Builder
     {
         $now = CarbonImmutable::now();
@@ -45,7 +45,7 @@ class Showtime extends Model
         return $this->show_date->isWeekend();
     }
 
-    /** Harga tiket sesuai hari tayang: weekend (Sabtu/Minggu) atau weekday. */
+    // harga weekend (sabtu/minggu) atau weekday
     public function price(): int
     {
         return $this->isWeekend() ? $this->price_weekend : $this->price_weekday;
@@ -56,7 +56,7 @@ class Showtime extends Model
         return CarbonImmutable::parse($this->show_date->toDateString().' '.$this->start_time);
     }
 
-    /** Jam selesai film (tanpa jeda bersih-bersih). Butuh relasi film. */
+    // jam selesai film, perlu relasi film
     public function endsAt(): CarbonImmutable
     {
         return $this->startsAt()->addMinutes($this->film->duration_min);

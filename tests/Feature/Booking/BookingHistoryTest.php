@@ -10,7 +10,7 @@ use App\Models\Showtime;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 
-/** Waktu dibekukan Jumat 4 Des 2026 10:00. Jadwal default: Sabtu 5 Des 19:00 (belum tayang). */
+// waktu: jumat 4 des 10:00, jadwal default sabtu 5 des 19:00
 class BookingHistoryTest extends BookingTestCase
 {
     private User $user;
@@ -22,7 +22,7 @@ class BookingHistoryTest extends BookingTestCase
         $this->user = User::factory()->create();
     }
 
-    /** Booking milik $this->user. */
+    // booking punya $this->user
     private function booking(BookingStatus $status, array $seats, ?Showtime $showtime = null, ?Carbon $expiresAt = null): Booking
     {
         $showtime ??= $this->showtime;
@@ -40,7 +40,7 @@ class BookingHistoryTest extends BookingTestCase
         return $booking;
     }
 
-    /** Jadwal lampau di studio yang sama. */
+    // jadwal yg udah lewat
     private function pastShowtime(string $date, string $time, array $film = []): Showtime
     {
         return Showtime::factory()
@@ -125,7 +125,7 @@ class BookingHistoryTest extends BookingTestCase
             ->assertSee('Simpan sebagai gambar')
             ->assertSee('watched-'.$booking->booking_code.'.png')
             ->assertSee('data-html2canvas-ignore', false)
-            // Tidak dobel di daftar transaksi.
+            // ga dobel di transaksi
             ->assertDontSee('data-booking="'.$booking->booking_code.'"', false);
     }
 
@@ -142,7 +142,7 @@ class BookingHistoryTest extends BookingTestCase
 
     public function test_film_yang_sedang_diputar_belum_watched(): void
     {
-        // Mulai 09:00 + 100 menit = selesai 10:40; sekarang 10:00.
+        // 09:00 + 100 menit = 10:40, sekarang 10:00
         $now = $this->pastShowtime('2026-12-04', '09:00:00');
         $booking = $this->booking(BookingStatus::Paid, ['A1'], $now);
 
@@ -154,7 +154,7 @@ class BookingHistoryTest extends BookingTestCase
 
     public function test_film_yang_baru_selesai_menjadi_watched(): void
     {
-        // Mulai 08:20 + 100 menit = selesai tepat 10:00.
+        // 08:20 + 100 menit = pas 10:00
         $ended = $this->pastShowtime('2026-12-04', '08:20:00');
         $booking = $this->booking(BookingStatus::Paid, ['A1'], $ended);
 
@@ -182,7 +182,7 @@ class BookingHistoryTest extends BookingTestCase
     {
         $codes = collect(range(1, 12))->map(fn ($i) => $this->booking(BookingStatus::Cancelled, [])->booking_code);
 
-        // Terbaru dulu: 10 terakhir di halaman 1, 2 pertama di halaman 2.
+        // 10 terbaru di halaman 1, 2 sisanya di halaman 2
         $page1 = $this->history()->getContent();
         $page2 = $this->actingAs($this->user)->get(route('bookings.index', ['page' => 2]))->getContent();
 

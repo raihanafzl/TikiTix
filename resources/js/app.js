@@ -5,12 +5,7 @@ import seat3d from './seat3d';
 window.Alpine = Alpine;
 
 /**
- * Kartu Watched: merender elemen x-ref="card" menjadi PNG lalu
- * - save():  mengunduhnya;
- * - share(): membagikannya lewat Web Share API (menu bagikan perangkat),
- *            dengan cadangan unduh bila browser tidak mendukung berbagi file.
- * Teks bagikan dibaca dari atribut data-share-text pada elemen x-data.
- * Elemen bertanda data-html2canvas-ignore (mis. tombol) tidak ikut tergambar.
+ * kartu watched: simpan jadi png atau share lewat web share api
  */
 Alpine.data('watchedCard', (filename) => ({
     busy: false,
@@ -66,7 +61,7 @@ Alpine.data('watchedCard', (filename) => ({
                 try {
                     await navigator.share(data);
                 } catch (e) {
-                    // Pengguna menutup menu bagikan: bukan kesalahan.
+                    // user batal share
                     if (e?.name !== 'AbortError') throw e;
                 }
                 return;
@@ -84,8 +79,7 @@ Alpine.data('watchedCard', (filename) => ({
 }));
 
 /**
- * Asisten film "Tanya TikiTix": mengirim pertanyaan ke endpoint /asisten,
- * menyimpan tampilan pesan dengan x-text (anti-XSS), dan mereset sesi chat.
+ * chatbot tanya tikitix
  */
 Alpine.data('chatbot', (sendUrl, resetUrl) => ({
     open: false,
@@ -172,7 +166,7 @@ Alpine.data('chatbot', (sendUrl, resetUrl) => ({
     },
 }));
 
-/** Pratinjau sudut pandang 3D dari kursi (halaman pilih kursi). */
+// preview 3d dari kursi
 Alpine.data('seat3d', seat3d);
 
 Alpine.start();

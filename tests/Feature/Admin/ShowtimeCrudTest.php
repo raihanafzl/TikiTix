@@ -92,7 +92,7 @@ class ShowtimeCrudTest extends TestCase
         $film = Film::factory()->create(['duration_min' => 60]);
         $date = now()->addDays(3)->toDateString();
 
-        // 12 jadwal di tanggal yang sama (selang 2 jam, tidak bentrok) + 3 di tanggal lain.
+        // 12 jadwal di tanggal sama + 3 di tanggal lain
         foreach (range(0, 11) as $i) {
             Showtime::factory()->for($studio)->for($film)->create([
                 'show_date' => $date,

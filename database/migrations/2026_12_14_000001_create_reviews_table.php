@@ -16,7 +16,7 @@ return new class extends Migration
             $table->text('comment')->nullable();
             $table->timestamps();
 
-            // Satu ulasan per pengguna per film; ulasan kedua menjadi pembaruan.
+            // 1 user 1 ulasan per film
             $table->unique(['user_id', 'film_id']);
             $table->index(['film_id', 'created_at']);
         });

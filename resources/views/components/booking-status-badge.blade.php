@@ -1,7 +1,7 @@
 @props(['status'])
 
 @php
-    // $status: ['label' => ..., 'tone' => success|warning|danger, 'note' => ?string]
+    // $status: label, tone, note
     $classes = [
         'success' => 'bg-emerald-500/15 text-emerald-700 ring-1 ring-inset ring-emerald-400/30',
         'warning' => 'bg-amber-400/15 text-amber-800 ring-1 ring-inset ring-amber-400/30',

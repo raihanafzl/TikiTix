@@ -9,7 +9,7 @@ use App\Models\Film;
 use App\Models\Showtime;
 use App\Models\User;
 
-/** Waktu dibekukan Jumat 4 Des 2026 10:00. Jadwal default: Sabtu 5 Des 19:00 (belum tayang). */
+// waktu: jumat 4 des 10:00, jadwal default sabtu 5 des 19:00
 class ShareWatchedTest extends BookingTestCase
 {
     private User $user;
@@ -50,7 +50,7 @@ class ShareWatchedTest extends BookingTestCase
         return $this->actingAs($this->user)->get(route('bookings.index'));
     }
 
-    /** Isi atribut data-share-text pada kartu Watched milik booking tertentu (sudah di-decode). */
+    // ambil data-share-text dari kartu watched
     private function shareTextOf(string $html, Booking $booking): ?string
     {
         $pattern = '/data-watched="'.preg_quote($booking->booking_code, '/').'"\s+data-share-text="([^"]*)"/';

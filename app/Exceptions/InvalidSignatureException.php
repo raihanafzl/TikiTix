@@ -4,7 +4,7 @@ namespace App\Exceptions;
 
 use RuntimeException;
 
-/** signature_key notifikasi Midtrans tidak valid. */
+// signature midtrans ga valid
 class InvalidSignatureException extends RuntimeException
 {
 }

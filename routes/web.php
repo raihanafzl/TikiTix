@@ -19,7 +19,7 @@ Route::get('/film/{film}', [CatalogController::class, 'show'])->name('films.show
 Route::post('/asisten', [ChatbotController::class, 'send'])->middleware('throttle:10,1')->name('chatbot.send');
 Route::delete('/asisten', [ChatbotController::class, 'reset'])->name('chatbot.reset');
 
-// Webhook Midtrans: publik, dikecualikan dari CSRF (bootstrap/app.php), diverifikasi lewat signature_key.
+// webhook midtrans (tanpa csrf)
 Route::post('/midtrans/notification', MidtransNotificationController::class)->name('midtrans.notification');
 
 Route::middleware('auth')->group(function () {

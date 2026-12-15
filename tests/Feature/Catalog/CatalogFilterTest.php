@@ -11,9 +11,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
-/**
- * Waktu dibekukan: Jumat, 4 Desember 2026 pukul 10:00.
- */
+// waktu: jumat 4 des 2026 10:00
 class CatalogFilterTest extends TestCase
 {
     use RefreshDatabase;
@@ -143,7 +141,7 @@ class CatalogFilterTest extends TestCase
 
     public function test_gabungan_filter_harus_cocok_pada_jadwal_yang_sama(): void
     {
-        // IMAX hanya di Jakarta (Sabtu); di Bandung hanya Reguler (Minggu).
+        // IMAX cuma di jakarta (sabtu), bandung reguler (minggu)
         $film = $this->film('Campuran');
         $this->schedule($film, $this->jktImax, '2026-12-05');
         $this->schedule($film, $this->bdgRegular, '2026-12-06');

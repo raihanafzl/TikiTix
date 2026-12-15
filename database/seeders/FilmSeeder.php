@@ -24,8 +24,7 @@ class FilmSeeder extends Seeder
     ];
 
     /**
-     * Film asli dari data/films.csv. Poster disalin dari folder posters/ ke
-     * disk publik, dengan ekstensi sesuai isi file (bukan nama file).
+     * film dari data/films.csv, poster dicopy ke storage
      */
     public function run(): void
     {
@@ -44,10 +43,9 @@ class FilmSeeder extends Seeder
     }
 
     /**
-     * Baca CSV berheader menjadi array asosiatif per baris (kunci = header huruf kecil).
-     * Pemisah koma atau titik koma (Excel Indonesia) dideteksi dari baris header.
+     * baca csv (koma / titik koma)
      *
-     * @return array<int, array<string, string>> kunci = nomor baris di file
+     * @return array<int, array<string, string>>
      */
     public static function readCsv(string $path): array
     {
@@ -57,7 +55,7 @@ class FilmSeeder extends Seeder
 
         $handle = fopen($path, 'r');
         $first = (string) fgets($handle);
-        $first = preg_replace('/^\xEF\xBB\xBF/', '', $first); // buang BOM UTF-8
+        $first = preg_replace('/^\xEF\xBB\xBF/', '', $first); // hapus BOM
         $delimiter = substr_count($first, ';') > substr_count($first, ',') ? ';' : ',';
         $header = array_map(fn ($h) => Str::lower(trim($h)), str_getcsv(trim($first), $delimiter, '"', ''));
 
@@ -128,7 +126,7 @@ class FilmSeeder extends Seeder
             ?? throw new RuntimeException("films.csv baris {$line}: status '{$value}' harus 'Sedang Tayang' atau 'Segera Tayang'.");
     }
 
-    /** Salin poster ke storage publik; kembalikan path relatif (atau null bila kolom kosong). */
+    // copy poster ke storage
     private function storePoster(string $file, int $line): ?string
     {
         if ($file === '') {
